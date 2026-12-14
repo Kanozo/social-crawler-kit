@@ -1,0 +1,12 @@
+# Archivos de configuración locales (no commitear)
+api.config.json
+api.config.local.json
+
+# Datos SQLite
+data/
+
+# Dependencias
+node_modules/
+
+# Logs
+*.log

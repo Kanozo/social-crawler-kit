@@ -1,0 +1,63 @@
+# Despliegue de la API de ingesta con todas las bases de datos.
+# Uso: docker-compose up -d
+# Configurar api.config.json antes de iniciar.
+
+version: "3.8"
+services:
+  api:
+    build: .
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./api.config.json:/app/api.config.json:ro
+    environment:
+      - PG_URL=postgres://sc:sc@postgres:5432/social_crawler
+      - MYSQL_URL=mysql://sc:sc@mysql:3306/social_crawler
+      - MONGO_URL=mongodb://mongo:27017/social_crawler
+    depends_on:
+      postgres: { condition: service_healthy }
+      mysql: { condition: service_healthy }
+      mongo: {}
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sc
+      POSTGRES_PASSWORD: sc
+      POSTGRES_DB: social_crawler
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sc"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: social_crawler
+      MYSQL_USER: sc
+      MYSQL_PASSWORD: sc
+    volumes:
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongodata:/data/db
+    restart: unless-stopped
+
+volumes:
+  pgdata: {}
+  mysqldata: {}
+  mongodata: {}

@@ -1,0 +1,23 @@
+{
+  "listen": {
+    "host": "127.0.0.1",
+    "port": 8787
+  },
+  "limits": {
+    "bodyMB": 5,
+    "ratePerMin": 120
+  },
+  "keys": [
+    {
+      "id": "demo",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scopes": ["ingest"]
+    }
+  ],
+  "targets": {
+    "sqlite-local": {
+      "kind": "sqlite",
+      "path": "./data/social-crawler.db"
+    }
+  }
+}
