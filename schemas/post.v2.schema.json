@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://social-crawler.local/schemas/post.v2.schema.json",
+  "title": "social-crawler/post@2",
+  "description": "Registro canónico de un post capturado, común a todas las plataformas (ADR-002).",
+  "type": "object",
+  "required": ["schema", "platform", "id", "key", "url", "captured_at", "author", "metrics", "media", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "social-crawler/post@2" },
+    "platform": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" },
+    "id": { "type": "string", "minLength": 1 },
+    "key": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*:.+$", "description": "platform:id — clave de deduplicación" },
+    "url": { "type": "string", "format": "uri", "description": "Permalink canónico" },
+    "kind": { "enum": ["post", "reply", "repost", "quote", "video", "reel", "pin", "story", "other"], "default": "post" },
+    "author": { "$ref": "#/$defs/author" },
+    "text": { "type": ["string", "null"] },
+    "lang": { "type": ["string", "null"] },
+    "posted_at": { "$ref": "#/$defs/utcOrNull" },
+    "captured_at": { "$ref": "#/$defs/utc" },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "likes": { "$ref": "#/$defs/count" },
+        "replies": { "$ref": "#/$defs/count" },
+        "reposts": { "$ref": "#/$defs/count" },
+        "quotes": { "$ref": "#/$defs/count" },
+        "shares": { "$ref": "#/$defs/count" },
+        "views": { "$ref": "#/$defs/count" },
+        "saves": { "$ref": "#/$defs/count" }
+      }
+    },
+    "media": { "type": "array", "items": { "$ref": "#/$defs/media" } },
+    "hashtags": { "type": "array", "items": { "type": "string" } },
+    "mentions": { "type": "array", "items": { "$ref": "#/$defs/mention" } },
+    "reply_to": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/ref" }] },
+    "original": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/postRef" }] },
+    "comments": { "type": "array", "items": { "$ref": "#/$defs/comment" } },
+    "context": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "enum": ["group", "board", "community", "page", "hashtag", "search", "other"] },
+            "id": { "type": ["string", "null"] },
+            "name": { "type": ["string", "null"] },
+            "url": { "type": ["string", "null"] }
+          }
+        }
+      ]
+    },
+    "sponsored": { "type": "boolean", "default": false },
+    "source": {
+      "type": "object",
+      "required": ["via"],
+      "additionalProperties": false,
+      "properties": {
+        "surface": { "type": ["string", "null"] },
+        "via": { "enum": ["network", "dom", "ssr"] },
+        "operation": { "type": ["string", "null"] },
+        "page_url": { "type": ["string", "null"] }
+      }
+    },
+    "native": { "description": "Payload nativo de la plataforma (opcional; sin tokens ni cabeceras)", "type": ["object", "array", "null"] }
+  },
+  "$defs": {
+    "utc": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$" },
+    "utcOrNull": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$" },
+    "count": { "type": ["integer", "null"], "minimum": 0 },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": ["string", "null"] },
+        "handle": { "type": ["string", "null"] },
+        "name": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] },
+        "avatar": { "type": ["string", "null"] },
+        "verified": { "type": ["boolean", "null"] }
+      }
+    },
+    "media": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["image", "video", "gif", "audio", "link"] },
+        "url": { "type": ["string", "null"] },
+        "thumbnail_url": { "type": ["string", "null"] },
+        "width": { "type": ["integer", "null"] },
+        "height": { "type": ["integer", "null"] },
+        "duration_ms": { "type": ["integer", "null"] },
+        "alt": { "type": ["string", "null"] },
+        "title": { "type": ["string", "null"] }
+      }
+    },
+    "mention": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": ["string", "null"] },
+        "handle": { "type": ["string", "null"] },
+        "name": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] }
+      }
+    },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] }
+      }
+    },
+    "postRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platform": { "type": ["string", "null"] },
+        "id": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"] },
+        "author": { "$ref": "#/$defs/author" },
+        "text": { "type": ["string", "null"] },
+        "posted_at": { "$ref": "#/$defs/utcOrNull" }
+      }
+    },
+    "comment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": ["string", "null"] },
+        "author": { "$ref": "#/$defs/author" },
+        "text": { "type": ["string", "null"] },
+        "created_at": { "$ref": "#/$defs/utcOrNull" },
+        "likes": { "$ref": "#/$defs/count" },
+        "replies_count": { "$ref": "#/$defs/count" },
+        "depth": { "type": ["integer", "null"] }
+      }
+    }
+  }
+}
