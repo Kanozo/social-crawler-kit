@@ -41,7 +41,7 @@ scripts/              bootstrap.sh, sanitize-fixture.mjs
 | Sanear una captura | `node scripts/sanitize-fixture.mjs <entrada> <salida>` |
 
 ## Flujo de trabajo (Spec-Driven Development)
-`spec → tests en rojo → implementación → /review /wrap-up`. Detalle en la skill `sdd-workflow`.
+`spec → tests en rojo → implementación → /review → /wrap-up`. Detalle en la skill `sdd-workflow`.
 - Sin spec aprobada no hay código (salvo arreglo trivial de una línea).
 - Una plataforma nueva sigue SIEMPRE: `/recon` → fixtures saneados → `/adapter-new` → tests → review.
 - Cambiar un contrato (schema, payload de Telegram, config) exige un ADR en `docs/adr/`.
