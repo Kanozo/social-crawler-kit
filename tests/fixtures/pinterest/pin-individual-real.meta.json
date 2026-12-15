@@ -1,0 +1,23 @@
+{
+  "name": "pin-individual-real",
+  "platform": "pinterest",
+  "sanitized": true,
+  "captured_at": "2026-11-27T15:56:34Z",
+  "method": "GET",
+  "url": "https://es.pinterest.com/resource/PinResource/get/?source_url=%2F&data=%7B%22options%22%3A%7B%22id%22%3A%221080582504366396159%22%2C%22field_set_key%22%3A%22auth_web_main_pin%22%7D%7D",
+  "source": "pinterest-real-traffic",
+  "covers": [
+    "pin-detail",
+    "v3_get_pin",
+    "data-object",
+    "images.orig",
+    "board",
+    "board.owner",
+    "pinner",
+    "reaction_counts",
+    "aggregated_pin_data.aggregated_stats.saves",
+    "created_at-http-date",
+    "is_video-false"
+  ],
+  "note": "Captura real completa (payload.body parseado) desde .scratch/raw/pinterest-full2. Endpoint PinResource/v3_get_pin; resource_response.data es objeto pin único. Pin imagen id=1080582504366396159 (brunaslopesbarros), images.orig 800x1200, board Home con owner, aggregated_pin_data.aggregated_stats.saves=2229,done=0, reaction_counts={\"1\":137}, created_at='Mon, 23 Nov 2026 07:17:37 +0000', pinner completo. No videos. Confirma que saves/reactions/board están poblados en PinResource detalle (a diferencia del feed donde saves no apareció poblado)."
+}

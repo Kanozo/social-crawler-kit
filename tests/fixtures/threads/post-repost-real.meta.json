@@ -1,0 +1,16 @@
+{
+  "platform": "threads",
+  "name": "post-repost-real",
+  "description": "Post real repost extraído de feedData.",
+  "captured_at": "2026-11-30T12:31:14.967476+00:00",
+  "source": "https://www.threads.com/api/graphql",
+  "method": "POST",
+  "operation": "BarcelonaFeedPaginationDirectQuery",
+  "surface": "post-repost",
+  "post_count": 1,
+  "covers": [
+    "repost"
+  ],
+  "sanitized": true,
+  "notes": "Subconjunto del body 0030 con edge del post pk 4041200199720685920 (DgVOiuiltFg, azucena.dieguez.14)."
+}

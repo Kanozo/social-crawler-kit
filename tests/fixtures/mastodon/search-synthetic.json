@@ -1,0 +1,101 @@
+{
+  "accounts": [
+    {
+      "id": "109300000000000001",
+      "username": "cuenta_sintetica",
+      "acct": "cuenta_sintetica",
+      "display_name": "Cuenta sintética",
+      "locked": false,
+      "bot": false,
+      "discoverable": true,
+      "indexable": true,
+      "group": false,
+      "created_at": "2023-01-01T00:00:00.000Z",
+      "note": "<p>Cuenta de prueba para el fixture sintético de búsqueda.</p>",
+      "url": "https://mastodon.social/@cuenta_sintetica",
+      "uri": "https://mastodon.social/users/cuenta_sintetica",
+      "avatar": "https://files.mastodon.social/accounts/avatars/000/000/000/original/avatar.png",
+      "avatar_static": "https://files.mastodon.social/accounts/avatars/000/000/000/original/avatar.png",
+      "header": "https://files.mastodon.social/accounts/headers/000/000/000/original/header.png",
+      "header_static": "https://files.mastodon.social/accounts/headers/000/000/000/original/header.png",
+      "followers_count": 10,
+      "following_count": 5,
+      "statuses_count": 2,
+      "last_status_at": "2026-12-02"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "109300000000000002",
+      "created_at": "2026-12-02T09:00:00.000Z",
+      "in_reply_to_id": null,
+      "in_reply_to_account_id": null,
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "es",
+      "uri": "https://mastodon.social/users/cuenta_sintetica/statuses/109300000000000002",
+      "url": "https://mastodon.social/@cuenta_sintetica/109300000000000002",
+      "replies_count": 1,
+      "reblogs_count": 2,
+      "favourites_count": 3,
+      "quotes_count": 0,
+      "edited_at": null,
+      "favourited": false,
+      "reblogged": false,
+      "muted": false,
+      "bookmarked": false,
+      "content": "<p>Estado sintético de búsqueda con <a href=\"https://mastodon.social/tags/presentacion\" class=\"mention hashtag\" rel=\"nofollow noopener\" target=\"_blank\">#<span>presentacion</span></a>.</p>",
+      "filtered": [],
+      "reblog": null,
+      "quote": null,
+      "account": {
+        "id": "109300000000000001",
+        "username": "cuenta_sintetica",
+        "acct": "cuenta_sintetica",
+        "display_name": "Cuenta sintética",
+        "locked": false,
+        "bot": false,
+        "discoverable": true,
+        "indexable": true,
+        "group": false,
+        "created_at": "2023-01-01T00:00:00.000Z",
+        "note": "<p>Cuenta de prueba para el fixture sintético de búsqueda.</p>",
+        "url": "https://mastodon.social/@cuenta_sintetica",
+        "uri": "https://mastodon.social/users/cuenta_sintetica",
+        "avatar": "https://files.mastodon.social/accounts/avatars/000/000/000/original/avatar.png",
+        "avatar_static": "https://files.mastodon.social/accounts/avatars/000/000/000/original/avatar.png",
+        "header": "https://files.mastodon.social/accounts/headers/000/000/000/original/header.png",
+        "header_static": "https://files.mastodon.social/accounts/headers/000/000/000/original/header.png",
+        "followers_count": 10,
+        "following_count": 5,
+        "statuses_count": 2,
+        "last_status_at": "2026-12-02"
+      },
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [
+        {
+          "name": "presentacion",
+          "url": "https://mastodon.social/tags/presentacion"
+        }
+      ],
+      "emojis": [],
+      "tagged_collections": [],
+      "card": null,
+      "poll": null,
+      "application": {
+        "name": "Mastodon Web",
+        "website": null
+      }
+    }
+  ],
+  "hashtags": [
+    {
+      "name": "presentacion",
+      "url": "https://mastodon.social/tags/presentacion",
+      "history": []
+    }
+  ],
+  "collections": []
+}

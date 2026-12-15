@@ -1,0 +1,12 @@
+{
+  "platform": "x",
+  "name": "tweet-tombstone",
+  "captured_at": "2026-11-19T18:10:00.000Z",
+  "source": "synthetic",
+  "method": "POST",
+  "operation": "HomeTimeline",
+  "covers": ["tweet-tombstone"],
+  "sanitized": true,
+  "synthetic": true,
+  "notes": "HIPÓTESIS (Art. VIII): no se observó ningún TweetTombstone en el tráfico capturado. Forma documentada públicamente; debe confirmarse con una captura real."
+}

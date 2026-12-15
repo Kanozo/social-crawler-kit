@@ -1,0 +1,310 @@
+{
+  "data": {
+    "feedData": {
+      "edges": [
+        {
+          "request_id": "9e7a6e36-f536-494d-9671-e3a6b77de86d",
+          "node": {
+            "text_post_app_thread": {
+              "thread_header_context": null,
+              "thread_items": [
+                {
+                  "post": {
+                    "pk": "4040842222023062515",
+                    "user": {
+                      "friendship_status": {
+                        "muting": false,
+                        "following": true,
+                        "followed_by": true,
+                        "outgoing_request": false,
+                        "is_private": false,
+                        "blocking": false
+                      },
+                      "id": "63246026418",
+                      "pk": "63246026418",
+                      "text_app_last_visited_time": 1794837794,
+                      "profile_pic_url": "https://scontent-mia5-2.cdninstagram.com/v/t51.2885-19/362330985_120609214429608_8278404837863327483_n.jpg?sig=REDACTED",
+                      "username": "marcelorubensbalboaart",
+                      "text_app_active_hosted_live_chat": null,
+                      "has_onboarded_to_text_post_app": true,
+                      "text_post_app_is_private": false,
+                      "interop_messaging_user_fbid": "17904894276106419",
+                      "is_meta_ai_bot": false,
+                      "full_name": "Marcelo Rubéns Balboa Art",
+                      "transparency_label": null,
+                      "transparency_product": null,
+                      "transparency_product_enabled": false,
+                      "is_verified": false
+                    },
+                    "text_post_app_info": {
+                      "best_of_threads_info": null,
+                      "is_post_unavailable": false,
+                      "pinned_post_info": {
+                        "is_pinned_to_profile": false,
+                        "is_pinned_to_parent_post": false
+                      },
+                      "id": "XDTTextPostAppMediaInfo:18100741757657855",
+                      "share_info": {
+                        "reposted_post": null,
+                        "can_quote_attachment": "allowed",
+                        "quoted_attachment_post": null,
+                        "is_reposted_by_viewer": false,
+                        "can_quote_post": true,
+                        "quoted_post": null,
+                        "quoted_attachment_author_attribution_allowed": true,
+                        "quoted_attachment_post_unavailable": false
+                      },
+                      "show_header_follow": true,
+                      "is_reply": false,
+                      "best_of_threads_attachment_info": null,
+                      "is_ghost_post": false,
+                      "self_thread_info": {
+                        "self_thread_length": 1,
+                        "id": "18121215479472627",
+                        "post_position_in_self_thread": 1
+                      },
+                      "is_spoiler_media": false,
+                      "reply_approval_info": {
+                        "pending_reply_status": null,
+                        "pending_reply_count": null,
+                        "ignored_reply_count": null
+                      },
+                      "tappable_elements": [],
+                      "is_markup": false,
+                      "attachment_tombstone_info": null,
+                      "is_pinched": false,
+                      "special_effects_enabled_str": "",
+                      "reply_control": "everyone",
+                      "tag_header": null,
+                      "custom_like": null,
+                      "direct_reply_count": 56,
+                      "has_viewer_replied": false,
+                      "post_author_reachability_status": null,
+                      "can_reply": true,
+                      "gen_ai_reply_bot_on_media_deny_reason": "UNAVAILABLE",
+                      "ghost_post_exp_time_ms": null,
+                      "ghost_post_approximate_like_count_str": null,
+                      "ghost_post_reply_type": null,
+                      "ghost_post_approximate_reply_count_str": "NONE",
+                      "repost_count": 67,
+                      "quote_count": 10,
+                      "reshare_count": 511,
+                      "link_preview_attachment": null,
+                      "platform_podcast_episode_info": null,
+                      "platform_podcast_info": null,
+                      "can_private_reply": false,
+                      "buddy_application_form_info": null,
+                      "root_post_author": null,
+                      "buddy_application_form_reply_info": null,
+                      "profile_update_attachment_info": null,
+                      "community_voting_progress_attachment_info": null,
+                      "chat_quote_attachment_info": null,
+                      "custom_feed_preview_info": null,
+                      "link_preview_response": null,
+                      "linked_inline_media": null,
+                      "snippet_attachment_info": null,
+                      "game_score_share_info": null,
+                      "public_view_count_card_attachment_info": null,
+                      "community_emoji_update_attachment_info": null,
+                      "community_entity_card_info": null,
+                      "community_champion_card_attachment_info": null,
+                      "community_founding_member_card_attachment_info": null,
+                      "scorecard_attachment_info": null,
+                      "sport_team_allegiance_card_attachment_info": null,
+                      "stitched_attachment_info": null,
+                      "algo_tweaks_info": null,
+                      "text_fragments": {
+                        "fragments": [
+                          {
+                            "fragment_type": "plaintext",
+                            "link_fragment": null,
+                            "mention_fragment": null,
+                            "plaintext": "No importa en qué país o lugar del mundo sucedió,\nlo verdaderamente importante es que sucedió unos de esos momentos qué,por un instante,te hacen creer que la condición humana vale la pena y que es capaz de generar esa magia donde la inocencia derrama el más tangible de los milagros...",
+                            "looking_for_recs_fragment": null,
+                            "cashtag_fragment": null,
+                            "inline_sticker_fragment": null,
+                            "math_fragment": null,
+                            "linkified_web_url": null,
+                            "linkified_in_app_url": null,
+                            "styling_info": null
+                          }
+                        ]
+                      },
+                      "reply_to_author": null,
+                      "reply_to_post_id": null,
+                      "hush_info": null,
+                      "system_status_message": null,
+                      "private_reply_partner": {
+                        "username": "marcelorubensbalboaart",
+                        "id": "63246026418"
+                      },
+                      "fediverse_info": {
+                        "is_federated": false,
+                        "enqueued_for_federation": false,
+                        "federated_like_count": null
+                      },
+                      "community_badge": null,
+                      "author_context_pill": null,
+                      "is_liked_by_root_author": false,
+                      "post_tombstone_info": null
+                    },
+                    "id": "4040842222023062515_63246026418",
+                    "logging_info_token": "<redacted>",
+                    "code": "DgT9Jd1FbPz",
+                    "media_type": 2,
+                    "original_height": 1280,
+                    "original_width": 720,
+                    "product_type": "feed",
+                    "image_versions2": {
+                      "candidates": [
+                        {
+                          "height": 1136,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 640
+                        },
+                        {
+                          "height": 852,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 480
+                        },
+                        {
+                          "height": 568,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 320
+                        },
+                        {
+                          "height": 426,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 240
+                        },
+                        {
+                          "height": 640,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 640
+                        },
+                        {
+                          "height": 640,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 640
+                        },
+                        {
+                          "height": 640,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 640
+                        },
+                        {
+                          "height": 480,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 480
+                        },
+                        {
+                          "height": 320,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 320
+                        },
+                        {
+                          "height": 240,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 240
+                        },
+                        {
+                          "height": 150,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.71878-15/934866157_2332851067287821_7949174588811425231_n.jpg?sig=REDACTED",
+                          "width": 150
+                        }
+                      ]
+                    },
+                    "video_versions": [
+                      {
+                        "height": 1280,
+                        "type": 101,
+                        "url": "https://scontent-mia3-2.cdninstagram.com/o1/v/t16/f2/m84/AQNyoPbwRvHsbPyn7HCAZl2Hhqwblh_zddHCw8caPo1cQzYlW5TfeuRkyMh9tMIAGglZgcGcwoCPD_kUBBRTk-qGG8av79WecJk7A4M.mp4?sig=REDACTED",
+                        "width": 720
+                      },
+                      {
+                        "height": 1280,
+                        "type": 102,
+                        "url": "https://scontent-mia3-2.cdninstagram.com/o1/v/t16/f2/m84/AQNyoPbwRvHsbPyn7HCAZl2Hhqwblh_zddHCw8caPo1cQzYlW5TfeuRkyMh9tMIAGglZgcGcwoCPD_kUBBRTk-qGG8av79WecJk7A4M.mp4?sig=REDACTED",
+                        "width": 720
+                      },
+                      {
+                        "height": 1280,
+                        "type": 103,
+                        "url": "https://scontent-mia3-2.cdninstagram.com/o1/v/t16/f2/m84/AQNyoPbwRvHsbPyn7HCAZl2Hhqwblh_zddHCw8caPo1cQzYlW5TfeuRkyMh9tMIAGglZgcGcwoCPD_kUBBRTk-qGG8av79WecJk7A4M.mp4?sig=REDACTED",
+                        "width": 720
+                      }
+                    ],
+                    "is_paid_partnership": false,
+                    "audio": null,
+                    "caption": {
+                      "text": "No importa en qué país o lugar del mundo sucedió,\nlo verdaderamente importante es que sucedió unos de esos momentos qué,por un instante,te hacen creer que la condición humana vale la pena y que es capaz de generar esa magia donde la inocencia derrama el más tangible de los milagros...",
+                      "can_translate": true,
+                      "has_translation": true,
+                      "pk": "18100741760657855",
+                      "text_translation": null
+                    },
+                    "caption_is_edited": false,
+                    "transcription_data": null,
+                    "carousel_media": null,
+                    "accessibility_caption": null,
+                    "permalink": "https://www.threads.com/@marcelorubensbalboaart/post/DgT9Jd1FbPz",
+                    "canonical_url": null,
+                    "usertags": null,
+                    "is_dash_eligible": 1,
+                    "number_of_qualities": 2,
+                    "video_dash_manifest": "<redacted>",
+                    "has_audio": true,
+                    "caption_add_on": null,
+                    "text_app_music_info": null,
+                    "fbid": "18100741757657855",
+                    "audience": null,
+                    "has_liked": false,
+                    "like_count": 4986,
+                    "__isXDTTextAppMediaInterface": "XDTMediaDict",
+                    "taken_at": 1795925963,
+                    "media_overlay_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "sharing_friction_payload": null
+                    },
+                    "has_viewer_saved": null,
+                    "giphy_media_info": null,
+                    "text_app_glimmer_post_info": null,
+                    "original_lang_for_translations": null,
+                    "detected_language": null,
+                    "source_type": null,
+                    "metaPlace": null,
+                    "meta_place": null,
+                    "gen_ai_detection_method": {
+                      "detection_method": "NONE"
+                    },
+                    "has_high_risk_gen_ai_inform_treatment": false,
+                    "ai_label_info": null,
+                    "injected": null,
+                    "organic_tracking_token": "<redacted>",
+                    "triage_comments": {
+                      "count_up_to": 0
+                    },
+                    "like_and_view_counts_disabled": false,
+                    "view_state_item_type": 132
+                  },
+                  "parent_post_unavailable_reason": null,
+                  "__typename": "XDTThreadItem"
+                }
+              ],
+              "thread_type": "thread",
+              "id": "4040842222023062515",
+              "client_ranking_info": {
+                "is_head_load": false,
+                "ranking_request_type": 6
+              }
+            },
+            "suggested_users": null,
+            "__typename": "XDTFeedItem"
+          },
+          "cursor": null
+        }
+      ]
+    }
+  }
+}

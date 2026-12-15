@@ -1,0 +1,12 @@
+{
+  "platform": "x",
+  "name": "tweet-detail",
+  "captured_at": "2026-11-19T18:10:00.000Z",
+  "source": "graphql",
+  "method": "POST",
+  "operation": "TweetDetail",
+  "query_id": "dQDdKtt882nl-Km98FJGSQ",
+  "covers": ["tweet-detail", "conversation-module", "tweet-selfthread", "reply"],
+  "sanitized": true,
+  "notes": "Recorte real (17 entries → tweet principal + 2 módulos). El tweet principal conserva su bookmark_count real (42500); en los replies se sustituyó por 0 un valor que la captura redactó."
+}

@@ -1,0 +1,780 @@
+{
+  "data": {
+    "searchResults": {
+      "edges": [
+        {
+          "node": {
+            "thread": {
+              "thread_header_context": null,
+              "thread_items": [
+                {
+                  "post": {
+                    "strong_id__": "4038374433915547580_66913117446",
+                    "context__": {
+                      "id": "4038374433915547580_66913117446",
+                      "use_raw_logging_info_token": "<redacted>",
+                      "logging_info_token": "<redacted>"
+                    },
+                    "user": {
+                      "friendship_status": {
+                        "muting": false,
+                        "following": false,
+                        "followed_by": false,
+                        "outgoing_request": false,
+                        "is_private": false,
+                        "blocking": false
+                      },
+                      "id": "66913117446",
+                      "pk": "66913117446",
+                      "text_app_last_visited_time": 1784504613,
+                      "profile_pic_url": "https://instagram.fcps4-2.fna.fbcdn.net/v/t51.2885-19/573323465_1219825463302212_7278921664109726296_n.png?sig=REDACTED",
+                      "username": "odalysmirandasuarez4924",
+                      "text_app_active_hosted_live_chat": null,
+                      "has_onboarded_to_text_post_app": true,
+                      "text_post_app_is_private": false,
+                      "interop_messaging_user_fbid": "17890771800229447",
+                      "is_meta_ai_bot": false,
+                      "full_name": "Odalys Oriol Miranda Suárez",
+                      "transparency_label": null,
+                      "transparency_product": null,
+                      "transparency_product_enabled": false,
+                      "is_verified": false
+                    },
+                    "text_post_app_info": {
+                      "share_info": {
+                        "reposted_post": null,
+                        "can_quote_attachment": "carousel_not_allowed",
+                        "quoted_attachment_post": null,
+                        "is_reposted_by_viewer": false,
+                        "can_quote_post": true,
+                        "quoted_post": null,
+                        "quoted_attachment_author_attribution_allowed": true,
+                        "quoted_attachment_post_unavailable": false
+                      },
+                      "best_of_threads_info": null,
+                      "is_post_unavailable": false,
+                      "pinned_post_info": {
+                        "is_pinned_to_profile": false,
+                        "is_pinned_to_parent_post": false
+                      },
+                      "id": "XDTTextPostAppMediaInfo:18024352250728486",
+                      "tag_header": null,
+                      "gen_ai_reply_bot_on_media_deny_reason": "UNAVAILABLE",
+                      "root_post_author": null,
+                      "custom_feed_preview_info": null,
+                      "platform_podcast_episode_info": null,
+                      "platform_podcast_info": null,
+                      "link_preview_response": null,
+                      "linked_inline_media": null,
+                      "community_emoji_update_attachment_info": null,
+                      "community_champion_card_attachment_info": null,
+                      "community_founding_member_card_attachment_info": null,
+                      "text_fragments": {
+                        "fragments": [
+                          {
+                            "fragment_type": "plaintext",
+                            "link_fragment": null,
+                            "mention_fragment": null,
+                            "plaintext": "Aquí está #Fidel! entre los matanceros de ardiente patriotismo y amor infinito a #CubaLibre. La gala cultural que evoca su legado en la Sala José White presidida por las sutoridad s del Partido y Gobierno en la provincia. Como en la proa del Granma su ejemplo surca la historia.  #CubaViveEnSuHistoria #MatancerosEnVictoria  Radio26 Emisora Matanzas Cuba",
+                            "looking_for_recs_fragment": null,
+                            "cashtag_fragment": null,
+                            "inline_sticker_fragment": null,
+                            "math_fragment": null,
+                            "linkified_web_url": null,
+                            "linkified_in_app_url": null,
+                            "styling_info": null
+                          }
+                        ]
+                      },
+                      "reply_to_author": null,
+                      "private_reply_partner": {
+                        "username": "odalysmirandasuarez4924",
+                        "id": "66913117446"
+                      },
+                      "fediverse_info": {
+                        "is_federated": false,
+                        "enqueued_for_federation": false,
+                        "federated_like_count": null
+                      },
+                      "show_header_follow": true,
+                      "is_reply": false,
+                      "best_of_threads_attachment_info": null,
+                      "is_ghost_post": false,
+                      "self_thread_info": {
+                        "self_thread_length": 1,
+                        "id": "17994813767861509",
+                        "post_position_in_self_thread": 1
+                      },
+                      "is_spoiler_media": false,
+                      "reply_approval_info": {
+                        "pending_reply_status": null,
+                        "pending_reply_count": null,
+                        "ignored_reply_count": null
+                      },
+                      "tappable_elements": [],
+                      "is_markup": false,
+                      "attachment_tombstone_info": null,
+                      "is_pinched": false,
+                      "special_effects_enabled_str": "",
+                      "reply_control": "everyone",
+                      "custom_like": null,
+                      "direct_reply_count": 0,
+                      "has_viewer_replied": false,
+                      "post_author_reachability_status": null,
+                      "can_reply": true,
+                      "ghost_post_exp_time_ms": null,
+                      "ghost_post_approximate_like_count_str": null,
+                      "ghost_post_reply_type": null,
+                      "ghost_post_approximate_reply_count_str": "NONE",
+                      "repost_count": 3,
+                      "quote_count": 0,
+                      "reshare_count": null,
+                      "link_preview_attachment": null,
+                      "can_private_reply": false,
+                      "buddy_application_form_info": null,
+                      "buddy_application_form_reply_info": null,
+                      "profile_update_attachment_info": null,
+                      "community_voting_progress_attachment_info": null,
+                      "chat_quote_attachment_info": null,
+                      "snippet_attachment_info": null,
+                      "game_score_share_info": null,
+                      "public_view_count_card_attachment_info": null,
+                      "community_entity_card_info": null,
+                      "scorecard_attachment_info": null,
+                      "sport_team_allegiance_card_attachment_info": null,
+                      "stitched_attachment_info": null,
+                      "algo_tweaks_info": null,
+                      "reply_to_post_id": null,
+                      "hush_info": null,
+                      "system_status_message": null,
+                      "community_badge": null,
+                      "author_context_pill": null,
+                      "is_liked_by_root_author": false,
+                      "post_tombstone_info": null
+                    },
+                    "pk": "4038374433915547580",
+                    "id": "4038374433915547580_66913117446",
+                    "logging_info_token": "<redacted>",
+                    "original_height": 828,
+                    "original_width": 608,
+                    "image_versions2": {
+                      "candidates": [
+                        {
+                          "height": 828,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 608
+                        },
+                        {
+                          "height": 654,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 480
+                        },
+                        {
+                          "height": 436,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 320
+                        },
+                        {
+                          "height": 327,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 240
+                        },
+                        {
+                          "height": 608,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 608
+                        },
+                        {
+                          "height": 608,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 608
+                        },
+                        {
+                          "height": 608,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 608
+                        },
+                        {
+                          "height": 480,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 480
+                        },
+                        {
+                          "height": 320,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 320
+                        },
+                        {
+                          "height": 240,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 240
+                        },
+                        {
+                          "height": 150,
+                          "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                          "width": 150
+                        }
+                      ]
+                    },
+                    "video_versions": null,
+                    "audio": null,
+                    "carousel_media": [
+                      {
+                        "accessibility_caption": "Photo by Odalys Oriol Miranda Suárez on November 25, 2026. May be an image of military uniform, costume, beret and text.",
+                        "giphy_media_info": null,
+                        "has_audio": null,
+                        "is_dash_eligible": null,
+                        "video_dash_manifest": null,
+                        "image_versions2": {
+                          "candidates": [
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 828,
+                              "width": 608
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 654,
+                              "width": 480
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 436,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 327,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 608,
+                              "width": 608
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 608,
+                              "width": 608
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 608,
+                              "width": 608
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 480,
+                              "width": 480
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 320,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 240,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927854923_29815266508078469_1233031962118742715_n.jpg?sig=REDACTED",
+                              "height": 150,
+                              "width": 150
+                            }
+                          ]
+                        },
+                        "original_height": 828,
+                        "original_width": 608,
+                        "video_versions": null,
+                        "usertags": null,
+                        "number_of_qualities": null,
+                        "text_app_music_info": null,
+                        "user": {
+                          "pk": "66913117446",
+                          "id": "66913117446"
+                        },
+                        "text_post_app_info": {
+                          "share_info": {
+                            "quoted_post": null
+                          },
+                          "tappable_elements": [],
+                          "id": "XDTTextPostAppMediaInfo:18123561617055319",
+                          "ultra_carousel_card_type": null
+                        },
+                        "media_type": 1,
+                        "pk": "4038374422708396137",
+                        "id": "4038374422708396137_66913117446",
+                        "code": "DgLMCQnjqBp",
+                        "fbid": "18123561617055319"
+                      },
+                      {
+                        "accessibility_caption": "Photo by Odalys Oriol Miranda Suárez on November 25, 2026. May be an image of military uniform, flag and text.",
+                        "giphy_media_info": null,
+                        "has_audio": null,
+                        "is_dash_eligible": null,
+                        "video_dash_manifest": null,
+                        "image_versions2": {
+                          "candidates": [
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 438,
+                              "width": 700
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 300,
+                              "width": 480
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 200,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 150,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 438,
+                              "width": 438
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 438,
+                              "width": 438
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 438,
+                              "width": 438
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 438,
+                              "width": 438
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 320,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 240,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia5-2.cdninstagram.com/v/t39.30808-6/927862539_29815266788078441_4847530424753436472_n.jpg?sig=REDACTED",
+                              "height": 150,
+                              "width": 150
+                            }
+                          ]
+                        },
+                        "original_height": 438,
+                        "original_width": 700,
+                        "video_versions": null,
+                        "usertags": null,
+                        "number_of_qualities": null,
+                        "text_app_music_info": null,
+                        "user": {
+                          "pk": "66913117446",
+                          "id": "66913117446"
+                        },
+                        "text_post_app_info": {
+                          "share_info": {
+                            "quoted_post": null
+                          },
+                          "tappable_elements": [],
+                          "id": "XDTTextPostAppMediaInfo:18131440291916904",
+                          "ultra_carousel_card_type": null
+                        },
+                        "media_type": 1,
+                        "pk": "4038374421550792129",
+                        "id": "4038374421550792129_66913117446",
+                        "code": "DgLMCPijv3B",
+                        "fbid": "18131440291916904"
+                      },
+                      {
+                        "accessibility_caption": "Photo by Odalys Oriol Miranda Suárez on November 25, 2026. May be an image of one or more people and text.",
+                        "giphy_media_info": null,
+                        "has_audio": null,
+                        "is_dash_eligible": null,
+                        "video_dash_manifest": null,
+                        "image_versions2": {
+                          "candidates": [
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 1536,
+                              "width": 2048
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 810,
+                              "width": 1080
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 540,
+                              "width": 720
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 480,
+                              "width": 640
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 360,
+                              "width": 480
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 240,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 180,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 1080,
+                              "width": 1080
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 750,
+                              "width": 750
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 640,
+                              "width": 640
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 480,
+                              "width": 480
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 320,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 240,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/929318764_29815267458078374_1505886922226753446_n.jpg?sig=REDACTED",
+                              "height": 150,
+                              "width": 150
+                            }
+                          ]
+                        },
+                        "original_height": 1536,
+                        "original_width": 2048,
+                        "video_versions": null,
+                        "usertags": null,
+                        "number_of_qualities": null,
+                        "text_app_music_info": null,
+                        "user": {
+                          "pk": "66913117446",
+                          "id": "66913117446"
+                        },
+                        "text_post_app_info": {
+                          "share_info": {
+                            "quoted_post": null
+                          },
+                          "tappable_elements": [],
+                          "id": "XDTTextPostAppMediaInfo:18032185550922572",
+                          "ultra_carousel_card_type": null
+                        },
+                        "media_type": 1,
+                        "pk": "4038374420703481999",
+                        "id": "4038374420703481999_66913117446",
+                        "code": "DgLMCOwDhCP",
+                        "fbid": "18032185550922572"
+                      },
+                      {
+                        "accessibility_caption": "Photo by Odalys Oriol Miranda Suárez on November 25, 2026. May be an image of text.",
+                        "giphy_media_info": null,
+                        "has_audio": null,
+                        "is_dash_eligible": null,
+                        "video_dash_manifest": null,
+                        "image_versions2": {
+                          "candidates": [
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 2048,
+                              "width": 1536
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 1440,
+                              "width": 1080
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 960,
+                              "width": 720
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 853,
+                              "width": 640
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 640,
+                              "width": 480
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 427,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 320,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 1080,
+                              "width": 1080
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 750,
+                              "width": 750
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 640,
+                              "width": 640
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 480,
+                              "width": 480
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 320,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 240,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia3-2.cdninstagram.com/v/t39.30808-6/916972858_29815268384744948_5172926646353333705_n.jpg?sig=REDACTED",
+                              "height": 150,
+                              "width": 150
+                            }
+                          ]
+                        },
+                        "original_height": 2048,
+                        "original_width": 1536,
+                        "video_versions": null,
+                        "usertags": null,
+                        "number_of_qualities": null,
+                        "text_app_music_info": null,
+                        "user": {
+                          "pk": "66913117446",
+                          "id": "66913117446"
+                        },
+                        "text_post_app_info": {
+                          "share_info": {
+                            "quoted_post": null
+                          },
+                          "tappable_elements": [],
+                          "id": "XDTTextPostAppMediaInfo:17919318165536819",
+                          "ultra_carousel_card_type": null
+                        },
+                        "media_type": 1,
+                        "pk": "4038374420753839875",
+                        "id": "4038374420753839875_66913117446",
+                        "code": "DgLMCOzDncD",
+                        "fbid": "17919318165536819"
+                      },
+                      {
+                        "accessibility_caption": "Photo by Odalys Oriol Miranda Suárez on November 25, 2026. May be an image of guitar, harmonica and text.",
+                        "giphy_media_info": null,
+                        "has_audio": null,
+                        "is_dash_eligible": null,
+                        "video_dash_manifest": null,
+                        "image_versions2": {
+                          "candidates": [
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 2048,
+                              "width": 1536
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 1440,
+                              "width": 1080
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 960,
+                              "width": 720
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 853,
+                              "width": 640
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 640,
+                              "width": 480
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 427,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 320,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 1080,
+                              "width": 1080
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 750,
+                              "width": 750
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 640,
+                              "width": 640
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 480,
+                              "width": 480
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 320,
+                              "width": 320
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 240,
+                              "width": 240
+                            },
+                            {
+                              "url": "https://scontent-mia5-1.cdninstagram.com/v/t39.30808-6/925274574_29815269371411516_8600936413923981917_n.jpg?sig=REDACTED",
+                              "height": 150,
+                              "width": 150
+                            }
+                          ]
+                        },
+                        "original_height": 2048,
+                        "original_width": 1536,
+                        "video_versions": null,
+                        "usertags": null,
+                        "number_of_qualities": null,
+                        "text_app_music_info": null,
+                        "user": {
+                          "pk": "66913117446",
+                          "id": "66913117446"
+                        },
+                        "text_post_app_info": {
+                          "share_info": {
+                            "quoted_post": null
+                          },
+                          "tappable_elements": [],
+                          "id": "XDTTextPostAppMediaInfo:17983015938069780",
+                          "ultra_carousel_card_type": null
+                        },
+                        "media_type": 1,
+                        "pk": "4038374420669980371",
+                        "id": "4038374420669980371_66913117446",
+                        "code": "DgLMCOuDt7T",
+                        "fbid": "17983015938069780"
+                      }
+                    ],
+                    "accessibility_caption": "No photo description available.",
+                    "usertags": null,
+                    "is_dash_eligible": null,
+                    "number_of_qualities": null,
+                    "video_dash_manifest": null,
+                    "has_audio": null,
+                    "text_app_music_info": null,
+                    "has_liked": false,
+                    "__isXDTTextAppMediaInterface": "XDTMediaDict",
+                    "media_overlay_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "sharing_friction_payload": null
+                    },
+                    "has_viewer_saved": null,
+                    "giphy_media_info": null,
+                    "text_app_glimmer_post_info": null,
+                    "original_lang_for_translations": null,
+                    "metaPlace": null,
+                    "meta_place": null,
+                    "ai_label_info": null,
+                    "injected": null,
+                    "code": "DgLMCbDji-8",
+                    "media_type": 8,
+                    "product_type": "carousel_container",
+                    "is_paid_partnership": false,
+                    "caption": {
+                      "text": "Aquí está #Fidel! entre los matanceros de ardiente patriotismo y amor infinito a #CubaLibre. La gala cultural que evoca su legado en la Sala José White presidida por las sutoridad s del Partido y Gobierno en la provincia. Como en la proa del Granma su ejemplo surca la historia.  #CubaViveEnSuHistoria #MatancerosEnVictoria  Radio26 Emisora Matanzas Cuba",
+                      "can_translate": true,
+                      "has_translation": true,
+                      "pk": "18024352253728486",
+                      "text_translation": null
+                    },
+                    "caption_is_edited": false,
+                    "transcription_data": null,
+                    "permalink": "https://www.threads.com/@odalysmirandasuarez4924/post/DgLMCbDji-8",
+                    "canonical_url": null,
+                    "caption_add_on": null,
+                    "fbid": "18024352250728486",
+                    "audience": null,
+                    "like_count": 6,
+                    "taken_at": 1795631768,
+                    "detected_language": null,
+                    "source_type": null,
+                    "gen_ai_detection_method": {
+                      "detection_method": "NONE"
+                    },
+                    "has_high_risk_gen_ai_inform_treatment": false,
+                    "organic_tracking_token": "<redacted>",
+                    "triage_comments": {
+                      "count_up_to": 0
+                    },
+                    "like_and_view_counts_disabled": false
+                  },
+                  "parent_post_unavailable_reason": null
+                }
+              ],
+              "thread_type": "thread",
+              "id": "4038374433915547580"
+            },
+            "__typename": "XDTSearchThread"
+          },
+          "cursor": ""
+        }
+      ]
+    }
+  }
+}

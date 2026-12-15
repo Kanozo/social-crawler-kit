@@ -1,0 +1,11 @@
+{
+  "platform": "x",
+  "name": "tweet-cases",
+  "captured_at": "2026-11-19T18:05:00.000Z",
+  "source": "graphql",
+  "method": "POST",
+  "operations": ["HomeTimeline", "SearchTimeline"],
+  "covers": ["tweet-text", "tweet-retweet", "tweet-image", "tweet-image-4", "tweet-video", "tweet-gif", "tweet-quote", "tweet-note", "tweet-reply", "tweet-promoted"],
+  "sanitized": true,
+  "notes": "Cada valor es un recorte literal de tweet_results.result observado en tráfico real. Se eliminaron campos no usados por el adaptador (grok_*, edit_control, unmention_data, etc.) y se recortaron las variantes de vídeo a 2."
+}

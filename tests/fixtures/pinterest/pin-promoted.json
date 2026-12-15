@@ -1,0 +1,47 @@
+{
+  "_comment": "pin-promoted — un pin promocionado",
+  "resource_response": {
+    "status": "OK",
+    "data": {
+      "results": [
+        {
+          "id": "555666777888999000",
+          "title": "Curso de español online — Aprende cubano",
+          "description": "Aprende español con acento cubano desde casa. Clase gratuita hoy! @estudiantes_espanol",
+          "created_at": "Wed, 04 Sep 2024 12:00:00 +0000",
+          "pin_url": "https://www.pinterest.com/pin/555666777888999000/",
+          "dominant_color": "#00CED1",
+          "alt_text": "Curso de español online",
+          "is_promoted": true,
+          "pinner": {
+            "id": "99999999",
+            "username": "espanol_online",
+            "full_name": "Español Online",
+            "image_medium_url": "https://i.pinimg.com/140x140_RS/99/88/77/998877.jpg"
+          },
+          "board": {
+            "id": "88888888",
+            "name": "Educación",
+            "url": "/espanol_online/educacion/"
+          },
+          "images": {
+            "orig": {
+              "url": "https://i.pinimg.com/originals/99/88/77/curso-espanol.jpg",
+              "width": 1000,
+              "height": 1000
+            }
+          },
+          "reaction_counts": {
+            "like": 10,
+            "reply": 1
+          },
+          "aggregated_pin_data": {
+            "aggregated_stats": {
+              "saves": 5
+            }
+          }
+        }
+      ]
+    }
+  }
+}

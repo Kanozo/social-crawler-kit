@@ -1,0 +1,15 @@
+{
+  "_comment": "pin-image.meta.json",
+  "name": "pin-image",
+  "platform": "pinterest",
+  "captured_at": "2026-11-23T12:00:00.000Z",
+  "method": "GET",
+  "url": "https://www.pinterest.com/resource/PinDetailResource/get/",
+  "covers": [
+    "image",
+    "single-pin"
+  ],
+  "synthetic": true,
+  "source": "synthetic",
+  "sanitized": true
+}

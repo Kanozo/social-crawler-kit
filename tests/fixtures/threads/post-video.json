@@ -1,0 +1,59 @@
+{
+  "data": {
+    "viewer": {
+      "thread_items": {
+        "edges": [
+          {
+            "node": {
+              "__typename": "ThreadedPost",
+              "pk": "6789012345678901001",
+              "code": "F1dDdEeFfGg",
+              "user": {
+                "pk": "3333333333",
+                "username": "video_creator",
+                "full_name": "Video Creator",
+                "profile_pic_url": "https://example.com/video-avatar.jpg",
+                "is_verified": true
+              },
+              "caption": {
+                "text": "Nuevo video en Threads 🎬"
+              },
+              "taken_at": 1700300000,
+              "like_count": 500,
+              "text_post_app_info": {
+                "content": "Nuevo video en Threads 🎬",
+                "direct_reply_count": 25,
+                "repost_count": 30,
+                "quote_count": 5
+              },
+              "image_versions2": {
+                "candidates": [
+                  {
+                    "url": "https://example.com/video-thumbnail.jpg",
+                    "width": 640,
+                    "height": 480
+                  }
+                ]
+              },
+              "video_versions": [
+                {
+                  "url": "https://example.com/video-post.mp4",
+                  "width": 1280,
+                  "height": 720,
+                  "type": 26
+                },
+                {
+                  "url": "https://example.com/video-post-low.mp4",
+                  "width": 640,
+                  "height": 360,
+                  "type": 22
+                }
+              ],
+              "share_info": null
+            }
+          }
+        ]
+      }
+    }
+  }
+}

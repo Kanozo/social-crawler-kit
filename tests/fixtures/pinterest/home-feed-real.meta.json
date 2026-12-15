@@ -1,0 +1,25 @@
+{
+  "name": "home-feed-real",
+  "platform": "pinterest",
+  "sanitized": true,
+  "captured_at": "2026-11-27T15:56:34Z",
+  "method": "GET",
+  "url": "https://es.pinterest.com/resource/UserHomefeedResource/get/?source_url=%2F&data=%7B%22options%22%3A%7B%22field_set_key%22%3A%22hf_grid%22%7D%7D",
+  "source": "pinterest-real-traffic",
+  "covers": [
+    "feed",
+    "v3_home_feed",
+    "data-array",
+    "pin",
+    "images.orig",
+    "board",
+    "board.owner",
+    "pinner",
+    "reaction_counts",
+    "created_at-http-date",
+    "is_video-false",
+    "carousel_data-video-slot",
+    "videos.video_list"
+  ],
+  "note": "Captura real completa (payload.body parseado, 24 pins) desde .scratch/raw/pinterest-full2. Endpoint UserHomefeedResource/v3_home_feed; resource_response.data es array. Confirma: images.orig presente en 24 pins; board{id,name,url,owner} en 24; pinner completo; reaction_counts con claves numéricas (ej. {\"1\":N}); created_at en HTTP date. aggregated_pin_data.aggregated_stats NO poblado en estos pins de feed (saves ausente). No hay pins top-level con is_video=true; se observa video en carousel_data.carousel_slots[0] de pin 951666965061520857 (is_video false en pin top-level) con videos.video_list V_HLSV4/V_HLSV3_MOBILE (720x960, 5000ms, m3u8+thumbnail) — evidencia de estructura video, no pin de video normal."
+}

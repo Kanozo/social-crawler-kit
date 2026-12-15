@@ -1,0 +1,13 @@
+{
+  "platform": "threads",
+  "name": "user-posts",
+  "captured_at": "2026-11-23T12:00:00.000Z",
+  "source": "graphql",
+  "method": "POST",
+  "operation": "UserPosts",
+  "surface": "user-posts",
+  "post_count": 2,
+  "covers": ["user-feed", "text-post"],
+  "sanitized": true,
+  "notes": "Fixture sintético de perfil de usuario (2 posts en thread_items)."
+}

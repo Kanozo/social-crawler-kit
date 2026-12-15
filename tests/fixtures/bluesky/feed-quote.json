@@ -1,0 +1,40 @@
+{
+  "feed": [
+    {
+      "post": {
+        "uri": "at://did:plc:psnuc7j2lgpazjq5apbcewhg/app.bsky.feed.post/3n2lprjtiw22u",
+        "cid": "bafyreibzntpao7gf5zu4gbpd3fuk2el2qgda4kqmnrxhbthgnzi36tjpuq",
+        "author": {
+          "did": "did:plc:psnuc7j2lgpazjq5apbcewhg",
+          "handle": "example.bsky.social",
+          "displayName": "Example User",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:psnuc7j2lgpazjq5apbcewhg/bafkreiabc123",
+          "labels": [],
+          "createdAt": "2024-01-01T00:00:00.000Z",
+          "verification": { "verifications": [] }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-18T03:00:00.000Z",
+          "langs": ["en"],
+          "text": "I'm currently on maternity leave but resharing this for some context on today's news",
+          "embed": {
+            "$type": "app.bsky.embed.record",
+            "record": {
+              "cid": "bafyreibzntpao7gf5zu4gbpd3fuk2el2qgda4kqmnrxhbthgnzi36tjpuq",
+              "uri": "at://did:plc:psnuc7j2lgpazjq5apbcewhg/app.bsky.feed.post/3mnotdz6y722o"
+            }
+          }
+        },
+        "likeCount": 10,
+        "replyCount": 0,
+        "repostCount": 0,
+        "quoteCount": 0,
+        "bookmarkCount": 0,
+        "indexedAt": "2026-11-18T03:00:00.000Z",
+        "labels": []
+      },
+      "reason": null
+    }
+  ]
+}

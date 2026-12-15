@@ -1,0 +1,103 @@
+{
+  "data": {
+    "viewer": {
+      "thread_items": {
+        "edges": [
+          {
+            "node": {
+              "__typename": "ThreadedPost",
+              "pk": "3456789012345678901",
+              "code": "C1aBcDeFgHi",
+              "user": {
+                "pk": "9876543210",
+                "username": "testuser_one",
+                "full_name": "Test User One",
+                "profile_pic_url": "https://example.com/avatar1.jpg",
+                "is_verified": false
+              },
+              "caption": {
+                "text": "Hola mundo desde Threads! #testing #hola"
+              },
+              "taken_at": 1700000000,
+              "like_count": 42,
+              "comment_count": 7,
+              "text_post_app_info": {
+                "content": "Hola mundo desde Threads! #testing #hola",
+                "direct_reply_count": 3,
+                "repost_count": 1,
+                "quote_count": 0
+              },
+              "image_versions2": null,
+              "video_versions": null,
+              "share_info": null
+            }
+          },
+          {
+            "node": {
+              "__typename": "ThreadedPost",
+              "pk": "3456789012345678902",
+              "code": "C2bCdEfGhIj",
+              "user": {
+                "pk": "9876543211",
+                "username": "testuser_two",
+                "full_name": "Test User Two",
+                "profile_pic_url": "https://example.com/avatar2.jpg",
+                "is_verified": true
+              },
+              "caption": null,
+              "taken_at": 1700003600,
+              "like_count": 100,
+              "comment_count": 12,
+              "text_post_app_info": {
+                "content": "Este es un post con @mention en texto y #hashtags",
+                "direct_reply_count": 5,
+                "repost_count": 10,
+                "quote_count": 2
+              },
+              "image_versions2": {
+                "candidates": [
+                  {
+                    "url": "https://example.com/image1.jpg",
+                    "width": 1080,
+                    "height": 1080
+                  }
+                ]
+              },
+              "video_versions": null,
+              "share_info": null
+            }
+          },
+          {
+            "node": {
+              "__typename": "ThreadedPost",
+              "pk": "3456789012345678903",
+              "code": "C3cDeFgHiJk",
+              "user": {
+                "pk": "9876543212",
+                "username": "testuser_three",
+                "full_name": "Test User Three",
+                "profile_pic_url": "https://example.com/avatar3.jpg",
+                "is_verified": false
+              },
+              "caption": {
+                "text": "Post sin métricas detalladas"
+              },
+              "taken_at": 1700007200,
+              "like_count": 5,
+              "comment_count": 0,
+              "text_post_app_info": {
+                "content": "Post sin métricas detalladas",
+                "direct_reply_count": 0,
+                "repost_count": 0,
+                "quote_count": 0
+              },
+              "image_versions2": null,
+              "video_versions": null,
+              "share_info": null
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "platform": "threads",
+  "name": "post-video-real",
+  "description": "Post real de video extraído de feedData (media_type 2, video_versions + image_versions2 thumbnail).",
+  "captured_at": "2026-11-30T12:31:14.967476+00:00",
+  "source": "https://www.threads.com/api/graphql",
+  "method": "POST",
+  "operation": "BarcelonaFeedPaginationDirectQuery",
+  "surface": "post-video",
+  "post_count": 1,
+  "covers": [
+    "video-post",
+    "video_versions",
+    "image_versions2"
+  ],
+  "sanitized": true,
+  "notes": "Subconjunto del body 0030 con edge del post pk 4040842222023062515 (DgT9Jd1FbPz, marcelorubensbalboaart). video_dash_manifest redactado."
+}

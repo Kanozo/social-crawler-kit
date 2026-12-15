@@ -1,0 +1,13 @@
+{
+  "platform": "threads",
+  "name": "post-repost",
+  "captured_at": "2026-11-23T12:00:00.000Z",
+  "source": "graphql",
+  "method": "POST",
+  "operation": "HomeFeed",
+  "surface": "post-repost",
+  "post_count": 1,
+  "covers": ["repost-post"],
+  "sanitized": true,
+  "notes": "Fixture sintético con reposted_post."
+}

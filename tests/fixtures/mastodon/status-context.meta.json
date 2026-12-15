@@ -1,0 +1,19 @@
+{
+  "platform": "mastodon",
+  "name": "status-context",
+  "description": "Contexto del estado 117716163347154795: ancestors vacío y descendants con dos respuestas.",
+  "captured_at": "2026-12-02T12:34:44Z",
+  "source": "network",
+  "method": "GET",
+  "operation": "statuses/:id/context",
+  "url": "https://mastodon.social/api/v1/statuses/117716163347154795/context",
+  "status_count": 2,
+  "covers": [
+    "statuses/:id/context",
+    "ancestors-descendants",
+    "reply",
+    "mentions"
+  ],
+  "sanitized": true,
+  "notes": "Forma {ancestors:[], descendants:[Status,…]}. Los dos descendants responden a 117716163347154795 y mencionan a enriquesantiago. Los ids de las respuestas no están presentes en status-detail.json."
+}

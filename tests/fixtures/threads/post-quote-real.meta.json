@@ -1,0 +1,16 @@
+{
+  "platform": "threads",
+  "name": "post-quote-real",
+  "description": "Post real quote extraído de feedData.",
+  "captured_at": "2026-11-30T12:31:14.985111+00:00",
+  "source": "https://www.threads.com/api/graphql",
+  "method": "POST",
+  "operation": "BarcelonaFeedPaginationDirectQuery",
+  "surface": "post-quote",
+  "post_count": 1,
+  "covers": [
+    "quote-post"
+  ],
+  "sanitized": true,
+  "notes": "Subconjunto del body 0061 con edge del post pk 4041789970276803383 (DgXUpBLFeM3, amalfitanovito)."
+}

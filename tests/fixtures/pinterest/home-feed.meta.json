@@ -1,0 +1,16 @@
+{
+  "_comment": "home-feed.meta.json — metadata de saneamiento",
+  "name": "home-feed",
+  "platform": "pinterest",
+  "captured_at": "2026-11-23T10:00:00.000Z",
+  "method": "GET",
+  "url": "https://www.pinterest.com/resource/HomeFeedResource/get/",
+  "covers": [
+    "text",
+    "image",
+    "hashtags-mentions"
+  ],
+  "synthetic": true,
+  "source": "synthetic",
+  "sanitized": true
+}

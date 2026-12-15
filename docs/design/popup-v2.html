@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Crawler — mockup del panel (SPEC-017)</title>
+<style>
+  /* ============================================================
+     SPEC-017 — mockup estático del popup. Sin dependencias,
+     sin fuentes remotas. Abrir junto a specs/SPEC-017-panel-popup.md.
+     ============================================================ */
+
+  :root {
+    --ink: #0E1417;
+    --panel: #141C20;
+    --panel-2: #101719;
+    --line: #243037;
+    --line-soft: #1B252A;
+    --text: #E8EEF1;
+    --muted: #93A6AE;
+    --dim: #6E828C;
+    --signal: #E0A458;
+    --ok: #6FBF8B;
+    --dup: #6F8494;
+    --reject: #D9A05B;
+    --fail: #E4695F;
+
+    --fb: #6E8FD1;
+    --ig: #C77BA6;
+    --bs: #6FA8C9;
+    --x: #A9B4BB;
+    --th: #C9C2B4;
+    --pt: #C9616A;
+    --ma: #9B84D6;
+
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { background: #080B0D; color: var(--text); font-family: var(--sans); }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 64px;
+    gap: 16px;
+  }
+
+  .mock-note {
+    width: 420px;
+    font-size: 11px;
+    color: var(--dim);
+    line-height: 1.6;
+  }
+  .mock-note strong { color: var(--muted); font-weight: 600; }
+  .mock-note a { color: var(--signal); text-decoration: none; }
+  .mock-note a:hover { text-decoration: underline; }
+
+  /* ---------- ventana ---------- */
+  .popup {
+    width: 420px;
+    height: 600px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  /* ---------- cabecera ---------- */
+  .top {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-2);
+  }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .brand h1 {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .1px;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .brand p {
+    margin-top: 3px;
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    color: var(--ok);
+    white-space: nowrap;
+  }
+  .live::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 3px rgba(111, 191, 139, .14);
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  .live.is-stale { color: var(--dim); }
+  .live.is-stale::before { background: var(--dim); box-shadow: none; animation: none; }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+  }
+
+  /* interruptor */
+  .switch { display: inline-flex; align-items: center; cursor: pointer; }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch .track {
+    width: 32px; height: 18px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #0B1114;
+    position: relative;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .switch .track::after {
+    content: "";
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--dim);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .switch input:checked + .track { background: rgba(224, 164, 88, .18); border-color: rgba(224, 164, 88, .55); }
+  .switch input:checked + .track::after { transform: translateX(14px); background: var(--signal); }
+  .switch input:focus-visible + .track { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+  /* ---------- cinta ---------- */
+  .tape-block {
+    flex: 0 0 auto;
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tape {
+    display: flex;
+    gap: 2px;
+    height: 10px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--line-soft);
+  }
+  .tape span { display: block; height: 100%; }
+  .tape .t-ok { background: var(--ok); }
+  .tape .t-dup { background: var(--dup); }
+  .tape .t-reject { background: var(--reject); }
+  .tape .t-fail { background: var(--fail); }
+  .tape .t-pending {
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(147, 166, 174, .34) 0 3px,
+      rgba(147, 166, 174, .10) 3px 6px
+    );
+  }
+
+  .legend {
+    margin-top: 9px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px 8px;
+  }
+  .legend div { min-width: 0; }
+  .legend b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .legend small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .legend .k-ok b { color: var(--ok); }
+  .legend .k-dup b { color: var(--dup); }
+  .legend .k-reject b { color: var(--reject); }
+  .legend .k-fail b { color: var(--fail); }
+
+  .pending-note {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: var(--dim);
+  }
+  .pending-note b { color: var(--muted); font-weight: 600; }
+
+  /* ---------- pestañas ---------- */
+  .tabs {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 2px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-2);
+  }
+  .tab {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11.5px;
+    padding: 9px 8px 8px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--signal); }
+  .tab:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; border-radius: 3px; }
+
+  /* ---------- paneles ---------- */
+  .panels { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  .panel {
+    display: none;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .panel[data-active="true"] { display: block; }
+  #panel-actividad[data-active="true"] { display: flex; flex-direction: column; overflow: hidden; }
+  .scroll-area { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .scroll-area::-webkit-scrollbar { width: 8px; }
+  .scroll-area::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+  #panel-actividad .errors { flex: 0 0 auto; background: var(--ink); }
+  .panel::-webkit-scrollbar { width: 8px; }
+  .panel::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+  /* ---------- aviso ---------- */
+  .notice {
+    margin: 10px 12px 0;
+    padding: 8px 10px;
+    border: 1px solid rgba(224, 164, 88, .35);
+    background: rgba(224, 164, 88, .07);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .notice b { color: var(--signal); font-weight: 600; }
+  .notice a { color: var(--signal); }
+
+  /* ---------- plataformas ---------- */
+  .plat-list { padding: 4px 0 2px; }
+  .plat {
+    display: grid;
+    grid-template-columns: 3px 22px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px 7px 9px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .plat:last-child { border-bottom: 0; }
+  .plat .edge { width: 3px; height: 22px; border-radius: 2px; background: var(--dim); }
+  .mark {
+    width: 22px; height: 22px;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--h, var(--dim)) 32%, var(--line));
+    background: color-mix(in srgb, var(--h, var(--dim)) 10%, #0B1114);
+  }
+  .mark .logo {
+    display: block;
+    width: 13px; height: 13px;
+    background-color: var(--h, var(--dim));
+    -webkit-mask-image: var(--m);
+    mask-image: var(--m);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+  .plat .who { min-width: 0; }
+  .plat .name { font-size: 12.5px; color: var(--text); line-height: 1.2; }
+  .plat .state { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .state .bad { color: var(--fail); }
+  .state .idle { color: var(--dim); }
+  .state .warn { color: var(--reject); }
+
+  .plat .fig { text-align: right; }
+  .plat .count {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .plat .meter {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+  .meter .bar {
+    width: 46px; height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .meter .bar i { display: block; height: 100%; background: var(--ok); }
+  .meter .pct { font-size: 9.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .plat.is-off { opacity: .5; }
+  .plat.is-off .edge { background: var(--dim); }
+  .plat.is-off .bar i { background: var(--dim); }
+
+  .switch.sm .track { width: 26px; height: 15px; border-radius: 8px; }
+  .switch.sm .track::after { width: 9px; height: 9px; }
+  .switch.sm input:checked + .track::after { transform: translateX(11px); }
+
+  /* roadmap */
+  .roadmap { border-top: 1px solid var(--line); }
+  .roadmap > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .roadmap > summary::-webkit-details-marker { display: none; }
+  .roadmap > summary::before {
+    content: "";
+    width: 0; height: 0;
+    border-left: 4px solid var(--dim);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    transition: transform .12s ease;
+  }
+  .roadmap[open] > summary::before { transform: rotate(90deg); }
+  .roadmap > summary:hover { color: var(--text); }
+  .roadmap .items { padding: 0 12px 10px 22px; font-size: 11px; color: var(--dim); line-height: 1.7; }
+
+  /* ---------- errores ---------- */
+  .errors { border-top: 1px solid var(--line); padding-bottom: 8px; }
+  .errors-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 9px 12px 4px;
+  }
+  .errors-head h2 {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .errors-head button {
+    appearance: none; border: 0; background: none; padding: 0;
+    font: inherit; font-size: 10.5px; color: var(--muted); cursor: pointer;
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .errors-head button:hover { color: var(--signal); }
+
+  .err {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    gap: 8px;
+    padding: 6px 12px;
+    border-top: 1px solid var(--line-soft);
+    align-items: start;
+  }
+  .err time {
+    font-size: 10px;
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+  .err .body { min-width: 0; }
+  .err .line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    display: inline-block;
+    font-size: 9.5px;
+    letter-spacing: .2px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    background: rgba(147, 166, 174, .06);
+  }
+  .chip.fail { color: var(--fail); border-color: rgba(228, 105, 95, .35); background: rgba(228, 105, 95, .07); }
+  .err .plat-name { font-size: 10.5px; color: var(--muted); }
+  .err .msg {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .err .msg em { font-style: normal; color: var(--dim); }
+  .err a.go {
+    color: var(--dim);
+    text-decoration: none;
+    font-size: 12px;
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  .err a.go:hover { color: var(--signal); background: rgba(224, 164, 88, .08); }
+  .err a.go:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+
+  /* ---------- destinos ---------- */
+  .sink {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .sink .s-name { font-size: 12.5px; }
+  .sink .s-state { font-size: 10.5px; color: var(--muted); }
+  .sink .s-state .on { color: var(--ok); }
+  .sink .s-state .off { color: var(--dim); }
+  .sink .s-state .bad { color: var(--fail); }
+  .sink .s-figs {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    text-align: right;
+    align-self: center;
+    font-size: 10.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .sink .s-figs b { font-family: var(--serif); font-size: 14px; color: var(--text); font-weight: 700; }
+  .sink .s-figs .bad { color: var(--fail); }
+  .sink .actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .btn {
+    appearance: none;
+    font: inherit;
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    background: #0F1619;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .btn:hover { border-color: #33434C; }
+  .btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+  .btn.primary { border-color: rgba(224, 164, 88, .5); color: var(--signal); background: rgba(224, 164, 88, .07); }
+  .btn.ghost { background: none; color: var(--muted); }
+  .btn.danger { color: var(--fail); border-color: rgba(228, 105, 95, .3); }
+
+  /* ---------- ajustes ---------- */
+  .group { padding: 10px 12px 12px; border-bottom: 1px solid var(--line); }
+  .group:last-child { border-bottom: 0; }
+  .group h2 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .field { margin-bottom: 8px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+  .field input, .field select {
+    width: 100%;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text);
+    background: #0B1114;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 5px 7px;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--signal); outline-offset: -1px; border-color: transparent; }
+  .field .hint { margin-top: 3px; font-size: 10px; color: var(--dim); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .inline { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; }
+  .inline span { font-size: 12px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<p class="mock-note">
+  <strong>SPEC-017 · mockup del panel.</strong> Ventana de 420 × 600 px con datos de ejemplo.
+  Clic en las pestañas; el interruptor y el bloque del roadmap son funcionales.
+  La spec está en <a href="../../specs/SPEC-017-panel-popup.md">specs/SPEC-017-panel-popup.md</a>.
+</p>
+
+<div class="popup" role="application" aria-label="Vista previa del popup de Social Crawler">
+
+  <!-- cabecera -->
+  <header class="top">
+    <div class="brand">
+      <h1>Social Crawler</h1>
+      <p>7 plataformas · 2 destinos activos · 2 con errores</p>
+    </div>
+    <span class="live" id="live">en vivo</span>
+    <label class="switch" title="Captura activa">
+      <input type="checkbox" checked id="master">
+      <span class="track"></span>
+      <span class="sr-only">Captura activa</span>
+    </label>
+  </header>
+
+  <!-- cinta -->
+  <div class="tape-block">
+    <div class="tape" role="img"
+         aria-label="386 capturados: 312 entregados, 41 duplicados, 12 rechazados, 5 fallidos, 16 pendientes">
+      <span class="t-ok" style="width:80.8%"></span>
+      <span class="t-dup" style="width:10.6%"></span>
+      <span class="t-reject" style="width:3.1%"></span>
+      <span class="t-fail" style="width:1.3%"></span>
+      <span class="t-pending" style="width:4.2%"></span>
+    </div>
+    <div class="legend">
+      <div class="k-ok"><b>312</b><small>entregados</small></div>
+      <div class="k-dup"><b>41</b><small>duplicados</small></div>
+      <div class="k-reject"><b>12</b><small>rechazados</small></div>
+      <div class="k-fail"><b>5</b><small>fallidos</small></div>
+    </div>
+    <p class="pending-note"><b>16 pendientes</b> en cola · 386 capturados desde el último reseteo</p>
+  </div>
+
+  <!-- pestañas -->
+  <div class="tabs" role="tablist" aria-label="Secciones del panel">
+    <button class="tab" role="tab" id="tab-actividad" aria-controls="panel-actividad" aria-selected="true" tabindex="0">Actividad</button>
+    <button class="tab" role="tab" id="tab-destinos" aria-controls="panel-destinos" aria-selected="false" tabindex="-1">Destinos</button>
+    <button class="tab" role="tab" id="tab-ajustes" aria-controls="panel-ajustes" aria-selected="false" tabindex="-1">Ajustes</button>
+  </div>
+
+  <div class="panels">
+
+    <!-- ACTIVIDAD -->
+    <section class="panel" role="tabpanel" id="panel-actividad" aria-labelledby="tab-actividad" data-active="true" tabindex="0">
+
+      <div class="scroll-area">
+      <div class="plat-list">
+        <div class="plat">
+          <span class="edge" style="background:var(--fb)"></span>
+          <span class="mark" style="--h:var(--fb)"><i class="logo" style="--m:url('logos/facebook.svg')"></i></span>
+          <div class="who">
+            <div class="name">Facebook</div>
+            <div class="state">activa · 92 % entregado</div>
+          </div>
+          <div class="fig">
+            <div class="count">2.140</div>
+            <div class="meter"><span class="bar"><i style="width:92%"></i></span><span class="pct">92 %</span></div>
+          </div>
+        </div>
+
+        <div class="plat">
+          <span class="edge" style="background:var(--ig)"></span>
+          <span class="mark" style="--h:var(--ig)"><i class="logo" style="--m:url('logos/instagram.svg')"></i></span>
+          <div class="who">
+            <div class="name">Instagram</div>
+            <div class="state">activa · 71 % entregado</div>
+          </div>
+          <div class="fig">
+            <div class="count">1.002</div>
+            <div class="meter"><span class="bar"><i style="width:71%"></i></span><span class="pct">71 %</span></div>
+          </div>
+        </div>
+
+        <div class="plat">
+          <span class="edge" style="background:var(--x)"></span>
+          <span class="mark" style="--h:var(--x)"><i class="logo" style="--m:url('logos/x.svg')"></i></span>
+          <div class="who">
+            <div class="name">X</div>
+            <div class="state">activa · 88 % entregado · <span class="bad">3 fallos</span></div>
+          </div>
+          <div class="fig">
+            <div class="count">318</div>
+            <div class="meter"><span class="bar"><i style="width:88%"></i></span><span class="pct">88 %</span></div>
+          </div>
+        </div>
+
+        <div class="plat">
+          <span class="edge" style="background:var(--th)"></span>
+          <span class="mark" style="--h:var(--th)"><i class="logo" style="--m:url('logos/threads.svg')"></i></span>
+          <div class="who">
+            <div class="name">Threads</div>
+            <div class="state">activa · 96 % entregado</div>
+          </div>
+          <div class="fig">
+            <div class="count">540</div>
+            <div class="meter"><span class="bar"><i style="width:96%"></i></span><span class="pct">96 %</span></div>
+          </div>
+        </div>
+
+        <div class="plat">
+          <span class="edge" style="background:var(--ma)"></span>
+          <span class="mark" style="--h:var(--ma)"><i class="logo" style="--m:url('logos/mastodon.svg')"></i></span>
+          <div class="who">
+            <div class="name">Mastodon</div>
+            <div class="state">activa · <span class="idle">sin datos todavía</span></div>
+          </div>
+          <div class="fig">
+            <div class="count">0</div>
+            <div class="meter"><span class="bar"><i style="width:0%"></i></span><span class="pct">—</span></div>
+          </div>
+        </div>
+
+        <div class="plat">
+          <span class="edge" style="background:var(--bs)"></span>
+          <span class="mark" style="--h:var(--bs)"><i class="logo" style="--m:url('logos/bluesky.svg')"></i></span>
+          <div class="who">
+            <div class="name">Bluesky</div>
+            <div class="state">inactiva</div>
+          </div>
+          <div class="fig">
+            <label class="switch sm" title="Activar Bluesky">
+              <input type="checkbox">
+              <span class="track"></span>
+              <span class="sr-only">Activar Bluesky</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="plat is-off">
+          <span class="edge" style="background:var(--pt)"></span>
+          <span class="mark" style="--h:var(--pt)"><i class="logo" style="--m:url('logos/pinterest.svg')"></i></span>
+          <div class="who">
+            <div class="name">Pinterest</div>
+            <div class="state">inactiva</div>
+          </div>
+          <div class="fig">
+            <label class="switch sm" title="Activar Pinterest">
+              <input type="checkbox">
+              <span class="track"></span>
+              <span class="sr-only">Activar Pinterest</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <details class="roadmap">
+        <summary>En el roadmap: 5 redes sin adaptador</summary>
+        <div class="items">Reddit · YouTube · TikTok · Telegram público · WhatsApp canales</div>
+      </details>
+      </div>
+
+      <div class="errors">
+        <div class="errors-head">
+          <h2>Errores recientes</h2>
+          <button type="button">Ver los 5</button>
+        </div>
+
+        <div class="err">
+          <time>12:04</time>
+          <div class="body">
+            <div class="line"><span class="chip fail">envío</span><span class="plat-name">Telegram</span></div>
+            <div class="msg">429 · reintento agotado tras 3 intentos <em>· fb-918273</em></div>
+          </div>
+          <a class="go" href="#" aria-label="Abrir post fallido">↗</a>
+        </div>
+
+        <div class="err">
+          <time>11:58</time>
+          <div class="body">
+            <div class="line"><span class="chip fail">parse</span><span class="plat-name">X</span></div>
+            <div class="msg">respuesta no reconocida <em>· HomeTimeline</em></div>
+          </div>
+          <a class="go" href="#" aria-label="Abrir post fallido">↗</a>
+        </div>
+
+        <div class="err">
+          <time>11:41</time>
+          <div class="body">
+            <div class="line"><span class="chip">validación</span><span class="plat-name">—</span></div>
+            <div class="msg">sin fecha ni autor utilizables</div>
+          </div>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINOS -->
+    <section class="panel" role="tabpanel" id="panel-destinos" aria-labelledby="tab-destinos" tabindex="0">
+
+      <div class="sink">
+        <div class="s-name">Telegram</div>
+        <div class="s-figs"><b>309</b> enviados · <span class="bad">4 fallidos</span></div>
+        <div class="s-state"><span class="on">activo</span> · bot y grupo configurados</div>
+        <div class="actions">
+          <button class="btn" type="button">Probar envío</button>
+          <button class="btn ghost" type="button">Cambiar credenciales</button>
+        </div>
+      </div>
+
+      <div class="sink">
+        <div class="s-name">JSON local</div>
+        <div class="s-figs"><b>312</b> guardados · <span>0 fallidos</span></div>
+        <div class="s-state"><span class="on">activo</span> · un archivo por plataforma y día</div>
+        <div class="actions">
+          <button class="btn primary" type="button">Exportar JSON</button>
+          <button class="btn ghost" type="button">Cambiar formato</button>
+        </div>
+      </div>
+
+      <div class="sink">
+        <div class="s-name">API de ingesta</div>
+        <div class="s-figs"><b>0</b> enviados · <span>0 fallidos</span></div>
+        <div class="s-state"><span class="off">sin configurar</span> · falta la URL y la clave</div>
+        <div class="actions">
+          <button class="btn" type="button">Configurar API</button>
+        </div>
+      </div>
+
+      <div class="notice">
+        <b>2 destinos activos.</b> Si desactivas todos, la extensión deja de capturar (el aviso
+        aparece aquí y en Actividad).
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section class="panel" role="tabpanel" id="panel-ajustes" aria-labelledby="tab-ajustes" tabindex="0">
+
+      <div class="group">
+        <h2>Captura</h2>
+        <div class="inline">
+          <span>Captura activa</span>
+          <label class="switch" title="Captura activa">
+            <input type="checkbox" checked>
+            <span class="track"></span>
+            <span class="sr-only">Captura activa</span>
+          </label>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="retries">Reintentos por envío</label>
+            <input id="retries" type="number" min="1" max="10" value="3">
+          </div>
+          <div class="field">
+            <label for="settle">Espera antes de enviar</label>
+            <input id="settle" type="text" value="2,5 s">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ignored">Operaciones ignoradas</label>
+          <input id="ignored" type="text" value="markers, notifications, trends/tags">
+          <div class="hint">Separadas por coma. Se aplican a todas las plataformas.</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Datos</h2>
+        <div class="inline">
+          <span>386 posts en el registro local</span>
+          <button class="btn primary" type="button">Exportar</button>
+        </div>
+        <div class="actions" style="display:flex;gap:6px;margin-top:6px">
+          <button class="btn danger" type="button">Resetear contadores</button>
+          <button class="btn danger" type="button">Limpiar URLs vistas</button>
+        </div>
+        <div class="hint" style="margin-top:6px">Las dos acciones piden confirmación en línea antes de ejecutarse.</div>
+      </div>
+
+      <div class="group">
+        <h2>Versión</h2>
+        <div class="hint">Social Crawler 3.1.0 · Firefox MV2 · sin telemetría</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  // Pestañas: clic, flechas, Home/End (patrón ARIA de tablist).
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) {
+      return document.getElementById(t.getAttribute('aria-controls'));
+    });
+
+    function select(index, focus) {
+      tabs.forEach(function (t, i) {
+        var on = i === index;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[i].setAttribute('data-active', on ? 'true' : 'false');
+      });
+      if (focus) tabs[index].focus();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(i, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = tabs.length - 1;
+        if (next !== null) { e.preventDefault(); select(next, true); }
+      });
+    });
+
+    // Interruptor maestro: apaga el indicador de vivo (demostración visual).
+    var master = document.getElementById('master');
+    var live = document.getElementById('live');
+    master.addEventListener('change', function () {
+      live.classList.toggle('is-stale', !master.checked);
+      live.textContent = master.checked ? 'en vivo' : 'en pausa';
+    });
+  })();
+</script>
+</body>
+</html>

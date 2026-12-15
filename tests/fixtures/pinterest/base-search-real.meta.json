@@ -1,0 +1,22 @@
+{
+  "name": "base-search-real",
+  "platform": "pinterest",
+  "sanitized": true,
+  "captured_at": "2026-11-27T15:18:33Z",
+  "method": "GET",
+  "url": "https://es.pinterest.com/resource/BaseSearchResource/get/?source_url=%2Fsearch%2Fpins%2F%3Fq%3Dfidel%2520castro%26rs%3Dtyped&data=%7B%22options%22%3A%7B%22appliedProductFilters%22%3A%22---%22%2C%22article%22%3Anull%2C%22auto_correction_disabled%22%3Afalse%2C%22corpus%22%3Anull%2C%22customized_rerank_type%22%3Anull%2C%22domains%22%3Anull%2C%22filters%22%3Anull%2C%22journey_depth%22%3Anull%2C%22page_size%22%3Anull%2C%22price_max%22%3Anull%2C%22price_min%22%3Anull%2C%22query_pin_sigs%22%3Anull%2C%22query%22%3A%22fidel%20castro%22%2C%22redux_normalize_feed%22%3Atrue%2C%22request_params%22%3Anull%2C%22rs%22%3A%22typed%22%2C%22scope%22%3A%22pins%22%2C%22selected_one_bar_modules%22%3Anull%2C%22seoDrawerEnabled%22%3Afalse%2C%22source_id%22%3Anull%2C%22source_module_id%22%3Anull%2C%22source_url%22%3A%22%2Fsearch%2Fpins%2F%3Fq%3Dfidel%2520castro%26rs%3Dtyped%22%2C%22top_pin_id%22%3Anull%2C%22top_pin_ids%22%3Anull%7D%2C%22context%22%3A%7B%7D%7D&_=1783117652222",
+  "source": "pinterest-real-traffic",
+  "covers": [
+    "base-search",
+    "v3_search_pins",
+    "results",
+    "images.orig",
+    "board",
+    "reaction_counts",
+    "created_at-http-date",
+    "pinner",
+    "link",
+    "rich_summary"
+  ],
+  "note": "Cuerpo completo parseable (re-captura 2026-11-27T15:18:33Z, sin truncado del envoltorio). endpoint_name=v3_search_pins, resource_response.data.results con 24 pins. Sin pins de video ni rich_metadata en esta muestra; aggregated_pin_data solo node_id."
+}

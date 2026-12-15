@@ -1,0 +1,13 @@
+{
+  "platform": "threads",
+  "name": "home-feed",
+  "captured_at": "2026-11-23T12:00:00.000Z",
+  "source": "graphql",
+  "method": "POST",
+  "operation": "HomeFeed",
+  "surface": "home-feed",
+  "post_count": 3,
+  "covers": ["feed-home", "text-post", "repost", "quote"],
+  "sanitized": true,
+  "notes": "Fixture sintético con estructura Relay/GraphQL para home feed de Threads (3 posts: texto, repost, quote)."
+}

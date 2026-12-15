@@ -1,0 +1,18 @@
+{
+  "platform": "mastodon",
+  "name": "account-statuses",
+  "description": "Estados de una cuenta: un estado público simple de enriquesantiago.",
+  "captured_at": "2026-12-02T12:35:30Z",
+  "source": "network",
+  "method": "GET",
+  "operation": "accounts/:id/statuses",
+  "url": "https://mastodon.social/api/v1/accounts/113911151503176551/statuses?exclude_replies=true&exclude_direct=true",
+  "status_count": 1,
+  "covers": [
+    "accounts/:id/statuses",
+    "text-post",
+    "visibility-public"
+  ],
+  "sanitized": true,
+  "notes": "Array de Status. El id de cuenta 113911151503176551 coincide con el autor de status-detail.json. Estado sin media, sin tags y con edited_at null."
+}

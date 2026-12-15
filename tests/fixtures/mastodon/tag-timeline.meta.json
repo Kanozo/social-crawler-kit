@@ -1,0 +1,21 @@
+{
+  "platform": "mastodon",
+  "name": "tag-timeline",
+  "description": "Timeline de la etiqueta presentacion: un estado largo editado y una respuesta con mentions, in_reply_to_id y edited_at.",
+  "captured_at": "2026-12-02T12:33:59Z",
+  "source": "network",
+  "method": "GET",
+  "operation": "timelines/tag",
+  "url": "https://mastodon.social/api/v1/timelines/tag/presentacion?local=false",
+  "status_count": 2,
+  "covers": [
+    "timelines/tag",
+    "long-text",
+    "reply",
+    "mentions",
+    "edited_at",
+    "hashtags"
+  ],
+  "sanitized": true,
+  "notes": "Etiqueta inferida del contenido: ambos estados traen tags[].name = presentacion y enlaces a /tags/presentacion. El primer estado es largo y tiene edited_at; el segundo es una respuesta (in_reply_to_id) con mentions y edited_at null."
+}

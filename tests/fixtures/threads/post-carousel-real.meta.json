@@ -1,0 +1,17 @@
+{
+  "platform": "threads",
+  "name": "post-carousel-real",
+  "description": "Post real carrusel (media_type 8) extraído de searchResults.",
+  "captured_at": "2026-11-30T12:27:36.277383+00:00",
+  "source": "https://www.threads.com/graphql/query",
+  "method": "POST",
+  "operation": "BarcelonaSearchResultsRefetchableQuery",
+  "surface": "post-carousel",
+  "post_count": 1,
+  "covers": [
+    "carousel-post",
+    "media_type_8"
+  ],
+  "sanitized": true,
+  "notes": "Subconjunto del search 122736 con edge del post pk 4038374433915547580 (DgLMCbDji-8, odalysmirandasuarez4924, 5 imágenes)."
+}

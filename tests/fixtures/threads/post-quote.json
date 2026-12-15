@@ -1,0 +1,65 @@
+{
+  "data": {
+    "viewer": {
+      "thread_items": {
+        "edges": [
+          {
+            "node": {
+              "__typename": "ThreadedPost",
+              "pk": "7890123456789012001",
+              "code": "G1eEeFfGgHh",
+              "user": {
+                "pk": "4444444444",
+                "username": "quoter",
+                "full_name": "Quote User",
+                "profile_pic_url": "https://example.com/quoter-avatar.jpg",
+                "is_verified": false
+              },
+              "caption": {
+                "text": "Esto es genial! 👇"
+              },
+              "taken_at": 1700400000,
+              "like_count": 75,
+              "text_post_app_info": {
+                "content": "Esto es genial! 👇",
+                "direct_reply_count": 8,
+                "repost_count": 2,
+                "quote_count": 1,
+                "share_info": {
+                  "quoted_post": {
+                    "post": {
+                      "pk": "7890123456789012999",
+                      "code": "Z9zZzYyXxWw",
+                      "user": {
+                        "pk": "5555555555",
+                        "username": "original_author",
+                        "full_name": "Original Author",
+                        "profile_pic_url": "https://example.com/original-avatar.jpg",
+                        "is_verified": true
+                      },
+                      "caption": {
+                        "text": "Este es el post original que cito"
+                      },
+                      "taken_at": 1700350000,
+                      "like_count": 200,
+                      "text_post_app_info": {
+                        "content": "Este es el post original que cito",
+                        "direct_reply_count": 15,
+                        "repost_count": 10,
+                        "quote_count": 3
+                      },
+                      "image_versions2": null,
+                      "video_versions": null
+                    }
+                  }
+                }
+              },
+              "image_versions2": null,
+              "video_versions": null
+            }
+          }
+        ]
+      }
+    }
+  }
+}

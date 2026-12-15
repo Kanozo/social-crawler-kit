@@ -1,0 +1,17 @@
+{
+  "name": "search-fidel-real",
+  "captured_at": "2026-11-27T14:15:17Z",
+  "method": "GET",
+  "covers": [
+    "search",
+    "pins",
+    "query",
+    "es.pinterest.com",
+    "dominio-regional"
+  ],
+  "source": "pinterest-real-traffic",
+  "url": "https://es.pinterest.com/search/pins/?q=cuba&rs=typed",
+  "note": "Fixture real capturado con /recon de Pinterest (es.pinterest.com, búsqueda #Fidel per etiqueta de tarea). Cuerpo es HTML de la página de búsqueda (content_type text/html), no JSON de API. Sin secretos.",
+  "platform": "pinterest",
+  "sanitized": true
+}

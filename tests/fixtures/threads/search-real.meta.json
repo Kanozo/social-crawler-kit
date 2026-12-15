@@ -1,0 +1,17 @@
+{
+  "platform": "threads",
+  "name": "search-real",
+  "description": "Búsqueda real (BarcelonaSearchResultsRefetchableQuery) con searchResults.edges[].node.thread.thread_items[].post.",
+  "captured_at": "2026-11-30T12:31:15.037897+00:00",
+  "source": "https://www.threads.com/graphql/query",
+  "method": "POST",
+  "operation": "BarcelonaSearchResultsRefetchableQuery",
+  "surface": "search",
+  "post_count": 16,
+  "covers": [
+    "search-results",
+    "searchResults"
+  ],
+  "sanitized": true,
+  "notes": "Body completo saneado."
+}

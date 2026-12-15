@@ -1,0 +1,33 @@
+{
+  "feed": [
+    {
+      "post": {
+        "uri": "at://did:plc:53yglkjhcmisrrkcne6ffwcy/app.bsky.feed.post/3mg35a7hnek2f",
+        "cid": "bafyreibzntpao7gf5zu4gbpd3fuk2el2qgda4kqmnrxhbthgnzi36tjpuq",
+        "author": {
+          "did": "did:plc:53yglkjhcmisrrkcne6ffwcy",
+          "handle": "zurdobo7.bsky.social",
+          "displayName": "Zurdo",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:53yglkjhcmisrrkcne6ffwcy/bafkreiabc123",
+          "labels": [],
+          "createdAt": "2024-11-18T13:47:09.246Z",
+          "verification": { "verifications": [] }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-03-02T11:22:11.922Z",
+          "langs": ["es"],
+          "text": "Somos cuba"
+        },
+        "likeCount": 1,
+        "replyCount": 0,
+        "repostCount": 1,
+        "quoteCount": 0,
+        "bookmarkCount": 0,
+        "indexedAt": "2026-03-02T11:22:11.922Z",
+        "labels": []
+      },
+      "reason": null
+    }
+  ]
+}

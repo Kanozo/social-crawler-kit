@@ -1,0 +1,12 @@
+{
+  "platform": "threads",
+  "name": "post-video",
+  "captured_at": "2026-11-23T12:00:00.000Z",
+  "source": "graphql",
+  "method": "POST",
+  "surface": "post-video",
+  "post_count": 1,
+  "covers": ["video-post"],
+  "sanitized": true,
+  "notes": "Fixture sintético con video (video_versions)."
+}

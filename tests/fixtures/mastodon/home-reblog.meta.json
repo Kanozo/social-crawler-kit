@@ -1,0 +1,19 @@
+{
+  "platform": "mastodon",
+  "name": "home-reblog",
+  "description": "Timeline home con un reblog (wrapper externo con url:null, content:\"\" y uri .../activity) y un estado simple con hashtags.",
+  "captured_at": "2026-12-02T12:33:19Z",
+  "source": "network",
+  "method": "GET",
+  "operation": "timelines/home",
+  "url": "https://mastodon.social/api/v1/timelines/home?exclude_direct=true",
+  "status_count": 2,
+  "covers": [
+    "timelines/home",
+    "reblog-wrapper",
+    "hashtags",
+    "visibility-public"
+  ],
+  "sanitized": true,
+  "notes": "El wrapper del reblog (account rober@masto.es) llega con url:null, content vacío y uri terminada en /activity; el estado real vive en reblog (josclac_69). El segundo estado es simple, público y con tags. Sin tokens ni cookies observados."
+}

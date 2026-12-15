@@ -1,0 +1,27 @@
+{
+  "name": "pin-video-real",
+  "platform": "pinterest",
+  "sanitized": true,
+  "captured_at": "2026-11-27T18:11:23Z",
+  "method": "GET",
+  "url": "https://es.pinterest.com/resource/BaseSearchResource/get/",
+  "source": "pinterest-real-traffic",
+  "covers": [
+    "pin-video",
+    "v3_search_pins",
+    "data-results",
+    "is_video-absent",
+    "videos.video_list-object",
+    "V_HLSV4",
+    "V_HLSV3_MOBILE",
+    "video-duration-ms",
+    "video-thumbnail",
+    "m3u8",
+    "images.orig",
+    "board",
+    "pinner",
+    "reaction_counts-numeric",
+    "created_at-http-date"
+  ],
+  "note": "Captura real completa (payload.body parseado) desde .scratch/raw/pinterest-full2-video. Endpoint BaseSearchResource/v3_search_pins; resource_response.data.results[0] es pin id=1106407833490096899 (yanetmartinezcordero/Social). Pin con videos.video_list en formato OBJETO (no array): claves V_HLSV4/V_HLSV3_MOBILE con {url m3u8, width=360, height=640, duration=10833, thumbnail}. El pin NO tiene campo is_video en top-level (undefined/ausente). images.orig 1320x2347, reaction_counts={\"1\":8}, created_at HTTP date, board/pinner presentes, aggregated_pin_data.aggregated_stats ausente. Confirma estructura real de video distinta a la sintética anterior (array video_list[].video_resources[].src)."
+}

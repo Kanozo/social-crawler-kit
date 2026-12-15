@@ -1,0 +1,485 @@
+{
+  "resource_response": {
+    "status": "success",
+    "code": 0,
+    "endpoint_name": "v3_search_pins",
+    "data": {
+      "results": [
+        {
+          "node_id": "UGluOjExMDY0MDc4MzM0OTAwOTY4OTk=",
+          "aggregated_pin_data": {
+            "node_id": "QWdncmVnYXRlZFBpbkRhdGE6MzgyNjM2Nzk3Njc4MTgzODkxMg=="
+          },
+          "is_eligible_for_related_products": false,
+          "promoted_is_removable": false,
+          "image_signature": "0faac2a12c477487cd9180fc2f1e0085",
+          "is_promoted": false,
+          "board": {
+            "node_id": "Qm9hcmQ6MTEwNjQwNzkwMjE0NzA3ODI5NQ==",
+            "pin_count": 124,
+            "board_order_modified_at": "Sun, 22 Nov 2026 23:10:41 +0000",
+            "collaborator_count": 0,
+            "collaborating_users": [],
+            "cover_images": {
+              "236x": {
+                "url": "https://i.pinimg.com/236x/1c/b3/f9/1cb3f92d76d1687213bda3a151f0c80b.jpg",
+                "width": 236
+              }
+            },
+            "image_cover_url": "https://i.pinimg.com/200x150/1c/b3/f9/1cb3f92d76d1687213bda3a151f0c80b.jpg",
+            "images": {
+              "236x": [
+                {
+                  "url": "https://i.pinimg.com/236x/27/39/50/2739502741f3ea5bb214fdf8865a123b.jpg",
+                  "width": 236,
+                  "height": 419,
+                  "dominant_color": "#928068"
+                },
+                {
+                  "url": "https://i.pinimg.com/236x/96/12/76/961276ab019f95f1793d32ab6251fc77.jpg",
+                  "width": 236,
+                  "height": 423,
+                  "dominant_color": "#403731"
+                },
+                {
+                  "url": "https://i.pinimg.com/236x/9d/9f/91/9d9f91b4379f3a92f7c1e47ba44bcd7a.jpg",
+                  "width": 236,
+                  "height": 419,
+                  "dominant_color": "#AC7A5F"
+                },
+                {
+                  "url": "https://i.pinimg.com/236x/67/bd/88/67bd88ffa646a137078551612fc3a92f.jpg",
+                  "width": 236,
+                  "height": 419,
+                  "dominant_color": "#9E9380"
+                },
+                {
+                  "url": "https://i.pinimg.com/236x/43/24/f4/4324f48937a65daac6f7ce7f280ceea8.jpg",
+                  "width": 236,
+                  "height": 419,
+                  "dominant_color": "#8D7B6A"
+                },
+                {
+                  "url": "https://i.pinimg.com/236x/76/db/bb/76dbbb4eb701d3bb1409cc988de204bb.jpg",
+                  "width": 236,
+                  "height": 419,
+                  "dominant_color": "#C4B2A8"
+                },
+                {
+                  "url": "https://i.pinimg.com/236x/84/4f/f5/844ff578b069a55e34df81db2fa8fb0e.jpg",
+                  "width": 236,
+                  "height": 364,
+                  "dominant_color": "#6A4E3D"
+                },
+                {
+                  "url": "https://i.pinimg.com/236x/6e/7e/47/6e7e478c330c51b252c207b418954a3d.jpg",
+                  "width": 236,
+                  "height": 132,
+                  "dominant_color": "#B4A08E"
+                },
+                {
+                  "url": "https://i.pinimg.com/236x/df/06/fb/df06fbfcee8924ce4e94df3ba2c6e3bc.jpg",
+                  "width": 236,
+                  "height": 314,
+                  "dominant_color": "#37487A"
+                },
+                {
+                  "url": "https://i.pinimg.com/236x/57/f6/ba/57f6ba93e66178c45bcafcf8faa2600b.jpg",
+                  "width": 236,
+                  "height": 419,
+                  "dominant_color": "#7A6968"
+                }
+              ]
+            },
+            "image_cover_hd_url": "https://i.pinimg.com/474x/1c/b3/f9/1cb3f92d76d1687213bda3a151f0c80b.jpg",
+            "owner": {
+              "node_id": "VXNlcjoxMTA2NDA3OTcwODY0MzQ3NjA4",
+              "is_verified_merchant": false,
+              "verified_identity": {},
+              "image_medium_url": "https://s.pinimg.com/images/user/default_75.png",
+              "is_ads_only_profile": false,
+              "image_small_url": "https://s.pinimg.com/images/user/default_30.png",
+              "image_large_url": "https://s.pinimg.com/images/user/default_140.png",
+              "id": "1106407970864347608",
+              "full_name": "Yanet UGC",
+              "username": "yanetmartinezcordero",
+              "follower_count": 5,
+              "is_primary_website_verified": false
+            },
+            "name": "Social",
+            "section_count": 0,
+            "pin_thumbnail_urls": [
+              "https://i.pinimg.com/150x150/27/39/50/2739502741f3ea5bb214fdf8865a123b.jpg",
+              "https://i.pinimg.com/150x150/96/12/76/961276ab019f95f1793d32ab6251fc77.jpg",
+              "https://i.pinimg.com/150x150/9d/9f/91/9d9f91b4379f3a92f7c1e47ba44bcd7a.jpg",
+              "https://i.pinimg.com/150x150/67/bd/88/67bd88ffa646a137078551612fc3a92f.jpg",
+              "https://i.pinimg.com/150x150/43/24/f4/4324f48937a65daac6f7ce7f280ceea8.jpg"
+            ],
+            "type": "board",
+            "url": "/yanetmartinezcordero/_tpd_social/",
+            "id": "1106407902147078295",
+            "is_collaborative": false
+          },
+          "is_eligible_for_pre_loved_goods_label": false,
+          "videos": {
+            "node_id": "VmlkZW86NTUxNjUzODQwMzcwOTEyNzM1NA==",
+            "video_list": {
+              "V_HLSV4": {
+                "url": "https://v1.pinimg.com/videos/iht/hls/48/6c/51/486c5177f49a2c101e2b019af400969e.m3u8",
+                "width": 360,
+                "height": 640,
+                "duration": 10833,
+                "thumbnail": "https://i.pinimg.com/videos/thumbnails/originals/48/6c/51/486c5177f49a2c101e2b019af400969e.0000000.jpg"
+              },
+              "V_HLSV3_MOBILE": {
+                "url": "https://v1.pinimg.com/videos/iht/hls/48/6c/51/486c5177f49a2c101e2b019af400969e.m3u8",
+                "width": 360,
+                "height": 640,
+                "duration": 10833,
+                "thumbnail": "https://i.pinimg.com/videos/thumbnails/originals/48/6c/51/486c5177f49a2c101e2b019af400969e.0000000.jpg"
+              }
+            },
+            "id": "5516538403709127354"
+          },
+          "type": "pin",
+          "reaction_counts": {
+            "1": 8
+          },
+          "link_utm_applicable_and_replaced": 1,
+          "description": "O paciencia 😂😂cuando acabo de salir de la reunión de padres y me acuerdo que soy cubana 🇨🇺 #madrescubanas #cuba #cubanosporelmundo #cubanos #humor #parati #cubanosenusa #madresehijos #viral",
+          "grid_title": "",
+          "title": "",
+          "is_oos_product": false,
+          "tracking_params": "CwABAAAAEDQzMzU1NjMwNTQ1ODA1MjEGAAMACAsABwAAAApuZ2FwaS9wcm9kCwANAAAAEDI1OTg1NjYyNjQ1MzIyODcLAA4AAAALZG9ja2VyLXByb2QLAA8AAAAMdW5pdHktc2VhcmNoDAAQCAABAAAAAQIAAwEAAA",
+          "promoted_is_lead_ad": false,
+          "is_eligible_for_filters": false,
+          "is_stale_product": false,
+          "is_downstream_promotion": false,
+          "is_eligible_for_web_closeup": false,
+          "image_crop": {
+            "min_y": 0,
+            "max_y": 1
+          },
+          "did_its": [],
+          "is_eligible_for_pdp": false,
+          "closeup_unified_attribution": {
+            "node_id": "VXNlcjoxMTA2NDA3OTcwODY0MzQ3NjA4",
+            "is_verified_merchant": false,
+            "verified_identity": {},
+            "image_medium_url": "https://s.pinimg.com/images/user/default_75.png",
+            "is_ads_only_profile": false,
+            "image_small_url": "https://s.pinimg.com/images/user/default_30.png",
+            "image_large_url": "https://s.pinimg.com/images/user/default_140.png",
+            "id": "1106407970864347608",
+            "full_name": "Yanet UGC",
+            "username": "yanetmartinezcordero",
+            "follower_count": 5,
+            "is_primary_website_verified": false
+          },
+          "dominant_color": "#b2a19f",
+          "shopping_flags": [],
+          "id": "1106407833490096899",
+          "is_go_linkless": false,
+          "link_domain": {
+            "id": "www.instagram.com"
+          },
+          "images": {
+            "170x": {
+              "width": 236,
+              "height": 419,
+              "url": "https://i.pinimg.com/236x/0f/aa/c2/0faac2a12c477487cd9180fc2f1e0085.jpg"
+            },
+            "236x": {
+              "width": 236,
+              "height": 419,
+              "url": "https://i.pinimg.com/236x/0f/aa/c2/0faac2a12c477487cd9180fc2f1e0085.jpg"
+            },
+            "474x": {
+              "width": 474,
+              "height": 842,
+              "url": "https://i.pinimg.com/474x/0f/aa/c2/0faac2a12c477487cd9180fc2f1e0085.jpg"
+            },
+            "736x": {
+              "width": 736,
+              "height": 1308,
+              "url": "https://i.pinimg.com/736x/0f/aa/c2/0faac2a12c477487cd9180fc2f1e0085.jpg"
+            },
+            "orig": {
+              "width": 1320,
+              "height": 2347,
+              "url": "https://i.pinimg.com/originals/0f/aa/c2/0faac2a12c477487cd9180fc2f1e0085.jpg"
+            }
+          },
+          "should_open_in_stream": false,
+          "pinner": {
+            "node_id": "VXNlcjoxMTA2NDA3OTcwODY0MzQ3NjA4",
+            "is_verified_merchant": false,
+            "verified_identity": {},
+            "image_medium_url": "https://s.pinimg.com/images/user/default_75.png",
+            "is_ads_only_profile": false,
+            "image_small_url": "https://s.pinimg.com/images/user/default_30.png",
+            "image_large_url": "https://s.pinimg.com/images/user/default_140.png",
+            "id": "1106407970864347608",
+            "full_name": "Yanet UGC",
+            "username": "yanetmartinezcordero",
+            "follower_count": 5,
+            "is_primary_website_verified": false
+          },
+          "domain": "instagram.com",
+          "created_at": "Thu, 03 Sep 2026 20:17:20 +0000",
+          "access": [],
+          "ad_match_reason": 0,
+          "link": "https://www.instagram.com/reel/DPkP1vkCfWZ/",
+          "utm_link": "https://www.instagram.com/reel/DPkP1vkCfWZ/?utm_source=Pinterest&utm_medium=organic",
+          "is_prefetch_enabled": false
+        }
+      ]
+    }
+  },
+  "client_context": {
+    "ads_grid_title_truncation_pharma_enabled": false,
+    "context_log_duplicate_suppression_enabled": false,
+    "web_paid_partnership_grid_labeling_enabled": true,
+    "analysis_ua": {
+      "app_type": 5,
+      "app_version": "",
+      "browser_name": "Firefox",
+      "browser_version": "150.0",
+      "device_type": null,
+      "device": "Other",
+      "os_name": "Linux",
+      "os_version": ""
+    },
+    "app_type_detailed": 5,
+    "app_version": "78f39b6",
+    "autologin": null,
+    "browser_name": "Firefox",
+    "browser_type": 4,
+    "browser_version": "150.0",
+    "cookie_consent_french_territories_enabled": false,
+    "country": "CU",
+    "country_from_hostname": "ES",
+    "country_from_ip": "CU",
+    "csp_nonce": "d14f7e5fd5779c049e7a5f25f5dae1d0",
+    "current_url": "https://es.pinterest.com/resource/BaseSearchResource/get/",
+    "debug": false,
+    "deep_link": "",
+    "enabled_advertiser_countries": [
+      "AR",
+      "AT",
+      "AU",
+      "BE",
+      "BR",
+      "CA",
+      "CH",
+      "CL",
+      "CO",
+      "DE",
+      "DK",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "IE",
+      "IT",
+      "JP",
+      "LU",
+      "MX",
+      "NL",
+      "NO",
+      "NZ",
+      "PT",
+      "SE",
+      "US"
+    ],
+    "facebook_token": null,
+    "full_path": "/resource/BaseSearchResource/get/",
+    "http_referrer": "https://es.pinterest.com/",
+    "impersonator_user_id": null,
+    "invite_code": "",
+    "invite_sender_id": "",
+    "is_authenticated": true,
+    "is_bot": "false",
+    "is_perf_metrics_bot": false,
+    "is_vpn": false,
+    "is_proxy": false,
+    "is_tor": false,
+    "is_hosting": false,
+    "has_geo_is_anon": false,
+    "has_dcip": false,
+    "is_unauth_botspam_asn": false,
+    "is_full_page": false,
+    "is_managed_advertiser": false,
+    "is_mobile_agent": false,
+    "is_shop_the_pin_campaign_whitelisted": true,
+    "is_sterling_on_steroids": false,
+    "is_tablet_agent": false,
+    "language": "es",
+    "locale": "es-MX",
+    "origin": "https://es.pinterest.com",
+    "path": "/resource/BaseSearchResource/get/",
+    "placed_experiences": null,
+    "referrer": null,
+    "region_from_ip": "03",
+    "request_host": "es.pinterest.com",
+    "request_identifier": "4335563054580521",
+    "social_bot": "",
+    "stage": "prod",
+    "sterling_on_steroids_ldap": null,
+    "sterling_on_steroids_user_type": null,
+    "theme": "light",
+    "gestalt_theme": "deniminklc",
+    "unauth_id": "bb3a178295a24165baeb9abf2a548801",
+    "seo_debug": false,
+    "user_agent_can_use_native_app": false,
+    "user_agent_platform": "other",
+    "user_agent_platform_version": null,
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:150.0) Gecko/20100101 Firefox/150.0",
+    "user": {
+      "node_id": "VXNlcjo4NDMxNTg0OTg4OTU0MTI1Mzk=",
+      "capabilities": {
+        "download_high_quality_pins": {
+          "value": false,
+          "source": "code",
+          "limit": null,
+          "used": null,
+          "remaining": null,
+          "period_end_ms": null,
+          "consumption_read_failed": false
+        }
+      },
+      "ip_country": "CU",
+      "exclude_from_search": false,
+      "connected_to_dropbox": false,
+      "partner": null,
+      "gplus_url": "https://plus.google.com/105022941771416858116",
+      "is_eligible_for_image_only_grid": true,
+      "nags": [],
+      "verified_identity": {},
+      "domain_url": null,
+      "has_mfa_enabled": false,
+      "country": "CU",
+      "age_in_years": 40,
+      "image_xlarge_url": "https://s.pinimg.com/images/user/default_280.png",
+      "gender": "male",
+      "type": "user",
+      "show_personal_boutique": false,
+      "image_large_url": "https://s.pinimg.com/images/user/default_140.png",
+      "connected_to_facebook": false,
+      "pin_count": 136,
+      "allow_marketing_cookies": true,
+      "last_name": "Kanozo",
+      "phone_number_end": "",
+      "verified_user_websites": [],
+      "connected_to_youtube": false,
+      "push_package_user_id": "843158498895412539:qxVBdqf8ZtNAwiyZe7V2OsXD_Vc",
+      "ip_region": "03",
+      "can_enable_mfa": false,
+      "teen_safety_options_url": null,
+      "phone_number": "REDACTED",
+      "is_private_profile": false,
+      "third_party_ads_personalization": false,
+      "created_at": "Thu, 05 Mar 2020 21:59:25 +0000",
+      "twitter_publish_enabled": false,
+      "email": "REDACTED",
+      "connected_to_etsy": false,
+      "autoplay_videos_on_wifi_enabled": true,
+      "facebook_id": "",
+      "is_candidate_for_parental_control_passcode": false,
+      "is_parental_control_passcode_verification_pending": false,
+      "opt_in_private_account": false,
+      "allow_switch_between_private_and_public_profile": true,
+      "third_party_marketing_tracking_enabled": false,
+      "has_password": false,
+      "verified_domains": [],
+      "image_small_url": "https://s.pinimg.com/images/user/default_30.png",
+      "full_name": "Gonzalo Kanozo",
+      "allow_analytic_cookies": true,
+      "unverified_phone_number": null,
+      "connected_to_instagram": false,
+      "listed_website_url": null,
+      "domain_verified": false,
+      "connected_to_google": false,
+      "should_show_messaging": true,
+      "is_under_18": false,
+      "has_quicksave_board": true,
+      "personalize_from_offsite_browsing": false,
+      "custom_gender": null,
+      "ads_only_profile_site": null,
+      "analytics_is_logging_enabled": false,
+      "autoplay_videos_on_cellular_enabled": true,
+      "is_matured_new_user": false,
+      "should_default_comments_off": false,
+      "unverified_phone_country": null,
+      "is_any_website_verified": false,
+      "facebook_timeline_enabled": false,
+      "image_medium_url": "https://s.pinimg.com/images/user/default_75.png",
+      "is_partner": false,
+      "first_name": "Gonzalo",
+      "epik": "dj0yJnU9cjlFZ1hCcnZSTHpWdlZUYTY1Y1ViNEFYLUNIS3l0dDgmcD0yJm49dUM4SlJTaGRJTkY3eHZTTl9qQmd3QSZ0PUFBQUFBR3NKeG5j",
+      "is_write_banned": false,
+      "login_state": 1,
+      "unverified_phone_number_without_country": "",
+      "profile_discovered_public": null,
+      "phone_country": null,
+      "username": "gonzalokanozo",
+      "resurrection_info": {
+        "type": "resurrection_info",
+        "id": "None",
+        "resurrection_dt": null
+      },
+      "can_edit_search_privacy": true,
+      "parental_control_anonymized_email": null,
+      "weight_loss_ads_opted_out": false,
+      "id": "843158498895412539",
+      "search_privacy_enabled": false,
+      "allow_personalization_cookies": true,
+      "is_ads_only_profile": false,
+      "is_parental_control_passcode_enabled": false,
+      "is_under_16": false,
+      "website_url": null,
+      "connected_to_microsoft": false,
+      "is_high_risk": false,
+      "twitter_url": null,
+      "facebook_publish_stream_enabled": false
+    },
+    "utm_campaign": null,
+    "visible_url": "/search/pins/?q=cuba%20video&rs=typed"
+  },
+  "resource": {
+    "name": "BaseSearchResource",
+    "options": {
+      "bookmarks": [
+        "Y2JVSG81V2sxcmNHRlpWM1J5VFVaU2NsWlVWbGhXTVVZMldXdFZOVll4U1hwVVdHUlhVak5vVkZZeWMzaGphekZaVW14b1YxSlZjRkZXYlhSV1pVVTFWMVZzYUdwU2VsWlBWRlZvVTJWV1pISlhhM1JYVm10V05sVldVbE5XVjBwMVVXNUdWVlpzVlhoVmJGcExWbFphYzJOSGJGZFdiRmt5Vm1wS01HRXhTblJXYTJScFUwWktWRmxzYUVOVU1YQllaRVYwYWsxV1NqRlpNRnByWVVVeFdWRnNiRlppUjJoeVZsVmFTMU5HVm5WUmJHaHBWMFZLV1ZkV1pEUmpiVlpYV2toU2FWSXdXbTlaYkdoT1pERlplRnBJWkZKTmExcFhWRlpXVjFVeVNsbFJhemxXWVRGd1IxcFdXbE5XYkhCSFYyMTRhVk5GU2xkWFZtaDNWVEZSZUZOWWFHaE5NbWhXVm0weFUyRkdiRmhsU0U1WFZteHdWbFpIY3pWaFZscDBaRVJhVjFJelFsQlVhMXBTWlVaT2MxcEhSbE5TTWswMVdtdGFWMU5YU2paVmF6VlRWMGRvUmxkc1ZsZGhNV1J6VjFod2FGSkdjRmxaYTJSdVpXeHdWMVpVUmxkV01Ga3lWbGR6TlZZeFNuUmtSRlpYVW0xU00xWXljM2hTYXpWWFZteFdXRkl6YUZCWFZtTjRZVzFXYzFSWWJHdFNNMUpYV1d0YVMxSldhM2RWYlRsV1VtdHNORlV5TlU5WFIwcFZVbXRrVlZaV1ZqUldNRnBUVmxaT2NrOVdaRTVXV0VGM1ZtdGtNR0V4V25SVldHUk9WbGRvVmxsc2FFTlZSbFp4VW14YWJGWnNTbGRXVnpBMVlWWmFWVkp1YUZoaGF6VjZWa1JHV21ReFdsbGhSbWhYWWxaS1RGWkdXbFpsUms1SFZXeFdVbUY2YkZoVmJYaFhUa1paZVdSR1RsZE5hM0JZV1RCYWIxWXhXa1pqUlRsYVZqTlNTRlJzV2xKbFJsWjBUMWRvVGxZelVURldWRVpUVkRGa2MxZHJaRmRYUjNoV1ZGVmtVMWRHYkZkWGJtUnFWbXhhVmxWdGN6VmhWMHAwWVVaR1YxWXphR2haVkVFMVVXeENWVTFVYUU1aGJGVXhWREJTVmsxck5YRlRWRXBQVWtaV05sUlhjRXBPUlRVMVkwVm9WbFpZWkhoYWExSkRZVVUxVlZkVVZtRlNNVnB6VjFaU2FrMUZPVlZWV0dST1VqQXdlRmRzWkZkaFZteHhXVE5vVGxaSFRURlhiRkpoWWtVeFNGZFlaR0ZTUm5CdlYxZHdTMkZyTlhGVldHeFBVakJWTUZReFVuTmlSVEZJVTFST1RtRnRjM2hYVjNCTFlVVTFObFpVVWxCU01XdDVWRlZTVDA5R1VuSldiR2h0VVZRd09XWkVTVEZQVkdjeFRtcFplVTVxVVRGTmVrbDVUMFJqY1ZJeFJrMUxibmN4VGxkTk1scHFaM2hPYWsweldsZFZkMDVFVlRSWlZFa3pXV3BXYlU0eVdUSk5iVlUxVFZSamVFNXRUWGhOUkVKcVdXcFJNazFYU210T2FrRjRUa1JKTVU1VVRUUk9WRlpvVGtSRk5GbHFVVEpaVkZVMFprVTFSbFl6ZHowPXxVSG81UmxsNlNsQmliRkp3Wkc1V01WTlVNV1pQVkU1bVRGUkdPRTFxVlRWUFJGVXlUbXBKTWs1RVZYcE5ha2swVG5sd1NGVlZkM0ZtUkVKcFRWUldhMDVFVFhsUFZGbDRXV3BXYUU1cVNUVk5SMUpxVG1wcmQwMVVVVFJOVkdkNFRucENhazU2WjNwUFIxcG9UV3BWZUUxcVdUVk5NazVwVFhwTk1VNUVTbWxOZW14dFdtcFNhRTlFWXpSYVJGSTRWR3RXV0daQlBUMD18Tm9uZXwyNTk4NTY2MjY0NTMyMjg3KkdRTCp8OTM0MmYyZDFlMjNiNmVmMDlhZGI3NTdlYWMyYjg5MzNjZDM1YWY0NTYzMjNiYzA3NDZiMmE0M2RkMzRkMTJjN3xORVd8"
+      ],
+      "query": "cuba video",
+      "scope": "pins",
+      "appliedProductFilters": "---",
+      "domains": null,
+      "user": null,
+      "seoDrawerEnabled": false,
+      "applied_unified_filters": null,
+      "auto_correction_disabled": false,
+      "filter_genai": false,
+      "journey_depth": null,
+      "source_id": null,
+      "source_module_id": null,
+      "source_url": "/search/pins/?q=cuba%20video&rs=typed",
+      "static_feed": false,
+      "selected_one_bar_modules": null,
+      "query_pin_sigs": null,
+      "page_size": null,
+      "gated": null,
+      "price_max": null,
+      "price_min": null,
+      "query_pins": null,
+      "request_params": null,
+      "top_pin_ids": null,
+      "article": null,
+      "corpus": null,
+      "filters": null,
+      "rs": "typed"
+    }
+  },
+  "request_identifier": "4335563054580521"
+}

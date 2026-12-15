@@ -1,0 +1,19 @@
+{
+  "platform": "mastodon",
+  "name": "search-synthetic",
+  "description": "Respuesta sintética de /api/v2/search con la forma documentada {accounts, statuses, hashtags, collections}. El cuerpo real no se capturó en el recon.",
+  "captured_at": "2026-12-02T12:40:00Z",
+  "source": "synthetic",
+  "method": "GET",
+  "operation": "search",
+  "url": "https://mastodon.social/api/v2/search?q=presentacion&resolve=true&limit=11",
+  "status_count": 1,
+  "covers": [
+    "search",
+    "search-statuses",
+    "hashtags",
+    "visibility-public"
+  ],
+  "sanitized": true,
+  "notes": "Fixture sintético (Art. VIII): no se observó el cuerpo real de /api/v2/search. Solo prueba la forma {statuses} en parse; los datos son inventados y mínimos. Los statuses de búsqueda se filtran igual que los de una timeline."
+}

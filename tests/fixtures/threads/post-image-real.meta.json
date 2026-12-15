@@ -1,0 +1,18 @@
+{
+  "platform": "threads",
+  "name": "post-image-real",
+  "description": "Post real de imagen extraído de feedData (media_type 1, accessibility_caption, hashtags).",
+  "captured_at": "2026-11-30T12:31:14.971562+00:00",
+  "source": "https://www.threads.com/api/graphql",
+  "method": "POST",
+  "operation": "BarcelonaFeedPaginationDirectQuery",
+  "surface": "post-image",
+  "post_count": 1,
+  "covers": [
+    "image-post",
+    "accessibility_caption",
+    "hashtag"
+  ],
+  "sanitized": true,
+  "notes": "Subconjunto del body 0035 con edge del post pk 4041696047000879500 (DgW_SQTloGM, julianrios73). Saneado."
+}

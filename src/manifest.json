@@ -1,0 +1,95 @@
+{
+  "manifest_version": 2,
+  "name": "Social Crawler",
+  "version": "3.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "fb-crawler@a11c52ec-a40e-4676-9730-2acd82556e5b",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent",
+          "browsingActivity"
+        ],
+        "optional": [
+          "technicalAndInteraction"
+        ]
+      }
+    }
+  },
+  "description": "Captura posts de redes sociales de forma pasiva y los envia a Telegram y/o JSON local",
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "downloads",
+    "https://*.facebook.com/*",
+    "https://*.fbcdn.net/*",
+    "https://*.instagram.com/*",
+    "https://api.telegram.org/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://public.api.bsky.app/*",
+    "https://bsky.app/*",
+    "https://cdn.bsky.app/*",
+    "https://video.bsky.app/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://threads.net/*",
+    "https://www.threads.net/*",
+    "https://threads.com/*",
+    "https://www.threads.com/*",
+    "https://pinterest.com/*",
+    "https://www.pinterest.com/*",
+    "https://mastodon.social/*"
+  ],
+  "background": {
+    "scripts": [
+      "lib/core/namespace.js",
+      "lib/core/registry.js",
+      "lib/config.js",
+      "lib/platforms/facebook/graphql-parser.js",
+      "lib/platforms/facebook/post-extractor.js",
+      "lib/platforms/facebook/reels-parser.js",
+      "lib/platforms/instagram/ig-post-extractor.js",
+      "lib/platforms/instagram/index.js",
+      "lib/post-dispatcher.js",
+      "lib/core/pipeline.js",
+      "lib/sinks/sinks.js",
+      "lib/sinks/sink-telegram.js",
+      "lib/sinks/sink-local-idb.js",
+      "lib/sinks/sink-local.js",
+      "lib/sinks/sink-api.js",
+      "lib/stats.js",
+      "lib/platforms/facebook/url-classifier.js",
+      "lib/platforms/facebook/index.js",
+      "lib/platforms/bluesky/index.js",
+      "lib/platforms/threads/index.js",
+      "lib/platforms/x/index.js",
+      "lib/platforms/pinterest/index.js",
+      "lib/platforms/mastodon/index.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.facebook.com/*", "https://*.instagram.com/*", "https://bsky.app/*", "https://x.com/*", "https://twitter.com/*", "https://threads.net/*", "https://www.threads.net/*", "https://threads.com/*", "https://www.threads.com/*", "https://*.pinterest.com/*", "https://pinterest.com/*"],
+      "js": [
+        "lib/core/namespace.js",
+        "lib/core/registry.js",
+        "lib/platforms/bluesky/index.js",
+        "lib/platforms/threads/index.js",
+        "lib/platforms/x/index.js",
+        "lib/platforms/pinterest/index.js",
+        "content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  }
+}

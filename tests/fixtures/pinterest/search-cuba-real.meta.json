@@ -1,0 +1,16 @@
+{
+  "name": "search-cuba-real",
+  "captured_at": "2026-11-27T14:06:09Z",
+  "method": "GET",
+  "covers": [
+    "search",
+    "pins",
+    "query",
+    "www.pinterest.com"
+  ],
+  "source": "pinterest-real-traffic",
+  "url": "https://www.pinterest.com/search/pins/?q=cuba",
+  "note": "Fixture real capturado con /recon de Pinterest. Cuerpo es HTML de la página de búsqueda (content_type text/html), no JSON de API. Sin secretos.",
+  "platform": "pinterest",
+  "sanitized": true
+}

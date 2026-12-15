@@ -1,0 +1,51 @@
+{
+  "data": {
+    "viewer": {
+      "thread_items": {
+        "edges": [
+          {
+            "node": {
+              "__typename": "ThreadedPost",
+              "pk": "5678901234567890001",
+              "code": "E1cCcDdEeFf",
+              "user": {
+                "pk": "2222222222",
+                "username": "image_poster",
+                "full_name": "Image Poster",
+                "profile_pic_url": "https://example.com/image-avatar.jpg",
+                "is_verified": false
+              },
+              "caption": {
+                "text": "Mira esta foto increíble 📸"
+              },
+              "taken_at": 1700200000,
+              "like_count": 150,
+              "text_post_app_info": {
+                "content": "Mira esta foto increíble 📸",
+                "direct_reply_count": 10,
+                "repost_count": 5,
+                "quote_count": 1
+              },
+              "image_versions2": {
+                "candidates": [
+                  {
+                    "url": "https://example.com/post-image-full.jpg",
+                    "width": 1200,
+                    "height": 800
+                  },
+                  {
+                    "url": "https://example.com/post-image-thumb.jpg",
+                    "width": 320,
+                    "height": 240
+                  }
+                ]
+              },
+              "video_versions": null,
+              "share_info": null
+            }
+          }
+        ]
+      }
+    }
+  }
+}

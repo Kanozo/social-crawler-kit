@@ -1,0 +1,13 @@
+{
+  "platform": "x",
+  "name": "search-timeline",
+  "captured_at": "2026-11-19T18:10:00.000Z",
+  "source": "graphql",
+  "method": "POST",
+  "operation": "SearchTimeline",
+  "query_id": "vLHjqbDv7TPFMBkIIO1nOA",
+  "covers": ["search-timeline"],
+  "sanitized": true,
+  "derived": true,
+  "notes": "Envoltorio verificado en tráfico real con el tweet literal del caso gif de tweet-cases.json."
+}

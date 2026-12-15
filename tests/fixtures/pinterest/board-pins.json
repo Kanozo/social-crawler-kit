@@ -1,0 +1,85 @@
+{
+  "_comment": "board-pins — 2 pins desde BoardPinsResource (datos en data.results)",
+  "resource_response": {
+    "status": "OK",
+    "data": {
+      "results": [
+        {
+          "id": "987654321098765432",
+          "title": "Receta de ropa vieja",
+          "description": "El plato típico cubano: carne deshilachada con salsa de tomate y especias",
+          "created_at": "Thu, 15 Aug 2024 16:45:00 +0000",
+          "pin_url": "https://www.pinterest.com/pin/987654321098765432/",
+          "dominant_color": "#8B4513",
+          "alt_text": "Ropa vieja cubana",
+          "is_promoted": false,
+          "pinner": {
+            "id": "11111111",
+            "username": "cocina_cubana",
+            "full_name": "Cocina Cubana",
+            "image_medium_url": "https://i.pinimg.com/140x140_RS/aa/bb/cc/aabbcc.jpg"
+          },
+          "board": {
+            "id": "22222222",
+            "name": "Recetas dulces",
+            "url": "/cocina_cubana/recetas-dulces/"
+          },
+          "images": {
+            "orig": {
+              "url": "https://i.pinimg.com/originals/aa/bb/cc/aabbcc-ropevieja.jpg",
+              "width": 736,
+              "height": 980
+            }
+          },
+          "reaction_counts": {
+            "like": 120,
+            "reply": 5
+          },
+          "aggregated_pin_data": {
+            "aggregated_stats": {
+              "saves": 500
+            }
+          }
+        },
+        {
+          "id": "987654321098765433",
+          "title": "Pastel de yuca con queso",
+          "description": "Receta de pastel de yuca gratinada con queso",
+          "created_at": "Fri, 16 Aug 2024 11:00:00 +0000",
+          "pin_url": "https://www.pinterest.com/pin/987654321098765433/",
+          "dominant_color": "#FFD700",
+          "alt_text": "Pastel de yuca",
+          "is_promoted": false,
+          "pinner": {
+            "id": "11111111",
+            "username": "cocina_cubana",
+            "full_name": "Cocina Cubana",
+            "image_medium_url": "https://i.pinimg.com/140x140_RS/aa/bb/cc/aabbcc.jpg"
+          },
+          "board": {
+            "id": "22222222",
+            "name": "Recetas dulces",
+            "url": "/cocina_cubana/recetas-dulces/"
+          },
+          "images": {
+            "orig": {
+              "url": "https://i.pinimg.com/originals/aa/bb/cc/aabbcc-yuca.jpg",
+              "width": 800,
+              "height": 1000
+            }
+          },
+          "reaction_counts": {
+            "like": 78,
+            "reply": 4
+          },
+          "aggregated_pin_data": {
+            "aggregated_stats": {
+              "saves": 280
+            }
+          }
+        }
+      ]
+    },
+    "bookmark": "next_token_xyz"
+  }
+}

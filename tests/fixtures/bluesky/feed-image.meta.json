@@ -1,0 +1,12 @@
+{
+  "platform": "bluesky",
+  "name": "feed-image",
+  "captured_at": "2026-11-18T10:00:00.000Z",
+  "source": "xrpc",
+  "method": "GET",
+  "covers": [
+    "feed-image",
+    "media-image"
+  ],
+  "sanitized": true
+}

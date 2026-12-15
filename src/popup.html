@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Crawler</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============================================================
+         Cabecera: marca, resumen en una línea, vivo y captura activa
+         ============================================================ -->
+    <header class="top">
+      <div class="brand">
+        <h1>Social Crawler</h1>
+        <p id="header-summary">—</p>
+      </div>
+      <span class="live" id="live-indicator">en vivo</span>
+      <label class="switch" title="Captura activa">
+        <input type="checkbox" id="capture-toggle" checked>
+        <span class="track"></span>
+        <span class="sr-only">Captura activa</span>
+      </label>
+    </header>
+
+    <!-- ============================================================
+         Cinta de captura: total repartido en entregado/duplicado/
+         rechazado/fallido/pendiente
+         ============================================================ -->
+    <section class="tape-block" aria-label="Cinta de captura">
+      <div class="tape" id="tape" role="img" aria-label="Sin capturas todavía">
+        <span class="t-ok"></span>
+        <span class="t-dup"></span>
+        <span class="t-reject"></span>
+        <span class="t-fail"></span>
+        <span class="t-pending"></span>
+      </div>
+      <div class="legend">
+        <div class="k-ok"><b id="tape-ok">0</b><small>entregados</small></div>
+        <div class="k-dup"><b id="tape-dup">0</b><small>duplicados</small></div>
+        <div class="k-reject"><b id="tape-reject">0</b><small>rechazados</small></div>
+        <div class="k-fail"><b id="tape-fail">0</b><small>fallidos</small></div>
+      </div>
+      <p class="pending-note" id="tape-note">Aún no hay capturas</p>
+    </section>
+
+    <!-- ============================================================
+         Pestañas (patrón ARIA tablist)
+         ============================================================ -->
+    <div class="tabs" role="tablist" aria-label="Secciones del panel">
+      <button class="tab" role="tab" type="button" id="tab-actividad"
+              aria-controls="panel-actividad" aria-selected="true" tabindex="0">Actividad</button>
+      <button class="tab" role="tab" type="button" id="tab-destinos"
+              aria-controls="panel-destinos" aria-selected="false" tabindex="-1">Destinos</button>
+      <button class="tab" role="tab" type="button" id="tab-ajustes"
+              aria-controls="panel-ajustes" aria-selected="false" tabindex="-1">Ajustes</button>
+    </div>
+
+    <div class="panels">
+
+      <!-- ==========================================================
+           ACTIVIDAD: avisos, plataformas, roadmap y errores fijos
+           ========================================================== -->
+      <section class="panel" role="tabpanel" id="panel-actividad"
+               aria-labelledby="tab-actividad" data-active="true" tabindex="0">
+
+        <div class="scroll-area">
+          <div class="notice" id="empty-state" hidden>
+            <b>Aún no hay capturas.</b> Elige un destino y navega con tu sesión:
+            los posts llegarán solos.
+            <button class="btn primary" type="button" data-goto="destinos">Configurar un destino</button>
+          </div>
+
+          <div class="notice" id="no-sinks-warning" hidden>
+            <b>Ningún destino habilitado.</b> La extensión no capturará posts
+            hasta que habilites al menos uno.
+            <button class="btn primary" type="button" data-goto="destinos">Ir a Destinos</button>
+          </div>
+
+          <div class="plat-list" id="plat-list"></div>
+
+          <details class="roadmap">
+            <summary>En el roadmap: 4 redes sin adaptador</summary>
+            <div class="items">Reddit · YouTube · TikTok · Telegram/WhatsApp público</div>
+          </details>
+        </div>
+
+        <div class="errors">
+          <div class="errors-head">
+            <h2>Errores recientes</h2>
+            <button class="link-btn" type="button" id="btn-all-errors" aria-expanded="false" aria-controls="errors-list" hidden>Ver todos</button>
+          </div>
+          <div id="errors-list"></div>
+        </div>
+      </section>
+
+      <!-- ==========================================================
+           DESTINOS: Telegram, JSON local y API de ingesta
+           ========================================================== -->
+      <section class="panel" role="tabpanel" id="panel-destinos"
+               aria-labelledby="tab-destinos" tabindex="0">
+
+        <div class="sink" id="sink-telegram">
+          <div class="s-top">
+            <div class="s-name">Telegram</div>
+            <div class="s-figs" id="sink-telegram-figures">—</div>
+            <label class="switch sm" title="Activar Telegram">
+              <input type="checkbox" id="sink-telegram-toggle" data-sink="telegram" aria-label="Activar Telegram">
+              <span class="track"></span>
+            </label>
+          </div>
+          <div class="s-state" id="sink-telegram-state">sin configurar</div>
+
+          <div class="sink-fields">
+            <div class="field">
+              <label for="cfg-tg-token">Bot token</label>
+              <input type="text" id="cfg-tg-token" placeholder="123456:ABC-DEF..." autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="cfg-tg-chatid">Chat ID del grupo</label>
+              <input type="text" id="cfg-tg-chatid" placeholder="-1001234567890" autocomplete="off" spellcheck="false">
+              <div class="hint">El bot debe ser admin del grupo. Para el ID, añade @RawDataBot al grupo y lee su mensaje.</div>
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button class="btn" type="button" id="btn-test-telegram">Probar envío</button>
+            <button class="btn primary" type="button" id="btn-save-config">Guardar Telegram</button>
+          </div>
+          <div id="telegram-test-result" class="result"></div>
+          <div id="config-status" class="status-msg"></div>
+        </div>
+
+        <div class="sink" id="sink-local">
+          <div class="s-top">
+            <div class="s-name">JSON local</div>
+            <div class="s-figs" id="sink-local-figures">—</div>
+            <label class="switch sm" title="Activar JSON local">
+              <input type="checkbox" id="sink-local-toggle" data-sink="local" aria-label="Activar JSON local">
+              <span class="track"></span>
+            </label>
+          </div>
+          <div class="s-state" id="sink-local-state">desactivado</div>
+
+          <div class="sink-fields">
+            <div class="field">
+              <label for="cfg-local-layout">Formato del registro</label>
+              <select id="cfg-local-layout">
+                <option value="per-platform">Un archivo por plataforma y día</option>
+                <option value="per-post">Un archivo por post</option>
+                <option value="single">Un único archivo (exportación manual)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button class="btn primary" type="button" id="btn-export-local">Exportar JSON</button>
+            <button class="btn" type="button" id="btn-save-local">Guardar formato</button>
+          </div>
+          <div id="export-status" class="status-msg"></div>
+          <div id="local-config-status" class="status-msg"></div>
+        </div>
+
+        <div class="sink" id="sink-api">
+          <div class="s-top">
+            <div class="s-name">API de ingesta</div>
+            <div class="s-figs" id="sink-api-figures">—</div>
+            <label class="switch sm" title="Activar API de ingesta">
+              <input type="checkbox" id="sink-api-toggle" data-sink="api" aria-label="Activar API de ingesta">
+              <span class="track"></span>
+            </label>
+          </div>
+          <div class="s-state" id="sink-api-state">sin configurar</div>
+
+          <div class="sink-fields">
+            <div class="field">
+              <label for="cfg-api-url">URL de la API</label>
+              <input type="url" id="cfg-api-url" placeholder="http://127.0.0.1:8787 o https://..." spellcheck="false">
+              <div class="hint">Usa http:// solo para localhost; para remoto exige HTTPS.</div>
+            </div>
+            <div class="field">
+              <label for="cfg-api-key">API Key de ingesta</label>
+              <input type="password" id="cfg-api-key" placeholder="Clave API (enmascarada)" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="cfg-api-targets">Destinos (IDs separados por coma)</label>
+              <input type="text" id="cfg-api-targets" placeholder="pg-main,sqlite-local" spellcheck="false">
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button class="btn" type="button" id="btn-test-api">Probar conexión</button>
+            <button class="btn primary" type="button" id="btn-save-api-config">Guardar API</button>
+            <button class="btn danger" type="button" id="btn-clear-api-key" title="Borra la clave guardada y desactiva este destino">Borrar clave</button>
+          </div>
+          <div id="api-test-result" class="result"></div>
+          <div id="api-config-status" class="status-msg"></div>
+        </div>
+
+        <div class="notice" id="destinos-notice" hidden>
+          <b>Sin destinos activos.</b> Mientras no habilites uno, la extensión no
+          entrega nada (pero sigue sin romper ninguna página).
+        </div>
+      </section>
+
+      <!-- ==========================================================
+           AJUSTES: captura, reintentos, operaciones y datos
+           ========================================================== -->
+      <section class="panel" role="tabpanel" id="panel-ajustes"
+               aria-labelledby="tab-ajustes" tabindex="0">
+
+        <div class="group">
+          <h2>Captura</h2>
+          <div class="inline">
+            <span>Captura activa</span>
+            <label class="switch" title="Captura activa">
+              <input type="checkbox" id="capture-toggle-ajustes" checked>
+              <span class="track"></span>
+              <span class="sr-only">Captura activa</span>
+            </label>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="cfg-max-retries">Reintentos por envío</label>
+              <input type="number" id="cfg-max-retries" min="1" max="10" value="3">
+            </div>
+            <div class="field">
+              <label for="cfg-settle">Espera antes de enviar (s)</label>
+              <input type="number" id="cfg-settle" min="0" max="120" step="0.5" value="6">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cfg-ignored">Operaciones ignoradas</label>
+            <input type="text" id="cfg-ignored" placeholder="MAWVerify..., OhaiWebClient..." spellcheck="false">
+            <div class="hint">Separadas por coma. Se aplican a todas las plataformas.</div>
+          </div>
+
+          <div class="row-actions">
+            <button class="btn primary" type="button" id="btn-save-session">Guardar ajustes</button>
+          </div>
+          <div id="session-status" class="status-msg"></div>
+        </div>
+
+        <div class="group">
+          <h2>Datos</h2>
+          <div class="inline">
+            <span id="records-note">El registro local vive en IndexedDB; expórtalo desde Destinos.</span>
+          </div>
+          <div class="row-actions">
+            <button class="btn danger" type="button" id="btn-reset-stats">Resetear contadores</button>
+            <button class="btn danger" type="button" id="btn-clear-seen">Limpiar URLs vistas</button>
+          </div>
+          <div class="hint">Las dos acciones piden confirmación en línea antes de ejecutarse.</div>
+        </div>
+
+        <div class="group">
+          <h2>Versión</h2>
+          <div class="hint" id="version-line">Social Crawler · Firefox MV2 · sin telemetría</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

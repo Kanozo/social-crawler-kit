@@ -1,0 +1,18 @@
+{
+  "platform": "threads",
+  "name": "profile-real",
+  "description": "Perfil real (BarcelonaProfileThreadsTabRefetchableDirectQuery) con mediaData.edges[].node.thread_items[].post.",
+  "captured_at": "2026-11-30T12:31:14.996568+00:00",
+  "source": "https://www.threads.com/graphql/query",
+  "method": "POST",
+  "operation": "BarcelonaProfileThreadsTabRefetchableDirectQuery",
+  "surface": "profile",
+  "post_count": 10,
+  "covers": [
+    "profile-feed",
+    "mediaData",
+    "carousel"
+  ],
+  "sanitized": true,
+  "notes": "Body completo saneado. Incluye carruseles (media_type 8) y videos del perfil @vidasenadopcion."
+}

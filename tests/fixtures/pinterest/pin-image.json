@@ -1,0 +1,47 @@
+{
+  "_comment": "pin-image — un pin directo (imagen)",
+  "resource_response": {
+    "status": "OK",
+    "data": {
+      "results": [
+        {
+          "id": "111222333444555666",
+          "title": "Paisaje de la Habana Vieja",
+          "description": "Atardecer en el Malecón habanero",
+          "created_at": "Mon, 01 Sep 2024 18:30:00 +0000",
+          "pin_url": "https://www.pinterest.com/pin/111222333444555666/",
+          "dominant_color": "#FF7F50",
+          "alt_text": "Atardecer en el Malecón",
+          "is_promoted": false,
+          "pinner": {
+            "id": "33333333",
+            "username": "viajeros_cuba",
+            "full_name": "Viajeros Cuba",
+            "image_medium_url": "https://i.pinimg.com/140x140_RS/dd/ee/ff/ddeeff.jpg"
+          },
+          "board": {
+            "id": "44444444",
+            "name": "Cuba travel",
+            "url": "/viajeros_cuba/cuba-travel/"
+          },
+          "images": {
+            "orig": {
+              "url": "https://i.pinimg.com/originals/aa/bb/cc/malecon-sunset.jpg",
+              "width": 1200,
+              "height": 800
+            }
+          },
+          "reaction_counts": {
+            "like": 250,
+            "reply": 10
+          },
+          "aggregated_pin_data": {
+            "aggregated_stats": {
+              "saves": 1000
+            }
+          }
+        }
+      ]
+    }
+  }
+}

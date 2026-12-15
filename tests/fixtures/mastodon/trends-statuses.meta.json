@@ -1,0 +1,21 @@
+{
+  "platform": "mastodon",
+  "name": "trends-statuses",
+  "description": "Estados en tendencia: una cita (quote aceptada con quote-inline), un gifv y un estado con tres imágenes.",
+  "captured_at": "2026-12-02T12:38:02Z",
+  "source": "network",
+  "method": "GET",
+  "operation": "trends/statuses",
+  "url": "https://mastodon.social/api/v1/trends/statuses",
+  "status_count": 3,
+  "covers": [
+    "trends/statuses",
+    "quote",
+    "quote-inline",
+    "media-gifv",
+    "media-carousel",
+    "bridgy-fediverse"
+  ],
+  "sanitized": true,
+  "notes": "El primer estado es una cita: quote.state=accepted con quoted_status y content que empieza por <p class=\"quote-inline\">RE: …</p>. El segundo es un gifv de bsky.brid.gy (URL de fed.brid.gy); el tercero tiene 3 imágenes. Todos públicos."
+}

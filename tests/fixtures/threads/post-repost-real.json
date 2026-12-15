@@ -1,0 +1,552 @@
+{
+  "data": {
+    "feedData": {
+      "edges": [
+        {
+          "request_id": "9e7a6e36-f536-494d-9671-e3a6b77de86d",
+          "node": {
+            "text_post_app_thread": {
+              "thread_header_context": {
+                "context_type": "repost",
+                "text": "@azucena.dieguez.14 reposted",
+                "context_info": {
+                  "algo_tweak_info": null,
+                  "related_trends_feed_info": null
+                }
+              },
+              "thread_items": [
+                {
+                  "post": {
+                    "pk": "4041200199720685920",
+                    "user": {
+                      "friendship_status": {
+                        "muting": false,
+                        "following": true,
+                        "followed_by": true,
+                        "outgoing_request": false,
+                        "is_private": false,
+                        "blocking": false
+                      },
+                      "id": "63093598306",
+                      "pk": "63093598306",
+                      "text_app_last_visited_time": 1782936803,
+                      "profile_pic_url": "https://scontent-mia3-2.cdninstagram.com/v/t51.2885-19/359187809_975205610492858_8007078506110939916_n.jpg?sig=REDACTED",
+                      "username": "azucena.dieguez.14",
+                      "text_app_active_hosted_live_chat": null,
+                      "has_onboarded_to_text_post_app": true,
+                      "text_post_app_is_private": false,
+                      "interop_messaging_user_fbid": "17907137916102307",
+                      "is_meta_ai_bot": false,
+                      "full_name": "Azucena Diėguez",
+                      "transparency_label": null,
+                      "transparency_product": null,
+                      "transparency_product_enabled": false,
+                      "is_verified": false
+                    },
+                    "text_post_app_info": {
+                      "best_of_threads_info": null,
+                      "is_post_unavailable": false,
+                      "pinned_post_info": {
+                        "is_pinned_to_profile": false,
+                        "is_pinned_to_parent_post": false
+                      },
+                      "id": "XDTTextPostAppMediaInfo:17998375950113630",
+                      "share_info": {
+                        "reposted_post": {
+                          "pk": "4041016817559871608",
+                          "user": {
+                            "friendship_status": {
+                              "muting": false,
+                              "following": false,
+                              "followed_by": false,
+                              "outgoing_request": false,
+                              "is_private": false,
+                              "blocking": false
+                            },
+                            "id": "78969025762",
+                            "pk": "78969025762",
+                            "text_app_last_visited_time": 1791277060,
+                            "profile_pic_url": "https://scontent-mia5-1.cdninstagram.com/v/t51.82787-19/589888416_17842055022633763_8278198000192972414_n.jpg?sig=REDACTED",
+                            "username": "laurelesyolivos0",
+                            "text_app_active_hosted_live_chat": null,
+                            "has_onboarded_to_text_post_app": true,
+                            "text_post_app_is_private": false,
+                            "interop_messaging_user_fbid": "17842055007633763",
+                            "is_meta_ai_bot": false,
+                            "full_name": "",
+                            "transparency_label": null,
+                            "transparency_product": null,
+                            "transparency_product_enabled": false,
+                            "is_verified": false
+                          },
+                          "text_post_app_info": {
+                            "best_of_threads_info": null,
+                            "is_post_unavailable": false,
+                            "pinned_post_info": {
+                              "is_pinned_to_profile": false,
+                              "is_pinned_to_parent_post": false
+                            },
+                            "id": "XDTTextPostAppMediaInfo:18490682710115962",
+                            "show_header_follow": true,
+                            "is_reply": false,
+                            "best_of_threads_attachment_info": null,
+                            "is_ghost_post": false,
+                            "self_thread_info": {
+                              "self_thread_length": 1,
+                              "id": "18128248294930468",
+                              "post_position_in_self_thread": 1
+                            },
+                            "is_spoiler_media": false,
+                            "reply_approval_info": {
+                              "pending_reply_status": null,
+                              "pending_reply_count": null,
+                              "ignored_reply_count": null
+                            },
+                            "share_info": {
+                              "can_quote_attachment": "allowed",
+                              "quoted_attachment_post": null,
+                              "is_reposted_by_viewer": false,
+                              "can_quote_post": true,
+                              "quoted_post": null,
+                              "quoted_attachment_author_attribution_allowed": true,
+                              "quoted_attachment_post_unavailable": false
+                            },
+                            "tappable_elements": [],
+                            "is_markup": false,
+                            "attachment_tombstone_info": null,
+                            "is_pinched": false,
+                            "special_effects_enabled_str": "",
+                            "reply_control": "everyone",
+                            "tag_header": null,
+                            "custom_like": null,
+                            "direct_reply_count": 1,
+                            "has_viewer_replied": false,
+                            "post_author_reachability_status": null,
+                            "can_reply": true,
+                            "gen_ai_reply_bot_on_media_deny_reason": "UNAVAILABLE",
+                            "ghost_post_exp_time_ms": null,
+                            "ghost_post_approximate_like_count_str": null,
+                            "ghost_post_reply_type": null,
+                            "ghost_post_approximate_reply_count_str": "NONE",
+                            "repost_count": 4,
+                            "quote_count": 0,
+                            "reshare_count": null,
+                            "link_preview_attachment": null,
+                            "platform_podcast_episode_info": null,
+                            "platform_podcast_info": null,
+                            "can_private_reply": false,
+                            "buddy_application_form_info": null,
+                            "root_post_author": null,
+                            "buddy_application_form_reply_info": null,
+                            "profile_update_attachment_info": null,
+                            "community_voting_progress_attachment_info": null,
+                            "chat_quote_attachment_info": null,
+                            "custom_feed_preview_info": null,
+                            "link_preview_response": null,
+                            "linked_inline_media": null,
+                            "snippet_attachment_info": null,
+                            "game_score_share_info": null,
+                            "public_view_count_card_attachment_info": null,
+                            "community_emoji_update_attachment_info": null,
+                            "community_entity_card_info": null,
+                            "community_champion_card_attachment_info": null,
+                            "community_founding_member_card_attachment_info": null,
+                            "scorecard_attachment_info": null,
+                            "sport_team_allegiance_card_attachment_info": null,
+                            "stitched_attachment_info": null,
+                            "algo_tweaks_info": null,
+                            "text_fragments": {
+                              "fragments": [
+                                {
+                                  "fragment_type": "plaintext",
+                                  "link_fragment": null,
+                                  "mention_fragment": null,
+                                  "plaintext": "🫡🇨🇺 \"FIDEL ES FIDEL\" 🫡🇨🇺\nHay hombres que pertenecen a una época y otros que, con sus ideas, logran atravesarlas. Fidel fue de esos: caminó con su tiempo, pero también se adelantó a él.\n💬 Si tuvieras que definir en una sola palabra al Comandante, ¿cuál elegirías?👇 ¡Te leemos!\n#LaurelesYOlivos\n#100AñosConFidel",
+                                  "looking_for_recs_fragment": null,
+                                  "cashtag_fragment": null,
+                                  "inline_sticker_fragment": null,
+                                  "math_fragment": null,
+                                  "linkified_web_url": null,
+                                  "linkified_in_app_url": null,
+                                  "styling_info": null
+                                }
+                              ]
+                            },
+                            "reply_to_author": null,
+                            "reply_to_post_id": null,
+                            "hush_info": null,
+                            "system_status_message": null,
+                            "private_reply_partner": {
+                              "username": "laurelesyolivos0",
+                              "id": "78969025762"
+                            },
+                            "fediverse_info": {
+                              "is_federated": false,
+                              "enqueued_for_federation": false,
+                              "federated_like_count": null
+                            },
+                            "community_badge": null,
+                            "author_context_pill": null,
+                            "is_liked_by_root_author": false,
+                            "post_tombstone_info": null
+                          },
+                          "id": "4041016817559871608_78969025762",
+                          "__typename": "XDTMediaDict",
+                          "logging_info_token": "<redacted>",
+                          "code": "DgUk2KmCSB4",
+                          "media_type": 1,
+                          "original_height": 1080,
+                          "original_width": 1080,
+                          "product_type": "feed",
+                          "image_versions2": {
+                            "candidates": [
+                              {
+                                "height": 1080,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 1080
+                              },
+                              {
+                                "height": 720,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 720
+                              },
+                              {
+                                "height": 640,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 640
+                              },
+                              {
+                                "height": 480,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 480
+                              },
+                              {
+                                "height": 320,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 320
+                              },
+                              {
+                                "height": 240,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 240
+                              },
+                              {
+                                "height": 1080,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 1080
+                              },
+                              {
+                                "height": 750,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 750
+                              },
+                              {
+                                "height": 640,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 640
+                              },
+                              {
+                                "height": 480,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 480
+                              },
+                              {
+                                "height": 320,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 320
+                              },
+                              {
+                                "height": 240,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 240
+                              },
+                              {
+                                "height": 150,
+                                "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                                "width": 150
+                              }
+                            ]
+                          },
+                          "video_versions": null,
+                          "is_paid_partnership": false,
+                          "audio": null,
+                          "caption": {
+                            "text": "🫡🇨🇺 \"FIDEL ES FIDEL\" 🫡🇨🇺\nHay hombres que pertenecen a una época y otros que, con sus ideas, logran atravesarlas. Fidel fue de esos: caminó con su tiempo, pero también se adelantó a él.\n💬 Si tuvieras que definir en una sola palabra al Comandante, ¿cuál elegirías?👇 ¡Te leemos!\n#LaurelesYOlivos\n#100AñosConFidel",
+                            "can_translate": true,
+                            "has_translation": true,
+                            "pk": "18490682713115962",
+                            "text_translation": null
+                          },
+                          "caption_is_edited": false,
+                          "transcription_data": null,
+                          "carousel_media": null,
+                          "accessibility_caption": "Photo by @laurelesyolivos0 on November 29, 2026. May be an image of text.",
+                          "permalink": "https://www.threads.com/@laurelesyolivos0/post/DgUk2KmCSB4",
+                          "canonical_url": null,
+                          "usertags": null,
+                          "is_dash_eligible": null,
+                          "number_of_qualities": null,
+                          "video_dash_manifest": null,
+                          "has_audio": null,
+                          "caption_add_on": null,
+                          "text_app_music_info": null,
+                          "fbid": "18490682710115962",
+                          "audience": null,
+                          "has_liked": false,
+                          "like_count": 10,
+                          "__isXDTTextAppMediaInterface": "XDTMediaDict",
+                          "taken_at": 1795946766,
+                          "media_overlay_info": null,
+                          "sharing_friction_info": {
+                            "should_have_sharing_friction": false,
+                            "sharing_friction_payload": null
+                          },
+                          "has_viewer_saved": null,
+                          "giphy_media_info": null,
+                          "text_app_glimmer_post_info": null,
+                          "original_lang_for_translations": null,
+                          "detected_language": null,
+                          "source_type": null,
+                          "metaPlace": null,
+                          "meta_place": null,
+                          "gen_ai_detection_method": {
+                            "detection_method": "NONE"
+                          },
+                          "has_high_risk_gen_ai_inform_treatment": false,
+                          "ai_label_info": null,
+                          "injected": null,
+                          "organic_tracking_token": "<redacted>",
+                          "triage_comments": {
+                            "count_up_to": 0
+                          },
+                          "like_and_view_counts_disabled": false
+                        },
+                        "can_quote_attachment": "not_applicable",
+                        "quoted_attachment_post": null,
+                        "is_reposted_by_viewer": false,
+                        "can_quote_post": true,
+                        "quoted_post": null,
+                        "quoted_attachment_author_attribution_allowed": true,
+                        "quoted_attachment_post_unavailable": false
+                      },
+                      "show_header_follow": true,
+                      "is_reply": false,
+                      "best_of_threads_attachment_info": null,
+                      "is_ghost_post": false,
+                      "self_thread_info": null,
+                      "is_spoiler_media": false,
+                      "reply_approval_info": {
+                        "pending_reply_status": null,
+                        "pending_reply_count": null,
+                        "ignored_reply_count": null
+                      },
+                      "tappable_elements": [],
+                      "is_markup": false,
+                      "attachment_tombstone_info": null,
+                      "is_pinched": false,
+                      "special_effects_enabled_str": "",
+                      "reply_control": "everyone",
+                      "tag_header": null,
+                      "custom_like": null,
+                      "direct_reply_count": 0,
+                      "has_viewer_replied": false,
+                      "post_author_reachability_status": null,
+                      "can_reply": false,
+                      "gen_ai_reply_bot_on_media_deny_reason": "UNAVAILABLE",
+                      "ghost_post_exp_time_ms": null,
+                      "ghost_post_approximate_like_count_str": null,
+                      "ghost_post_reply_type": null,
+                      "ghost_post_approximate_reply_count_str": "NONE",
+                      "repost_count": 0,
+                      "quote_count": 0,
+                      "reshare_count": null,
+                      "link_preview_attachment": null,
+                      "platform_podcast_episode_info": null,
+                      "platform_podcast_info": null,
+                      "can_private_reply": false,
+                      "buddy_application_form_info": null,
+                      "root_post_author": null,
+                      "buddy_application_form_reply_info": null,
+                      "profile_update_attachment_info": null,
+                      "community_voting_progress_attachment_info": null,
+                      "chat_quote_attachment_info": null,
+                      "custom_feed_preview_info": null,
+                      "link_preview_response": null,
+                      "linked_inline_media": null,
+                      "snippet_attachment_info": null,
+                      "game_score_share_info": null,
+                      "public_view_count_card_attachment_info": null,
+                      "community_emoji_update_attachment_info": null,
+                      "community_entity_card_info": null,
+                      "community_champion_card_attachment_info": null,
+                      "community_founding_member_card_attachment_info": null,
+                      "scorecard_attachment_info": null,
+                      "sport_team_allegiance_card_attachment_info": null,
+                      "stitched_attachment_info": null,
+                      "algo_tweaks_info": null,
+                      "text_fragments": {
+                        "fragments": []
+                      },
+                      "reply_to_author": null,
+                      "reply_to_post_id": null,
+                      "hush_info": null,
+                      "system_status_message": null,
+                      "private_reply_partner": {
+                        "username": "azucena.dieguez.14",
+                        "id": "63093598306"
+                      },
+                      "fediverse_info": {
+                        "is_federated": false,
+                        "enqueued_for_federation": false,
+                        "federated_like_count": null
+                      },
+                      "community_badge": null,
+                      "author_context_pill": null,
+                      "is_liked_by_root_author": false,
+                      "post_tombstone_info": null
+                    },
+                    "id": "4041200199720685920_63093598306",
+                    "logging_info_token": "<redacted>",
+                    "code": "DgVOiuiltFg",
+                    "media_type": 18,
+                    "original_height": 612,
+                    "original_width": 612,
+                    "product_type": "repost_media_facade",
+                    "image_versions2": {
+                      "candidates": [
+                        {
+                          "height": 1080,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 1080
+                        },
+                        {
+                          "height": 720,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 720
+                        },
+                        {
+                          "height": 640,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 640
+                        },
+                        {
+                          "height": 480,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 480
+                        },
+                        {
+                          "height": 320,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 320
+                        },
+                        {
+                          "height": 240,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 240
+                        },
+                        {
+                          "height": 1080,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 1080
+                        },
+                        {
+                          "height": 750,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 750
+                        },
+                        {
+                          "height": 640,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 640
+                        },
+                        {
+                          "height": 480,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 480
+                        },
+                        {
+                          "height": 320,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 320
+                        },
+                        {
+                          "height": 240,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 240
+                        },
+                        {
+                          "height": 150,
+                          "url": "https://scontent-mia3-1.cdninstagram.com/v/t51.82787-15/929692669_17926567125595879_8472525503257898147_n.webp?sig=REDACTED",
+                          "width": 150
+                        }
+                      ]
+                    },
+                    "video_versions": null,
+                    "is_paid_partnership": false,
+                    "audio": null,
+                    "caption": null,
+                    "caption_is_edited": false,
+                    "transcription_data": null,
+                    "carousel_media": null,
+                    "accessibility_caption": null,
+                    "permalink": "https://www.threads.com/@laurelesyolivos0/post/DgUk2KmCSB4",
+                    "canonical_url": null,
+                    "usertags": null,
+                    "is_dash_eligible": null,
+                    "number_of_qualities": null,
+                    "video_dash_manifest": null,
+                    "has_audio": null,
+                    "caption_add_on": null,
+                    "text_app_music_info": null,
+                    "fbid": "17998375950113630",
+                    "audience": null,
+                    "has_liked": false,
+                    "like_count": 1,
+                    "__isXDTTextAppMediaInterface": "XDTMediaDict",
+                    "taken_at": 1795968626,
+                    "media_overlay_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "sharing_friction_payload": null
+                    },
+                    "has_viewer_saved": null,
+                    "giphy_media_info": null,
+                    "text_app_glimmer_post_info": null,
+                    "original_lang_for_translations": null,
+                    "detected_language": null,
+                    "source_type": null,
+                    "metaPlace": null,
+                    "meta_place": null,
+                    "gen_ai_detection_method": {
+                      "detection_method": "NONE"
+                    },
+                    "has_high_risk_gen_ai_inform_treatment": false,
+                    "ai_label_info": null,
+                    "injected": null,
+                    "organic_tracking_token": "<redacted>",
+                    "triage_comments": {
+                      "count_up_to": 0
+                    },
+                    "like_and_view_counts_disabled": false,
+                    "view_state_item_type": 132
+                  },
+                  "parent_post_unavailable_reason": null,
+                  "__typename": "XDTThreadItem"
+                }
+              ],
+              "thread_type": "thread",
+              "id": "4041016817559871608",
+              "client_ranking_info": {
+                "is_head_load": false,
+                "ranking_request_type": 6
+              }
+            },
+            "suggested_users": null,
+            "__typename": "XDTFeedItem"
+          },
+          "cursor": null
+        }
+      ]
+    }
+  }
+}

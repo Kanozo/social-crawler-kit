@@ -1,0 +1,13 @@
+{
+  "platform": "x",
+  "name": "user-originals",
+  "captured_at": "2026-11-19T18:10:00.000Z",
+  "source": "graphql",
+  "method": "POST",
+  "operation": "UserOriginalsTimeline",
+  "query_id": "ZFKu1DFS63hgrkLzR3Hsdw",
+  "covers": ["profile-timeline"],
+  "sanitized": true,
+  "derived": true,
+  "notes": "Envoltorio verificado en tráfico real (data.user.result.timeline.timeline.instructions) con el tweet literal del caso image de tweet-cases.json."
+}

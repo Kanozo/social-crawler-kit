@@ -1,0 +1,12 @@
+{
+  "platform": "threads",
+  "name": "post-image",
+  "captured_at": "2026-11-23T12:00:00.000Z",
+  "source": "graphql",
+  "method": "POST",
+  "surface": "post-image",
+  "post_count": 1,
+  "covers": ["image-post"],
+  "sanitized": true,
+  "notes": "Fixture sintético con imagen (image_versions2)."
+}

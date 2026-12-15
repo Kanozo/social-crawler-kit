@@ -1,0 +1,63 @@
+{
+  "_comment": "pin-video — un pin con video",
+  "resource_response": {
+    "status": "OK",
+    "data": {
+      "results": [
+        {
+          "id": "777888999000111222",
+          "title": "Tutorial: cómo hacer ropa vieja",
+          "description": "Paso a paso para preparar la ropa vieja perfecta #cocina #receta #cuba",
+          "created_at": "Tue, 03 Sep 2024 09:15:00 +0000",
+          "pin_url": "https://www.pinterest.com/pin/777888999000111222/",
+          "dominant_color": "#A0522D",
+          "alt_text": "Tutorial de cocina cubana",
+          "is_promoted": false,
+          "pinner": {
+            "id": "11111111",
+            "username": "cocina_cubana",
+            "full_name": "Cocina Cubana",
+            "image_medium_url": "https://i.pinimg.com/140x140_RS/aa/bb/cc/aabbcc.jpg"
+          },
+          "board": {
+            "id": "77777777",
+            "name": "Tutoriales de cocina",
+            "url": "/cocina_cubana/tutoriales/"
+          },
+          "images": {
+            "orig": {
+              "url": "https://i.pinimg.com/originals/aa/bb/cc/ropa-vieja-thumb.jpg",
+              "width": 600,
+              "height": 400
+            }
+          },
+          "videos": {
+            "video_list": [
+              {
+                "video_resources": [
+                  {
+                    "src": "https://v.pinimg.com/videos/mc/720p/aa/bb/cc/video-ropa-vieja.mp4",
+                    "width": 1280,
+                    "height": 720,
+                    "density": "high"
+                  }
+                ],
+                "thumbnail_url": "https://i.pinimg.com/originals/aa/bb/cc/ropa-vieja-thumb.jpg",
+                "duration_ms": 180000
+              }
+            ]
+          },
+          "reaction_counts": {
+            "like": 340,
+            "reply": 15
+          },
+          "aggregated_pin_data": {
+            "aggregated_stats": {
+              "saves": 800
+            }
+          }
+        }
+      ]
+    }
+  }
+}

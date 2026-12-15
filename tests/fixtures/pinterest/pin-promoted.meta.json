@@ -1,0 +1,15 @@
+{
+  "_comment": "pin-promoted.meta.json",
+  "name": "pin-promoted",
+  "platform": "pinterest",
+  "captured_at": "2026-11-23T14:00:00.000Z",
+  "method": "GET",
+  "url": "https://www.pinterest.com/resource/HomeFeedResource/get/",
+  "covers": [
+    "promoted",
+    "sponsored"
+  ],
+  "synthetic": true,
+  "source": "synthetic",
+  "sanitized": true
+}

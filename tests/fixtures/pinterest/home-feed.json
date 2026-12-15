@@ -1,0 +1,120 @@
+{
+  "_comment": "home-feed — 3 pins desde HomeFeedResource (sintética)",
+  "resource_response": {
+    "status": "OK",
+    "data": [
+      {
+        "id": "123456789012345678",
+        "title": "Receta de pasteles de coco",
+        "description": "Delicioso pastel de coco con cobertura de chocolate",
+        "created_at": "Mon, 12 Aug 2024 10:01:00 +0000",
+        "pin_url": "https://www.pinterest.com/pin/123456789012345678/",
+        "dominant_color": "#D2691E",
+        "alt_text": "Pastel de coco con chocolate",
+        "is_promoted": false,
+        "pinner": {
+          "id": "11111111",
+          "username": "cocina_cubana",
+          "full_name": "Cocina Cubana",
+          "image_medium_url": "https://i.pinimg.com/140x140_RS/aa/bb/cc/aabbcc.jpg"
+        },
+        "board": {
+          "id": "22222222",
+          "name": "Recetas dulces",
+          "url": "/cocina_cubana/recetas-dulces/"
+        },
+        "images": {
+          "orig": {
+            "url": "https://i.pinimg.com/originals/aa/bb/cc/aabbcc123.jpg",
+            "width": 736,
+            "height": 1104
+          }
+        },
+        "reaction_counts": {
+          "like": 42,
+          "reply": 3
+        },
+        "aggregated_pin_data": {
+          "aggregated_stats": {
+            "saves": 150
+          }
+        }
+      },
+      {
+        "id": "123456789012345679",
+        "title": "Arquitectura colonial de La Habana",
+        "description": "Fotos de la calle Obispo en el centro histórico",
+        "created_at": "Tue, 13 Aug 2024 14:30:00 +0000",
+        "pin_url": "https://www.pinterest.com/pin/123456789012345679/",
+        "dominant_color": "#87CEEB",
+        "alt_text": "Fachada colonial habanera",
+        "is_promoted": false,
+        "pinner": {
+          "id": "33333333",
+          "username": "viajeros_cuba",
+          "full_name": "Viajeros Cuba",
+          "image_medium_url": "https://i.pinimg.com/140x140_RS/dd/ee/ff/ddeeff.jpg"
+        },
+        "board": {
+          "id": "44444444",
+          "name": "Cuba travel",
+          "url": "/viajeros_cuba/cuba-travel/"
+        },
+        "images": {
+          "orig": {
+            "url": "https://i.pinimg.com/originals/dd/ee/ff/ddeeff456.jpg",
+            "width": 1000,
+            "height": 667
+          }
+        },
+        "reaction_counts": {
+          "like": 89,
+          "reply": 7
+        },
+        "aggregated_pin_data": {
+          "aggregated_stats": {
+            "saves": 320
+          }
+        }
+      },
+      {
+        "id": "123456789012345680",
+        "title": "#Musica #Afrocubana - Son Montuno",
+        "description": "La musica afrocubana y su influencia en la cultura latina @music_lovers",
+        "created_at": "Wed, 14 Aug 2024 08:00:00 +0000",
+        "pin_url": "https://www.pinterest.com/pin/123456789012345680/",
+        "dominant_color": "#FF6347",
+        "alt_text": "Póster de Son Montuno",
+        "is_promoted": false,
+        "pinner": {
+          "id": "55555555",
+          "username": "musica_latina",
+          "full_name": "Música Latina",
+          "image_medium_url": "https://i.pinimg.com/140x140_RS/11/22/33/112233.jpg"
+        },
+        "board": {
+          "id": "66666666",
+          "name": "Música cubana",
+          "url": "/musica_latina/musica-cubana/"
+        },
+        "images": {
+          "orig": {
+            "url": "https://i.pinimg.com/originals/11/22/33/112233789.jpg",
+            "width": 600,
+            "height": 800
+          }
+        },
+        "reaction_counts": {
+          "like": 55,
+          "reply": 2
+        },
+        "aggregated_pin_data": {
+          "aggregated_stats": {
+            "saves": 200
+          }
+        }
+      }
+    ],
+    "bookmark": "next_page_token_abc123"
+  }
+}

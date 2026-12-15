@@ -1,0 +1,39 @@
+{
+  "feed": [
+    {
+      "post": {
+        "uri": "at://did:plc:udnac33pmf2iwcblpeai5a5p/app.bsky.feed.post/3n2kqudghn225",
+        "cid": "bafyreid4ou5s3j7qpdjrl7kskuifsge7rhnlpwrussah67kczbjwn6m2hi",
+        "author": {
+          "did": "did:plc:udnac33pmf2iwcblpeai5a5p",
+          "handle": "udnac33pmf2iwcblpeai5a5p.bsky.social",
+          "displayName": "Mary Peltola",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:udnac33pmf2iwcblpeai5a5p/bafkreiabc123",
+          "labels": [],
+          "createdAt": "2024-01-01T00:00:00.000Z",
+          "verification": { "verifications": [] }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-18T04:47:16.923Z",
+          "langs": ["en"],
+          "text": "It's clear that the status quo in D.C. can't go on any longer.",
+          "embed": {
+            "$type": "app.bsky.embed.video",
+            "aspectRatio": { "width": 720, "height": 1280 },
+            "presentation": "default",
+            "video": { "$type": "blob", "ref": { "$link": "bafkreidrwtz2hmyjhbhwwdkp7sysk3janpm5xstcg6rubcjgkyyh43w5ri" }, "mimeType": "video/mp4", "size": 8936372 }
+          }
+        },
+        "likeCount": 3631,
+        "replyCount": 68,
+        "repostCount": 937,
+        "quoteCount": 29,
+        "bookmarkCount": 35,
+        "indexedAt": "2026-11-18T04:47:16.923Z",
+        "labels": []
+      },
+      "reason": null
+    }
+  ]
+}

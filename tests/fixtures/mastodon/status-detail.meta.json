@@ -1,0 +1,20 @@
+{
+  "platform": "mastodon",
+  "name": "status-detail",
+  "description": "Detalle de un estado público con una imagen (media_attachments type image) y metadatos de aplicación.",
+  "captured_at": "2026-12-02T12:34:24Z",
+  "source": "network",
+  "method": "GET",
+  "operation": "statuses/:id",
+  "url": "https://mastodon.social/api/v1/statuses/117716163347154795",
+  "status_count": 1,
+  "covers": [
+    "statuses/:id",
+    "media-image",
+    "application",
+    "quote_approval",
+    "visibility-public"
+  ],
+  "sanitized": true,
+  "notes": "Objeto Status único (no array). Autor enriquesantiago (id 113911151503176551). Incluye application {name, website}, quote_approval y tagged_collections vacío; reblog y quote son null."
+}

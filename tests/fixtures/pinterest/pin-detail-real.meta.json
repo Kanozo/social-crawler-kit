@@ -1,0 +1,23 @@
+{
+  "name": "pin-detail-real",
+  "platform": "pinterest",
+  "sanitized": true,
+  "captured_at": "2026-11-27T15:56:34Z",
+  "method": "GET",
+  "url": "https://es.pinterest.com/resource/PinResource/get/?source_url=%2Fpin%2F1141803311817581036%2F&data=%7B%22options%22%3A%7B%22id%22%3A%22226235581278097455%22%7D%7D",
+  "source": "pinterest-real-traffic",
+  "covers": [
+    "pin-detail",
+    "v3_get_pin",
+    "data-object",
+    "images.orig",
+    "board",
+    "board.owner",
+    "pinner",
+    "reaction_counts",
+    "aggregated_pin_data.aggregated_stats.saves",
+    "created_at-http-date",
+    "is_video-false"
+  ],
+  "note": "Captura real completa (payload.body parseado) desde .scratch/raw/pinterest-full2. Endpoint PinResource/v3_get_pin; resource_response.data objeto pin único. Pin imagen id=226235581278097455 (elizabethaveryglitter/Gifts), images.orig 1080x1920, aggregated_pin_data.aggregated_stats.saves=21906,done=6, reaction_counts={\"1\":2808}, created_at='Tue, 21 Apr 2026 13:28:23 +0000'. No videos. Fixture alternativa con saves/reactions altos para validar mapeo de métricas."
+}
