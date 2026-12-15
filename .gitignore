@@ -4,6 +4,7 @@ node_modules/
 # Build artifacts
 dist/
 *.zip
+# Artefactos publicados: releases/ SI se versiona (.xpi). dist/ sigue ignorado.
 
 # Python
 __pycache__/
