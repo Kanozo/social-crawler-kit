@@ -13,10 +13,10 @@ const CONFIG_FILES = ["api.config.local.json", "api.config.json"];
 function interpolate(str) {
   if (typeof str !== "string") return str;
   return str.replace(/\$\{([^}]+)\}/g, (_, expr) => {
-    const [varName, ...rest] = expr.split(":- ");
+    const [varName, ...rest] = expr.split(":-");
     const envVal = process.env[varName];
     if (envVal !== undefined) return envVal;
-    const def = rest.length > 0 ? rest.join(":- ") : "";
+    const def = rest.length > 0 ? rest.join(":-") : "";
     return def;
   });
 }
