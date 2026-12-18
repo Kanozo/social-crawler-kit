@@ -667,7 +667,29 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     sendResponse({ ok: true });
     return true;
   }
+
+  // NAVEGACION ACOTADA (SPEC-031, ADR-010): NAV_* del popup y navigation:*
+  // del motor (validando sender.tab.id). El inicio es SIEMPRE manual:
+  // init() (abajo) solo carga el store; nunca reanuda tareas.
+  if (message.type.indexOf("NAV_") === 0 || message.type.indexOf("navigation:") === 0) {
+    if (typeof SC !== "undefined" && SC.navigation && SC.navigation.manager) {
+      SC.navigation.manager
+        .handleMessage(message, sender)
+        .then((r) => sendResponse(r || {}))
+        .catch(() => sendResponse({ ok: false, error: "navigation_internal" }));
+      return true;
+    }
+    sendResponse({ ok: false, error: "navigation_unavailable" });
+    return true;
+  }
 });
+
+// El gestor de navegación carga su store al arrancar el background (sin
+// autoarrancar tareas: running → paused con background_restart, SPEC-031 §4.3).
+if (typeof SC !== "undefined" && SC.navigation && SC.navigation.manager) {
+  SC.navigation.manager.init().catch(() => { /* la navegacion no tumba la captura (Art. V) */ });
+}
+
 
 // ------------------------------------------------------------------
 // PROCESAMIENTO DE STORIES DEL HTML RENDERIZADO (refuerzo)

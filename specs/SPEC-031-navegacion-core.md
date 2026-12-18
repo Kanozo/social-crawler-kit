@@ -451,21 +451,21 @@ host y el adaptador son de cada red (Art. IV/VI).
       garantiza una sola tarea no terminal. → *`tests/unit/navigation-task-model.test.mjs` con reloj fijo*
 - [x] CA-2 La máquina de estados respeta las transiciones de §4.4; `start` con otra tarea activa falla;
       `pause`/`stop` son idempotentes. → *tests puros de `task-model` + gestor con `browser` doble*
-- [ ] CA-3 El motor ejecuta un plan simulado, hace N scrolls, emite `item_visible`/`progress`, se detiene en
+- [x] CA-3 El motor ejecuta un plan simulado, hace N scrolls, emite `item_visible`/`progress`, se detiene en
       `maxScrolls`/`maxDurationMs` y `disconnect()` deja de emitir. → *jsdom + temporizadores falsos*
-- [ ] CA-4 `isBlocked` verdadero antes de empezar no ejecuta ni un paso; emite `blocked` y el gestor marca
+- [x] CA-4 `isBlocked` verdadero antes de empezar no ejecuta ni un paso; emite `blocked` y el gestor marca
       `blocked` sin reintento. → *test con adaptador falso*
 - [x] CA-5 Reutiliza la pestaña activa si casa; si no, crea una nueva en `entryUrl`; nunca actualiza una
       pestaña ajena. → *gestor con `tabs` doble*
-- [ ] CA-6 Visibilidad, popup, pestaña cerrada y salida del sitio añaden/quitan sus razones; `"user"` no se
+- [x] CA-6 Visibilidad, popup, pestaña cerrada y salida del sitio añaden/quitan sus razones; `"user"` no se
       quita sola; un evento con otro `tabId`/`taskId` se ignora. → *gestor con eventos falsos*
-- [ ] CA-7 Un `no_container`/`exception`/`blocked` llama a `StatsManager.addError("navigation", …, platform)`
+- [x] CA-7 Un `no_container`/`exception`/`blocked` llama a `StatsManager.addError("navigation", …, platform)`
       y no rompe el pipeline. → *test con `SC.stats` doble*
-- [ ] CA-8 `manifest.json` carga los scripts nuevos en orden y sigue sin `<all_urls>` ni permisos nuevos. →
-      *`tests/unit/manifest-load.test.mjs` + revisión*
-- [ ] CA-9 Los módulos de navegación no contienen `fetch`, `XMLHttpRequest`, `location.reload`,
+- [x] CA-8 `manifest.json` carga los scripts nuevos en orden y sigue sin `<all_urls>` ni permisos nuevos. →
+      *`tests/unit/navigation-integration.test.mjs` + revisión*
+- [x] CA-9 Los módulos de navegación no contienen `fetch`, `XMLHttpRequest`, `location.reload`,
       `history.` ni `scrollBy`. → *test de escaneo de fuentes (como CA-4 de SPEC-003)*
-- [ ] CA-10 `npm test` en verde y `web-ext lint -s src` sin errores nuevos. → *CI local*
+- [x] CA-10 `npm test` en verde y `web-ext lint -s src` sin errores nuevos. → *CI local (986/986, 0 errores)*
 
 ## 7. Plan de tareas (pequeñas, ordenadas, cada una deja los tests en verde)
 
@@ -490,12 +490,19 @@ host y el adaptador son de cada red (Art. IV/VI).
        blocked marcan la run como fallida sin `done`; la pausa durante una espera suspende y
        repite el paso al reanudar; el cierre de un término NO desconecta — solo done/blocked/
        error/stop, §4.6.8)*
-6. [ ] **Puente de content script**: mensajes, `visibilitychange`, `pagehide`, reenvío de eventos + tests
-       con `runtime` doble.
-7. [ ] **Pausas y continuidad**: razones múltiples, popup por puerto, pestaña cerrada, `page_load` y tope de
-       5 cargas + tests (CA-6).
-8. [ ] **Stats y manifest**: etapa `navigation`, scripts de background y test de carga (CA-7/CA-8).
-9. [ ] **Cierre**: `npm test`, lint, `/review`, `memory.md`. Sin E2E propia: la hace SPEC-033.
+6. [x] **Puente de content script**: mensajes, `visibilitychange`, `pagehide`, reenvío de eventos + tests
+       con `runtime` doble. *(hecho 2026-12-18; `navigation-content.js`, 9 tests; defensa: el
+       adaptador nombrado debe casar la URL actual o se emite stalled wrong_page)*
+7. [x] **Pausas y continuidad**: razones múltiples, popup por puerto, pestaña cerrada, `page_load` y tope de
+       5 cargas + tests (CA-6). *(hecho 2026-12-18; 14 tests; la reanudación automática envía NAV_RUN
+       resume:true — el motor salta el plan si el progreso quedó en fase scroll; solo se auto-reanuda
+       con expectNavigation: una carga manual exige «Reanudar»)*
+8. [x] **Stats y manifest**: etapa `navigation`, scripts de background y test de carga (CA-7/CA-8).
+       *(hecho 2026-12-18; `background.scripts` con task-model + navigation-manager tras stats.js;
+       wiring NAV_*/navigation:* en background.js con init() sin autoarranque; escaneo CA-9)*
+9. [x] **Cierre**: `npm test`, lint, `/review`, `memory.md`. Sin E2E propia: la hace el piloto
+       (SPEC-034 Facebook; Mastodon: SPEC-033). *(2026-12-18: suite 986/986, lint 0 errores;
+       quedan pendientes la integración con la pestaña «Navegación» real de SPEC-032 y el E2E)*
 
 ## 8. Estrategia de pruebas
 

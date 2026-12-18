@@ -102,6 +102,12 @@ const StatsManager = {
    * @param {string} detail
    * @param {string|null} [platform] - Plataforma del post (panel SPEC-017)
    */
+  /**
+   * Registra un error. `stage` admite las etapas del pipeline y, desde
+   * SPEC-031, la etapa "navigation" (errores del motor de navegacion:
+   * no_container, exception, wrong_page, page_load_loop, blocked).
+   * Los errores de navegacion no tumban la captura (Art. V).
+   */
   async addError(stage, postUrl, detail, platform) {
     if (!this._loaded) await this._load();
     this.lastErrors.push({

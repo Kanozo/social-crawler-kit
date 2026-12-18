@@ -38,6 +38,12 @@ const NavigationManager = {
   _tabId: null,
   _watchdog: null,
   _taskSeq: 0,
+  /** transitorio: el motor marcó expectNavigation antes del último paso */
+  _expectNav: false,
+  /** puertos del popup "navigation-ui" (§4.7 visibilidad) */
+  _ports: [],
+  _listenersAttached: false,
+  _reconnecting: false,
 
   /**
    * Carga y normaliza el store. Devuelve `{ store, discarded, migrated }`
@@ -88,7 +94,26 @@ const NavigationManager = {
       this._dirty = true;
       await this._commit(); // migración (running→paused, descartes) ya, sin throttle
     }
+    this._attachListeners();
     return { store: this.getStore(), discarded, migrated };
+  },
+
+  /**
+   * Listeners de pestaña y puertos del popup (T7). El runtime.onMessage de
+   * los NAV_* lo registra background.js (T8) delegando en handleMessage.
+   */
+  _attachListeners() {
+    if (this._listenersAttached || !this._browser || !this._browser.tabs) return;
+    this._listenersAttached = true;
+    try {
+      this._browser.tabs.onRemoved.addListener((tabId) => this._onTabRemoved(tabId));
+      this._browser.tabs.onUpdated.addListener((tabId, changeInfo) => this._onTabUpdated(tabId, changeInfo || {}));
+    } catch (e) { /* dobles de test sin eventos */ }
+    if (this._browser.runtime && typeof this._browser.runtime.onConnect === "object") {
+      try {
+        this._browser.runtime.onConnect.addListener((port) => this._onUiPort(port));
+      } catch (e) { /* idem */ }
+    }
   },
 
   /** Copia profunda del store en memoria: el llamante no puede mutarlo. */
@@ -189,9 +214,12 @@ const NavigationManager = {
    * @param {object} [sender]
    * @returns {Promise<object|undefined>}
    */
-  async handleMessage(message) {
+  async handleMessage(message, sender) {
     if (!message || typeof message !== "object" || typeof message.type !== "string") {
       return undefined;
+    }
+    if (typeof message.type === "string" && message.type.startsWith("navigation:")) {
+      return this._onEngineEvent(message, sender);
     }
     try {
       switch (message.type) {
@@ -219,7 +247,7 @@ const NavigationManager = {
       defaults: await this._readNavDefaults(),
       bounds: this.BOUNDS,
       platforms: this._platformEntries(),
-      uiPresent: false, // puertos del popup: SPEC-031 T7
+      uiPresent: this._ports.length > 0, // puertos "navigation-ui" abiertos
     };
   },
 
@@ -523,6 +551,309 @@ const NavigationManager = {
     }
     this._tabId = null;
     await this._commit();
+  },
+
+  // ------------------------------------------------------------------
+  // T7: pausas automáticas, pestaña y continuidad (§4.7, CA-6)
+  // ------------------------------------------------------------------
+
+  _activeTask() {
+    if (!this._store.activeTaskId) return null;
+    return this._store.tasks.find((t) => t.id === this._store.activeTaskId) || null;
+  },
+
+  /**
+   * Solo acepta eventos cuyo sender.tab.id sea el taskTabId; el taskId debe
+   * coincidir con la tarea activa (una pestaña vieja no mueve una nueva).
+   * Devuelve undefined siempre (los eventos no esperan respuesta).
+   */
+  _onEngineEvent(event, sender) {
+    const senderTab = sender && sender.tab && typeof sender.tab.id === "number" ? sender.tab.id : null;
+    if (senderTab !== this._tabId) return undefined;
+    const task = this._activeTask();
+    if (!task) return undefined;
+    if (event.taskId && event.taskId !== task.id) return undefined;
+
+    switch (event.type) {
+      case "navigation:progress": {
+        const p = task.progress;
+        for (const k of ["termIndex", "planStep", "actions", "scrolls", "itemsSeen", "elapsedMs", "pageLoads"]) {
+          if (typeof event[k] === "number") p[k] = event[k];
+        }
+        if (typeof event.phase === "string") p.phase = event.phase;
+        p.message = "En curso";
+        this._expectNav = event.expectNavigation === true;
+        task.updatedAt = this._nowIso();
+        this._scheduleSave(); // progreso: con throttle (§4.7)
+        return undefined;
+      }
+      case "navigation:item_visible":
+        // solo recuento (el total vive en progress.itemsSeen); nada que persistir
+        return undefined;
+      case "navigation:stalled":
+        this._onEngineStalled(event);
+        return undefined;
+      case "navigation:blocked":
+        this._onEngineBlocked(event);
+        return undefined;
+      case "navigation:done":
+        this._onEngineDone(event);
+        return undefined;
+      case "navigation:unloaded":
+        this._onPageLoad();
+        return undefined;
+      case "navigation:visibility":
+        if (event.hidden === true) this._autoPause("visibility");
+        else this._autoResume("visibility");
+        return undefined;
+      default:
+        return undefined;
+    }
+  },
+
+  _onEngineStalled(event) {
+    const task = this._activeTask();
+    if (!task) return;
+    if (event.reason === "end_of_feed") return; // término cerrado; el motor sigue con el siguiente
+    if (event.reason === "wait_timeout") {
+      // aviso, no error de entrega (§4.7): sigue la tarea
+      task.lastError = { code: "wait_timeout", message: null };
+      task.updatedAt = this._nowIso();
+      this._commit();
+      return;
+    }
+    // no_container / exception / wrong_page / unsupported_kind → error terminal
+    const next = this._model.applyTransition(task, "error", this._nowIso(), {
+      lastError: { code: event.reason || "unknown", message: event.detail || null },
+    });
+    this._replaceTask(next);
+    this._store.activeTaskId = null;
+    this._expectNav = false;
+    this._cancelWatchdog();
+    this._clearTab();
+    if (typeof StatsManager !== "undefined" && StatsManager && typeof StatsManager.addError === "function") {
+      try { StatsManager.addError("navigation", "", event.reason || "unknown", task.platform); } catch (e) { /* stats no tumba */ }
+    }
+    this._commit();
+  },
+
+  _onEngineBlocked(event) {
+    const task = this._activeTask();
+    if (!task) return;
+    const next = this._model.applyTransition(task, "blocked", this._nowIso(), {
+      lastError: { code: event.code || "blocked", message: null },
+    });
+    this._replaceTask(next);
+    this._store.activeTaskId = null;
+    this._expectNav = false;
+    this._cancelWatchdog();
+    this._clearTab();
+    if (typeof StatsManager !== "undefined" && StatsManager && typeof StatsManager.addError === "function") {
+      try { StatsManager.addError("navigation", "", "blocked", task.platform); } catch (e) { /* idem */ }
+    }
+    this._commit();
+    // terminal sin reintento (ADR-010 §2): el motor ya se desconectó al emitir blocked.
+  },
+
+  _onEngineDone(event) {
+    const task = this._activeTask();
+    if (!task) return;
+    const next = this._model.applyTransition(task, "done", this._nowIso(), {
+      progress: { ...task.progress, message: event.reason || "completed" },
+    });
+    this._replaceTask(next);
+    this._store.activeTaskId = null;
+    this._expectNav = false;
+    this._cancelWatchdog();
+    this._clearTab();
+    this._commit();
+  },
+
+  /**
+   * Puerto del popup (runtime.connect {name:"navigation-ui"}, §4.7).
+   * Mientras haya puertos, uiPresent:true; al cerrarse el último se añade
+   * la razón "popup"; al abrirse de nuevo se quita y se reanuda si procede.
+   */
+  _onUiPort(port) {
+    if (!port || port.name !== "navigation-ui") return;
+    this._ports.push(port);
+    if (port.onDisconnect && typeof port.onDisconnect.addListener === "function") {
+      port.onDisconnect.addListener(() => {
+        this._ports = this._ports.filter((p) => p !== port);
+        this._autoPause("popup");
+      });
+    }
+    this._autoResume("popup"); // reabrir quita "popup" (nunca "user")
+  },
+
+  /**
+   * Pausa automática por razón: añade la razón sin tocar las demás y
+   * suspende el motor de la página (defensa en profundidad, §4.6.7).
+   */
+  _autoPause(reason) {
+    const task = this._activeTask();
+    if (!task || task.state !== "running") return;
+    if (task.pauseReasons.includes(reason)) return;
+    const next = this._model.applyTransition(task, "pause", this._nowIso());
+    next.pauseReasons = task.pauseReasons.concat([reason]);
+    this._replaceTask(next);
+    this._expectNav = false; // transitorio: se limpia al pausar
+    this._cancelWatchdog();
+    if (this._tabId != null) {
+      try { this._browser.tabs.sendMessage(this._tabId, { type: "NAV_PAUSE", taskId: task.id }); } catch (e) {}
+    }
+    this._commit();
+  },
+
+  /** Quita SOLO la razón indicada; reanuda si no queda ninguna (RF-8). */
+  _autoResume(reason) {
+    const task = this._activeTask();
+    if (!task || task.state !== "paused") return;
+    if (!task.pauseReasons.includes(reason)) return;
+    task.pauseReasons = task.pauseReasons.filter((r) => r !== reason);
+    if (task.pauseReasons.length === 0) {
+      this._resumeActiveNow();
+    }
+    this._commit();
+  },
+
+  /** Reanuda la tarea activa ya (sin razones): NAV_RUN resume:true. */
+  async _resumeActiveNow() {
+    const task = this._activeTask();
+    if (!task) return;
+    const next = this._model.applyTransition(task, "resume", this._nowIso());
+    this._replaceTask(next);
+    this._armWatchdog(next.limits.maxDurationMs);
+    if (this._tabId != null) {
+      try {
+        await this._browser.tabs.sendMessage(this._tabId, {
+          type: "NAV_RUN", task: next, limits: next.limits,
+          adapterId: next.platform, resume: true,
+        });
+      } catch (e) {}
+    }
+  },
+
+  /** Pestaña cerrada (§4.7.4): pausa tab_closed y descarta page_load. */
+  _onTabRemoved(tabId) {
+    if (tabId !== this._tabId) return;
+    this._tabId = null;
+    this._expectNav = false;
+    const task = this._activeTask();
+    if (!task) return;
+    task.pauseReasons = task.pauseReasons.filter((r) => r !== "page_load");
+    if (task.state === "running") {
+      const next = this._model.applyTransition(task, "pause", this._nowIso());
+      next.pauseReasons = ["tab_closed"];
+      this._replaceTask(next);
+    } else if (task.state === "paused" && !task.pauseReasons.includes("tab_closed")) {
+      task.pauseReasons.push("tab_closed");
+    }
+    task.updatedAt = this._nowIso();
+    this._cancelWatchdog();
+    this._commit();
+  },
+
+  /** Cambio de URL o recarga en la pestaña de la tarea (§4.7.4/continuidad). */
+  _onTabUpdated(tabId, changeInfo) {
+    if (tabId !== this._tabId) return;
+    const task = this._activeTask();
+    if (!task) return;
+    if (typeof changeInfo.url === "string" && changeInfo.url) {
+      if (!this._matchesPlatform(changeInfo.url, task.platform)) {
+        // salida del sitio: pausa; no se le devuelve a la red por la fuerza
+        this._autoPause("left_site");
+      } else if (task.state === "paused" && task.pauseReasons.includes("left_site")) {
+        this._autoResume("left_site"); // volvió a una URL que casa
+      }
+    }
+    if (changeInfo.status === "loading") {
+      this._onPageLoad();
+    }
+  },
+
+  /**
+   * Carga de página en la pestaña de la tarea. Con expectNavigation: tope de
+   * 5 cargas y reconexión automática (NAV_RUN resume:true). Sin
+   * expectNavigation (el usuario navegó a mano): queda en pausa page_load y
+   * exige pulsar «Reanudar» — la extensión no compite con la persona.
+   */
+  _onPageLoad() {
+    const task = this._activeTask();
+    if (!task) return;
+    const planned = this._expectNav && task.state === "running";
+    if (!planned) {
+      if (task.state === "running") this._autoPause("page_load");
+      return;
+    }
+    task.progress.pageLoads = (task.progress.pageLoads || 0) + 1;
+    if (task.progress.pageLoads > 5) {
+      const next = this._model.applyTransition(task, "error", this._nowIso(), {
+        lastError: { code: "page_load_loop", message: null },
+        progress: { ...task.progress, pageLoads: task.progress.pageLoads },
+      });
+      this._replaceTask(next);
+      this._store.activeTaskId = null;
+      this._expectNav = false;
+      this._cancelWatchdog();
+      this._clearTab();
+      if (typeof StatsManager !== "undefined" && StatsManager && typeof StatsManager.addError === "function") {
+        try { StatsManager.addError("navigation", "", "page_load_loop", task.platform); } catch (e) { /* idem */ }
+      }
+      this._commit();
+      return;
+    }
+    // pausa page_load y reconexión acotada (≤ 5 s) en cuanto el content vuelva
+    if (task.state === "running") {
+      const next = this._model.applyTransition(task, "pause", this._nowIso());
+      next.pauseReasons = task.pauseReasons.concat(["page_load"]);
+      next.progress = { ...task.progress, pageLoads: task.progress.pageLoads };
+      this._replaceTask(next);
+      this._cancelWatchdog();
+      this._commit();
+    } else {
+      task.updatedAt = this._nowIso();
+      this._commit();
+    }
+    this._scheduleReconnect();
+  },
+
+  /** Ping con reintentos acotados (≤ 5 s); al responder, reanuda si procede. */
+  _scheduleReconnect() {
+    if (this._reconnecting || this._tabId == null) return;
+    this._reconnecting = true;
+    (async () => {
+      const deadline = this._nowMs() + 5000;
+      while (this._nowMs() < deadline && this._reconnecting && this._tabId != null) {
+        try {
+          const res = await this._browser.tabs.sendMessage(this._tabId, { type: "NAV_PING" });
+          if (res && res.ok) {
+            this._finishReconnect();
+            return;
+          }
+        } catch (e) { /* el content script aún recarga: reintentar */ }
+        await this._delay(250);
+      }
+      this._reconnecting = false; // sin respuesta: pausa page_load persiste (manual)
+    })();
+  },
+
+  _finishReconnect() {
+    this._reconnecting = false;
+    const task = this._activeTask();
+    if (!task) return;
+    // Solo se auto-reanuda si la carga la provocó el plan (expectNavigation).
+    if (!this._expectNav) return;
+    this._expectNav = false; // consumido
+    task.pauseReasons = task.pauseReasons.filter((r) => r !== "page_load");
+    if (task.pauseReasons.length === 0) {
+      this._resumeActiveNow(); // NAV_RUN resume:true con el progreso guardado
+    }
+    this._commit();
+  },
+
+  _clearTab() {
+    this._tabId = null;
   },
 
   // ---- utilidades internas ----

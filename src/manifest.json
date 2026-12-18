@@ -60,6 +60,8 @@
       "lib/sinks/sink-local.js",
       "lib/sinks/sink-api.js",
       "lib/stats.js",
+      "lib/navigation/task-model.js",
+      "lib/navigation/navigation-manager.js",
       "lib/platforms/facebook/url-classifier.js",
       "lib/platforms/facebook/index.js",
       "lib/platforms/bluesky/index.js",

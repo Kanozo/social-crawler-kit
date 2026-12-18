@@ -186,13 +186,19 @@
 
     async _runTerm(term) {
       const kind = this._task.kind;
-      this._progress.phase = "plan";
-      this._progress.planStep = 0;
+      // Reanudación tras una carga del propio sitio (NAV_RUN resume:true):
+      // si el progreso quedó en fase "scroll", el plan NO se repite (§4.4) —
+      // así el buscador no se vuelve a enviar al recargar la página.
+      const resumingScroll = this._progress.phase === "scroll";
+      if (!resumingScroll) {
+        this._progress.phase = "plan";
+        this._progress.planStep = 0;
+      }
       this._stallCount = 0;
       this._pendingItems = 0;
       this._emitProgress();
 
-      if (kind === "search" || kind === "profile" || kind === "group") {
+      if (!resumingScroll && (kind === "search" || kind === "profile" || kind === "group")) {
         const fn = kind === "search"
           ? this._adapter.search
           : kind === "profile"
