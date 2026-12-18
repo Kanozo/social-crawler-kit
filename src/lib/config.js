@@ -9,7 +9,7 @@
  *
  * Este archivo no conoce plataformas ni sinks: solo describe la configuracion.
  */
-/* global browser */
+/* global browser, SC */
 const DEFAULT_CONFIG = {
   // Version del contrato de configuracion. Cambiarla exige ADR (Art. VII).
   configVersion: 3,
@@ -174,6 +174,78 @@ function validateConfig(config) {
     local.folder = DEFAULT_CONFIG.delivery.local.folder;
   }
 
+  // SPEC-031 §4.8: seccion aditiva `navigation` (opcional; ausente = defaults,
+  // no cambia configVersion). Se recorta a los topes del ADR-010: techos, no
+  // objetivos (bajar si, subir no). Solo existe si el usuario la definio.
+  if (_isPlainObject(out.navigation)) {
+    const nav = out.navigation;
+    const clampNum = (v, min, max, dflt) =>
+      typeof v === "number" && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : dflt;
+    nav.minDelayMs = clampNum(nav.minDelayMs, 1500, 3000, 1500);
+    nav.maxDelayMs = clampNum(nav.maxDelayMs, 1500, 3000, 3000);
+    if (nav.maxDelayMs < nav.minDelayMs) nav.maxDelayMs = nav.minDelayMs;
+    nav.maxDurationMs = clampNum(nav.maxDurationMs, 60000, 600000, 600000);
+    nav.maxScrolls = Math.round(clampNum(nav.maxScrolls, 1, 80, 80));
+    nav.stallMs = clampNum(nav.stallMs, 3000, 15000, 8000);
+    nav.destinations = _sanitizeNavigationDestinations(nav.destinations);
+  }
+
+  return out;
+}
+
+/**
+ * Sanea la lista de destinos publicos de navegacion (SPEC-031 §4.8, ADR-010
+ * §1b: unica excepcion a la prohibicion de URLs). Maximo 50; `label` no vacio
+ * (<= 80); `url` literal https (<= 500), sin userinfo ni fragmento, con host
+ * igual o subdominio del dominio de la entryUrl de esa plataforma. Entradas
+ * invalidas se descartan; nunca se "corrigen" ni se completan.
+ *
+ * @param {*} raw
+ * @returns {Array<{id:string, platform:string, label:string, url:string}>}
+ */
+function _sanitizeNavigationDestinations(raw) {
+  if (!Array.isArray(raw)) return [];
+  const platforms =
+    typeof SC !== "undefined" && SC && SC.navigation && SC.navigation.model
+      ? SC.navigation.model.NAVIGATION_PLATFORMS
+      : null;
+  const out = [];
+  const seenIds = new Set();
+  for (const item of raw) {
+    if (out.length >= 50) break;
+    if (!_isPlainObject(item)) continue;
+    const label = typeof item.label === "string" ? item.label.trim() : "";
+    const url = typeof item.url === "string" ? item.url.trim() : "";
+    const platform = typeof item.platform === "string" ? item.platform : "";
+    if (platforms && !platforms[platform]) continue;
+    if (!label || label.length > 80) continue;
+    if (!url || url.length > 500) continue;
+    let ok = false;
+    try {
+      const u = new URL(url);
+      if (u.protocol === "https:" && !u.username && !u.password && !u.hash) {
+        if (platforms) {
+          const base = new URL(platforms[platform].entryUrl).hostname;
+          const domain = base.replace(/^www\./, "");
+          ok = u.hostname === base || u.hostname === domain || u.hostname.endsWith("." + domain);
+        } else {
+          ok = true; // modelo no cargado (test unitario de config solo): saneado estructural
+        }
+      }
+    } catch (e) {
+      ok = false;
+    }
+    if (!ok) continue;
+    let id = typeof item.id === "string" && item.id.trim() ? item.id.trim() : "";
+    if (!id || seenIds.has(id)) {
+      const base = `dst-${out.length + 1}`;
+      id = base;
+      let n = 1;
+      while (seenIds.has(id)) id = `${base}-${n++}`;
+    }
+    seenIds.add(id);
+    out.push({ id, platform, label, url });
+  }
   return out;
 }
 

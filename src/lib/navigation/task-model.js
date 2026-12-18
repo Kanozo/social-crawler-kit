@@ -276,7 +276,9 @@
   // ------------------------------------------------------------------
 
   const TRANSITIONS = {
-    pending: { start: "running" },
+    // pending→error: fallo al ARRANCAR (content_unavailable,
+    // destination_missing, SPEC-031 §4.7); el usuario puede reiniciar.
+    pending: { start: "running", error: "error" },
     running: { pause: "paused", stop: "stopped", blocked: "blocked", done: "done", error: "error" },
     paused: { resume: "running", stop: "stopped" },
     // `error` es terminal pero el usuario puede volver a INICIAR la misma

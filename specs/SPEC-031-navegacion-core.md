@@ -449,13 +449,13 @@ host y el adaptador son de cada red (Art. IV/VI).
 
 - [x] CA-1 `normalizeStore` migra ausencias, recorta límites, descarta plataformas/estados desconocidos y
       garantiza una sola tarea no terminal. → *`tests/unit/navigation-task-model.test.mjs` con reloj fijo*
-- [ ] CA-2 La máquina de estados respeta las transiciones de §4.4; `start` con otra tarea activa falla;
+- [x] CA-2 La máquina de estados respeta las transiciones de §4.4; `start` con otra tarea activa falla;
       `pause`/`stop` son idempotentes. → *tests puros de `task-model` + gestor con `browser` doble*
 - [ ] CA-3 El motor ejecuta un plan simulado, hace N scrolls, emite `item_visible`/`progress`, se detiene en
       `maxScrolls`/`maxDurationMs` y `disconnect()` deja de emitir. → *jsdom + temporizadores falsos*
 - [ ] CA-4 `isBlocked` verdadero antes de empezar no ejecuta ni un paso; emite `blocked` y el gestor marca
       `blocked` sin reintento. → *test con adaptador falso*
-- [ ] CA-5 Reutiliza la pestaña activa si casa; si no, crea una nueva en `entryUrl`; nunca actualiza una
+- [x] CA-5 Reutiliza la pestaña activa si casa; si no, crea una nueva en `entryUrl`; nunca actualiza una
       pestaña ajena. → *gestor con `tabs` doble*
 - [ ] CA-6 Visibilidad, popup, pestaña cerrada y salida del sitio añaden/quitan sus razones; `"user"` no se
       quita sola; un evento con otro `tabId`/`taskId` se ignora. → *gestor con eventos falsos*
@@ -472,10 +472,15 @@ host y el adaptador son de cada red (Art. IV/VI).
 1. [x] **Namespace y modelo**: `SC.navigation` en `namespace.js`; `task-model.js` con normalización,
        recorte de límites y transiciones + tests (CA-1/CA-2). *(hecho 2026-12-18; 23 tests:
        `tests/unit/navigation-task-model.test.mjs`)*
-2. [ ] **Store del gestor**: cargar/guardar `sc_navigation_tasks` con *throttle* y recuperación de
-       `running` → `paused` + tests.
-3. [ ] **Pestaña y mensajes**: `NAV_LIST/CREATE/START/PAUSE/RESUME/STOP/DELETE/SET_DEFAULTS`; política de
-       pestaña; rechazo de segunda tarea + tests (CA-2/CA-5).
+2. [x] **Store del gestor**: cargar/guardar `sc_navigation_tasks` con *throttle* y recuperación de
+       `running` → `paused` + tests. *(hecho 2026-12-18; 15 tests con reloj fijo:
+       `tests/unit/navigation-manager-store.test.mjs`; migración idempotente y fallback si storage falla)*
+3. [x] **Pestaña y mensajes**: `NAV_LIST/CREATE/START/PAUSE/RESUME/STOP/DELETE/SET_DEFAULTS`; política de
+       pestaña; rechazo de segunda tarea + tests (CA-2/CA-5). *(hecho 2026-12-18; 20 tests:
+       `tests/unit/navigation-manager-messages.test.mjs`; ping ≤5 s por intentos; vigilante de límites
+       armado en start/resume y cancelado en pausa/stop; `validateConfig` sanea la sección `navigation`
+       (límites + destinos); la máquina de estados gana `pending→error` para fallos de arranque
+       (content_unavailable/destination_missing, §4.7))*
 4. [ ] **Motor, parte 1**: registro de adaptadores, ejecución de planes declarativos, retardo inyectable y
        `disconnect()` + tests jsdom (CA-3/CA-9).
 5. [ ] **Motor, parte 2**: scroll, `MutationObserver`, `item_visible`, `stalled`, límites y
