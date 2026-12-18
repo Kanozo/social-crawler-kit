@@ -1,7 +1,7 @@
 # ADR-010 — Política de navegación acotada por la propia web
 
-- Estado: **Propuesta** (decide el propietario; hasta su aprobación, SPEC-031/032/033 quedan en `borrador`)
-- Fecha: 2026-12-11
+- Estado: **Aceptada** (propietario, 2026-12-18, con enmienda de ámbito por plataforma — §1b)
+- Fecha: 2026-12-11 (creada) · 2026-12-18 (aceptada con enmienda)
 - Specs afectadas: SPEC-031 (motor y gestor), SPEC-032 (UI), SPEC-033 (adaptador Mastodon)
 - Relacionados: ADR-001 (Firefox MV2 y scripts clásicos), ADR-004 (captura pasiva), ADR-005 (estrategia de pruebas)
 
@@ -31,18 +31,48 @@ La extensión puede, **dentro de una tarea iniciada manualmente por el usuario**
 2. Elegir un resultado de la lista que el sitio renderiza.
 3. Desplazar el contenedor de scroll del sitio para que cargue más contenido (scroll infinito o paginación).
 4. Usar los controles de paginación del sitio (`Siguiente`, `Cargar más`, pestañas internas de resultados).
-5. Abrir el perfil público de una cuenta **a través de los resultados del buscador**, no por URL directa.
+5. Abrir el perfil público de una cuenta **a través de los resultados del buscador** o mediante una
+   **URL de destino configurada** por el usuario en la extensión (§1b).
 
 Cada paso espera entre **1,5 y 3 s aleatorios**; una tarea dura como máximo **10 minutos** y **~80 scrolls**;
 solo puede haber **una tarea activa** a la vez. Los valores por defecto son configurables dentro de esos
 límites.
+
+### 1b. Orígenes de navegación por plataforma (enmienda del propietario, 2026-12-18)
+
+La navegación permitida en §1 se ejerce sobre estos orígenes, según la plataforma:
+
+**Facebook**
+
+1. El **Home de la cuenta** (control «Inicio» del propio sitio).
+2. **Los grupos de la cuenta**: grupos donde el usuario ya es miembro, alcanzados con los controles del
+   sitio (menú «Grupos»).
+3. **Perfiles, páginas y grupos públicos configurados en la extensión**: destinos públicos que el usuario
+   guarda **literalmente** en la configuración. Constituyen la única excepción a la prohibición de URLs
+   del §2: se abren directamente porque los aporta el usuario; la extensión no construye, deriva ni
+   pagina esas URLs.
+
+**Resto de plataformas**
+
+1. **Palabras clave o etiquetas (hashtags) establecidas en la configuración de la extensión**: la tarea
+   escribe cada término en el buscador del propio sitio (regla 1 de §1) y recorre los resultados que el
+   sitio renderiza.
+2. **El feed del usuario** (timeline de inicio / «Following»), alcanzado con el control «Inicio» del sitio.
+3. Orientación a lo más reciente: si el sitio ofrece filtro de recencia («Latest», «Recientes», «Más
+   nuevos», orden por fecha), la tarea lo selecciona. El objetivo son los **últimos posts**, no el
+   archivo histórico.
+
+La lista de palabras clave/etiquetas y de destinos públicos configurados vive en la configuración de la
+extensión (sin secretos, Art. II) y el usuario la edita desde el popup (SPEC-032).
 
 ### 2. Prohibiciones (no negociables)
 
 Queda prohibido, también dentro de una tarea:
 
 - Fabricar URLs de búsqueda, perfil o paginación; manipular el historial (`pushState`, `replaceState`,
-  `history.back/forward`); navegar a URLs profundas construidas por la extensión.
+  `history.back/forward`); navegar a URLs profundas construidas por la extensión. **Única excepción
+  (§1b)**: abrir una URL de destino guardada **literalmente** en la configuración por el usuario; la
+  extensión sigue sin poder componer, derivar ni paginar URLs.
 - `window.location.reload()` o cualquier recarga.
 - Simular teclas o gestos **salvo `Enter` como envío del formulario de búsqueda** (explícitamente permitido
   por la decisión del propietario); en particular, nada de `ArrowDown`, `PageDown`, ruedas sintéticas ni
@@ -59,16 +89,20 @@ en `bloqueada`, avisar en el popup y **no reintentar**.
 ### 3. Pestaña y visibilidad
 
 - Si la pestaña **activa** ya está en la red, se reutiliza. Si no, se abre una pestaña nueva en primer plano
-  en la **raíz del sitio** (única URL de entrada permitida; nunca una URL de búsqueda o perfil).
+  en la **raíz del sitio** o directamente en una **URL de destino configurada** (§1b); nunca en una URL de
+  búsqueda o perfil construida por la extensión.
 - Nunca se navega una pestaña de otra web. Si el usuario cambia esa pestaña de sitio, la tarea se pausa; no
   se le devuelve a la red por la fuerza.
 - Al ocultar la pestaña, minimizar la ventana, cerrar el popup o cerrar la pestaña: **pausa**. Al volver la
   visibilidad o reabrir el popup: **reanuda** solo si la pausa fue por esa causa. Una pausa manual del
   usuario no se reanuda sola. Si se cierra la pestaña, la tarea queda en pausa y no se reabre sola.
 
-### 4. Alcance de la primera entrega
+### 4. Alcance
 
-Solo **piloto Mastodon**: búsqueda, perfil público y timeline de inicio, sobre `https://mastodon.social/`.
+El **ámbito de política** tras la enmienda del 2026-12-18 es el de §1b: cada plataforma con adaptador
+navega según sus orígenes permitidos. La **primera implementación** sigue siendo el **piloto Mastodon**
+(SPEC-033: búsqueda, perfil público y timeline de inicio sobre `https://mastodon.social/`); el orden de
+implantación del resto (Facebook incluido) lo fija la hoja de ruta y puede reordenarlo el propietario.
 Los **feeds de vídeo vertical** (Reels, Shorts, TikTok) quedan **fuera de alcance**: necesitan spec propia y
 ADR propio porque su navegación no es scroll sino reproducción y avance por vídeo.
 
@@ -150,3 +184,9 @@ romper las tres pestañas actuales.
 - 2026-12-11 — creado por `architect` a partir de la decisión del propietario (opción c). Sustituye los
   borradores informales SPEC-031/032/033 sin extensión. Sin cambios en `src/`, `tests/` ni
   `constitution.md`.
+- 2026-12-18 — **Aceptada por el propietario con enmienda de ámbito por plataforma** (§1b nuevo):
+  Facebook navega por el home de la cuenta, sus grupos y perfiles/páginas/grupos públicos configurados
+  en la extensión; el resto de plataformas por palabras clave/etiquetas configuradas y el feed del
+  usuario, priorizando siempre los posts más recientes. Única excepción a la prohibición de URLs:
+  destinos públicos guardados literalmente por el usuario. `constitution.md` pasa a 1.2 (Art. I y X);
+  SPEC-031/032/033 pasan a `aprobada`.

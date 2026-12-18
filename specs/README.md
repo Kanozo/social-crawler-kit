@@ -27,12 +27,12 @@ Ciclo de vida: `borrador → aprobada → en curso → hecha` (campo `Estado`). 
 | [SPEC-020](SPEC-020-adaptadores-nivel-2.md) | Proceso para añadir una red y orden del nivel 2 | 010 | borrador (pendiente de aprobación) |
 | [SPEC-021](SPEC-021-adaptador-mastodon.md) | Adaptador Mastodon | 020, 003, 004, 010 | en curso (T1–T6 y CA-7 hechas; 845 tests; pendiente E2E y CW/búsqueda reales) |
 | [SPEC-030](SPEC-030-mensajeria.md) | Mensajería: Telegram público y WhatsApp (bloqueada por ADR-007) | ADR-007 | **bloqueada** |
-| [SPEC-031](SPEC-031-navegacion-core.md) | Navegación: motor de página y gestor de tareas | 003, 017, ADR-010 | borrador (bloqueada por ADR-010) |
-| [SPEC-032](SPEC-032-ui-navegacion.md) | Popup: pestaña «Navegación» y gestión de tareas | 017, 031, ADR-010 | borrador |
-| [SPEC-033](SPEC-033-navegacion-mastodon.md) | Navegación Mastodon (piloto: búsqueda, perfil, home) | 021, 031, 032, ADR-010 | borrador (selectores por verificar con `/recon`) |
+| [SPEC-031](SPEC-031-navegacion-core.md) | Navegación: motor de página y gestor de tareas | 003, 017, ADR-010 | **aprobada** (ADR-010 aceptada 2026-12-18; siguiente a implementar) |
+| [SPEC-032](SPEC-032-ui-navegacion.md) | Popup: pestaña «Navegación» y gestión de tareas | 017, 031, ADR-010 | **aprobada** (ADR-010 aceptada 2026-12-18) |
+| [SPEC-033](SPEC-033-navegacion-mastodon.md) | Navegación Mastodon (piloto: búsqueda, perfil, home) | 021, 031, 032, ADR-010 | **aprobada** (ADR-010 aceptada 2026-12-18; selectores por verificar con `/recon`) |
 
 Hoja de ruta de redes futuras: [ROADMAP.md](ROADMAP.md).
-Política de navegación: [ADR-010](../docs/adr/ADR-010-politica-de-navegacion.md) (propuesta; la aprueba el propietario).
+Política de navegación: [ADR-010](../docs/adr/ADR-010-politica-de-navegacion.md) (**aceptada** por el propietario 2026-12-18 con enmienda de ámbito por plataforma, §1b).
 
 ## Definición de "hecha"
 - Criterios de aceptación cumplidos y marcados.

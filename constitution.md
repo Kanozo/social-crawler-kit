@@ -1,14 +1,26 @@
 # Constitución de Social Crawler
 
-> Versión 1.1 · 2026-11-08 (añade API de ingesta/bases de datos y regla de mensajería). Estas reglas prevalecen sobre cualquier spec, comando o instrucción de agente.
+> Versión 1.2 · 2026-12-18 (enmienda ADR-010: navegación acotada con controles del propio sitio; la captura de datos sigue siendo pasiva). Versión 1.1 · 2026-11-08 (API de ingesta/bases de datos y regla de mensajería). Estas reglas prevalecen sobre cualquier spec, comando o instrucción de agente.
 > Enmendarla requiere un ADR aprobado por el propietario del proyecto.
 
-## Artículo I — Captura pasiva
-La extensión **solo lee** lo que el navegador del usuario ya recibe (respuestas de red que él provocó al
-navegar, y el DOM/JSON embebido ya renderizado). **Prohibido** emitir peticiones propias a las redes
-(`fetch`/`XHR` a sus APIs, paginar por cuenta propia, resolver URLs, descargar medios).
-Las únicas peticiones salientes permitidas son las de los *sinks* (Telegram y la API de ingesta configurada por el usuario, ADR-006) y las del propio navegador.
-- Un scroll automático por parte de otra herramienta no cambia esto: la extensión sigue siendo pasiva.
+## Artículo I — Captura pasiva y navegación acotada
+La extensión **solo lee** lo que el navegador del usuario ya recibe (respuestas de red que él o la propia
+página provocaron al navegar, y el DOM/JSON embebido ya renderizado). **Prohibido** emitir peticiones
+propias a las APIs de las redes (`fetch`/`XHR` a sus APIs, paginar por cuenta propia, resolver URLs,
+descargar medios).
+
+La extensión **puede navegar de forma acotada** cuando una persona inicia una tarea: escribir en el
+buscador y enviarlo con `Enter` o el botón del sitio, elegir resultados, desplazar el contenedor de
+scroll y usar los controles de paginación **del propio sitio** (ADR-010). Esta navegación no puede
+fabricar URLs, manipular el historial, recargar la página, simular teclas o gestos (salvo `Enter` en el
+buscador), tocar `<video>`, evadir anti-bot ni reintentar tras un muro. **Única excepción de URL**:
+abrir un destino público guardado **literalmente** en la configuración por el usuario. Ante captcha o
+checkpoint se detiene y se avisa. Los orígenes por plataforma (home de la cuenta, grupos propios,
+destinos públicos configurados, palabras clave/etiquetas y feed del usuario, priorizando lo más
+reciente) se definen en ADR-010 §1b.
+
+Las únicas peticiones salientes permitidas siguen siendo las de los *sinks* (Telegram y la API de ingesta configurada por el usuario, ADR-006) y las del propio navegador.
+- Un scroll automático por parte de otra herramienta no cambia esto: la captura de datos sigue siendo pasiva (ADR-004).
 
 ## Artículo II — Cero secretos en el repositorio
 Tokens, `chatId`, cookies, cabeceras de sesión y credenciales **nunca** se commitean, ni en código, ni en
@@ -61,10 +73,11 @@ No hay código sin spec aprobada (excepción: arreglo trivial evidente). Las spe
 aceptación verificables. La spec se actualiza en el mismo cambio que el código. Las decisiones de
 arquitectura se registran en `docs/adr/`.
 
-## Artículo X — Automatización responsable (agentes + MCP)
-- Los agentes usan **cuentas de prueba** o la sesión del propio usuario, nunca cuentas de terceros.
+## Artículo X — Automatización responsable (agentes, MCP y navegación)
+- Estas reglas aplican a los **agentes** y a la **extensión cuando navega por sí misma** (ADR-010).
+- Usan **cuentas de prueba** o la sesión del propio usuario, nunca cuentas de terceros.
 - **El inicio de sesión lo hace una persona.** Un agente nunca escribe usuarios/contraseñas ni 2FA.
-- Ritmo humano: sin ráfagas, sin bucles de scroll masivo, un par de páginas por sesión de reconocimiento.
+- Ritmo humano: sin ráfagas, sin bucles de scroll masivo; una tarea de navegación dura como máximo 10 minutos y ~80 scrolls (ADR-010); un par de páginas por sesión de reconocimiento.
 - Ante captcha, checkpoint, "actividad inusual" o bloqueo: **parar y avisar**. Prohibido evadirlos.
 - Las capturas crudas viven en `.scratch/` (ignorado por git) y se sanean antes de pasar a `tests/fixtures/`.
 - El usuario es responsable de cumplir los términos de cada plataforma; los agentes no escalan a scraping masivo.
