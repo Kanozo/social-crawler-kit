@@ -481,10 +481,15 @@ host y el adaptador son de cada red (Art. IV/VI).
        armado en start/resume y cancelado en pausa/stop; `validateConfig` sanea la sección `navigation`
        (límites + destinos); la máquina de estados gana `pending→error` para fallos de arranque
        (content_unavailable/destination_missing, §4.7))*
-4. [ ] **Motor, parte 1**: registro de adaptadores, ejecución de planes declarativos, retardo inyectable y
-       `disconnect()` + tests jsdom (CA-3/CA-9).
-5. [ ] **Motor, parte 2**: scroll, `MutationObserver`, `item_visible`, `stalled`, límites y
-       `isBlocked` + tests (CA-3/CA-4).
+4. [x] **Motor, parte 1**: registro de adaptadores, ejecución de planes declarativos, retardo inyectable y
+       `disconnect()` + tests jsdom (CA-3/CA-9). *(hecho 2026-12-18; `src/lib/navigation/engine.js`)*
+5. [x] **Motor, parte 2**: scroll, `MutationObserver`, `item_visible`, `stalled`, límites y
+       `isBlocked` + tests (CA-3/CA-4). *(hecho 2026-12-18; 19 tests en
+       `tests/unit/navigation-engine.test.mjs` con jsdom + reloj falso; semántica acordada:
+       wait_timeout cierra el término como aviso y pasa al siguiente; no_container/exception/
+       blocked marcan la run como fallida sin `done`; la pausa durante una espera suspende y
+       repite el paso al reanudar; el cierre de un término NO desconecta — solo done/blocked/
+       error/stop, §4.6.8)*
 6. [ ] **Puente de content script**: mensajes, `visibilitychange`, `pagehide`, reenvío de eventos + tests
        con `runtime` doble.
 7. [ ] **Pausas y continuidad**: razones múltiples, popup por puerto, pestaña cerrada, `page_load` y tope de
