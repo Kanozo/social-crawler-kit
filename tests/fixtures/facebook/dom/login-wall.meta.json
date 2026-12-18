@@ -1,12 +1,13 @@
 {
   "platform": "facebook",
-  "surface": "login-wall",
+  "name": "login-wall",
+  "captured_at": "2026-12-18T18:51:00Z",
   "source": "dom",
+  "method": "document.documentElement.outerHTML vía agent-browser (Chromium 158, sandbox, SIN sesión del propietario)",
+  "covers": "superficie sin sesión: muro de login (form#login_form estable, input[name=email], aria-label «Log in»; sin div[role=feed] ni div[role=article]) — SPEC-034 §4.6: sin sesión la tarea termina en end_of_feed y el login no se automatiza (Art. X)",
   "sanitized": true,
   "synthetic": false,
-  "capturedAt": "2026-12-18T18:51:00Z",
   "url": "https://www.facebook.com/",
-  "session": "none (sandbox browser without owner session)",
-  "note": "Muro de login: es la superficie que ve el motor sin sesión (SPEC-034 §4.6: la tarea termina en end_of_feed; el login no se automatiza, Art. X). Evidencia del camino 'sin sesión', no sustituye a blocked.html (checkpoint/captcha), que sigue pendiente.",
-  "sanitizer": "scripts/sanitize-fixture.mjs (modo HTML: sin <script>, <style>, <noscript>, comentarios, on* ni javascript:)"
+  "session": "none",
+  "note": "Evidencia del camino sin sesión; NO sustituye a blocked.html (checkpoint/captcha), que sigue pendiente del recon autenticado. Saneado con scripts/sanitize-fixture.mjs en modo HTML (sin <script>/<style>/<noscript>/comentarios/on*/javascript:)."
 }

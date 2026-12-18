@@ -72,10 +72,16 @@ export function listFixtures() {
   for (const platform of fs.readdirSync(FIXTURES_DIR, { withFileTypes: true })) {
     if (!platform.isDirectory()) continue;
     const dir = path.join(FIXTURES_DIR, platform.name);
-    for (const f of fs.readdirSync(dir)) {
-      if (f.endsWith(".meta.json") || f === ".gitkeep") continue;
-      res.push({ platform: platform.name, name: f.replace(/\.(json|ndjson|html\.json)$/, "") });
-    }
+    // fixtures al vuelo y también en un nivel de subdirectorios (p. ej.
+    // facebook/dom/login-wall.html de SPEC-034)
+    const walk = (sub, rel) => {
+      for (const f of fs.readdirSync(sub, { withFileTypes: true })) {
+        if (f.isDirectory()) walk(path.join(sub, f.name), path.join(rel, f.name));
+        else if (f.name.endsWith(".meta.json") || f.name === ".gitkeep") continue;
+        else res.push({ platform: platform.name, name: path.join(rel, f.name).replace(/\\/g, "/").replace(/\.(json|ndjson|html\.json|html)$/, "") });
+      }
+    };
+    walk(dir, "");
   }
   return res;
 }
