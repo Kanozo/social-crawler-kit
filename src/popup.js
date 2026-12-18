@@ -552,6 +552,7 @@ const STAGE_LABELS = {
   register: "registro",
   validate: "validación",
   exception: "excepción",
+  navigation: "navegación",
 };
 
 /** Cuántos errores se ven sin desplegar la lista. */
@@ -673,6 +674,507 @@ async function loadErrors() {
 }
 
 // ------------------------------------------------------------------
+// NAVEGACIÓN (SPEC-032): pestaña de tareas del motor
+// ------------------------------------------------------------------
+// Habla SOLO con el gestor (NAV_*, SPEC-031 §4.7). Presencia por el puerto
+// "navigation-ui": cerrar el popup lo desconecta y el gestor pausa (CA-8).
+// El refresco de 2 s de Actividad sirve de respaldo (RF-8).
+
+const NAV_STATE_LABELS = {
+  pending: "pendiente",
+  running: "en curso",
+  paused: "en pausa",
+  blocked: "bloqueada",
+  done: "terminada",
+  stopped: "detenida",
+  error: "error",
+};
+
+const NAV_KIND_LABELS = {
+  search: "Búsqueda",
+  profile: "Perfil",
+  group: "Grupo",
+  home: "Inicio",
+  destination: "Destino",
+};
+
+/** Tipos que el formulario ofrece hoy (los demás llegan con sus adaptadores). */
+const NAV_FORM_KINDS = ["search", "profile", "home"];
+
+/** Kinds que exigen al menos un término (igual que task-model). */
+const NAV_KINDS_WITH_TERMS = ["search", "profile", "group"];
+
+/** Texto humano del motivo de bloqueo (códigos de isBlocked). */
+const NAV_BLOCKED_TEXT = {
+  captcha: "captcha",
+  checkpoint: "checkpoint",
+  rate_limit: "rate limit",
+  unusual: "actividad inusual",
+  login: "inicio de sesión requerido",
+};
+
+const NAV_ACTIONS = {
+  start: "NAV_START",
+  pause: "NAV_PAUSE",
+  resume: "NAV_RESUME",
+  stop: "NAV_STOP",
+  delete: "NAV_DELETE_TASK",
+};
+
+let navState = null;
+let navPort = null;
+let navDefaultsSig = "";
+let navListSig = "";
+let navPlatformsSig = "";
+
+/** mm:ss para la línea de progreso. */
+function formatElapsed(ms) {
+  const total = Math.max(0, Math.round(Number(ms) / 1000));
+  const mm = String(Math.floor(total / 60)).padStart(2, "0");
+  const ss = String(total % 60).padStart(2, "0");
+  return mm + ":" + ss;
+}
+
+/** Recorta unos límites (en ms/scrolls) a los topes del gestor (CA-6). */
+function clampNavLimits(raw, bounds) {
+  const b = bounds || {};
+  const clamp = function (v, range, dflt) {
+    const n = Number(v);
+    if (!Array.isArray(range) || range.length !== 2 || !Number.isFinite(n)) return dflt;
+    return Math.min(range[1], Math.max(range[0], n));
+  };
+  return {
+    minDelayMs: Math.round(clamp(raw.minDelayMs, b.minDelayMs, 1500)),
+    maxDelayMs: Math.round(clamp(raw.maxDelayMs, b.maxDelayMs, 3000)),
+    maxDurationMs: Math.round(clamp(raw.maxDurationMs, b.maxDurationMs, 600000)),
+    maxScrolls: Math.round(clamp(raw.maxScrolls, b.maxScrolls, 80)),
+  };
+}
+
+/** Lee los cuatro campos del formulario (segundos/minutos → ms). */
+function readNavLimitsForm(bounds) {
+  return clampNavLimits({
+    minDelayMs: Math.round(Number(valueOf("nav-min-delay")) * 1000),
+    maxDelayMs: Math.round(Number(valueOf("nav-max-delay")) * 1000),
+    maxDurationMs: Math.round(Number(valueOf("nav-max-duration")) * 60000),
+    maxScrolls: Number(valueOf("nav-max-scrolls")),
+  }, bounds);
+}
+
+/** Rellena el formulario con los defaults del gestor (y los rangos). */
+function fillNavForm(data) {
+  const dft = (data && data.defaults) || {};
+  const bounds = (data && data.bounds) || {};
+  const minS = (Number(dft.minDelayMs) || 1500) / 1000;
+  const maxS = (Number(dft.maxDelayMs) || 3000) / 1000;
+  const minM = Math.round((Number(dft.maxDurationMs) || 600000) / 60000);
+  setNumField("nav-min-delay", minS);
+  setNumField("nav-max-delay", maxS);
+  setNumField("nav-max-duration", minM);
+  setNumField("nav-max-scrolls", Number(dft.maxScrolls) || 80);
+
+  const summary = byId("nav-limits-summary");
+  if (summary) {
+    summary.textContent = minS + "–" + maxS + " s · " + minM + " min · " +
+      (Number(dft.maxScrolls) || 80) + " scrolls";
+  }
+  const hint = byId("nav-bounds-hint");
+  if (hint && Array.isArray(bounds.minDelayMs)) {
+    hint.textContent = "Topes: pausa " + bounds.minDelayMs[0] / 1000 + "–" +
+      bounds.maxDelayMs[1] / 1000 + " s · duración " +
+      bounds.maxDurationMs[0] / 60000 + "–" + bounds.maxDurationMs[1] / 60000 +
+      " min · " + bounds.maxScrolls[0] + "–" + bounds.maxScrolls[1] + " scrolls.";
+  }
+}
+
+function setNumField(id, value) {
+  const el = byId(id);
+  if (el) el.value = String(value);
+}
+
+/** Muestra/oculta el campo de términos según el tipo elegido. */
+function updateNavTermsVisibility() {
+  const kind = valueOf("nav-kind");
+  setHidden("nav-terms-field", NAV_KINDS_WITH_TERMS.indexOf(kind) < 0);
+  setHidden("nav-home-hint", kind !== "home");
+}
+
+function navigationPillHtml(state, isActive) {
+  const label = NAV_STATE_LABELS[state] || String(state);
+  const live = isActive ? ' aria-live="polite"' : "";
+  return '<span class="nav-pill is-' + escapeHtml(state) + '" role="status"' + live +
+    ' aria-label="Estado: ' + escapeHtml(label) + '">' + escapeHtml(label) + "</span>";
+}
+
+function navigationProgressText(task) {
+  const p = (task && task.progress) || {};
+  const terms = (task && task.terms || []).length;
+  const parts = [];
+  if (terms > 0) parts.push("término " + ((Number(p.termIndex) || 0) + 1) + " de " + terms);
+  parts.push(formatNumber(p.itemsSeen || 0) + " vistos");
+  parts.push(formatElapsed(p.elapsedMs || 0));
+  parts.push(formatNumber(p.scrolls || 0) + " scrolls");
+  return parts.join(" · ");
+}
+
+/** Botones por estado (SPEC-032 §4.2). `blocked` no ofrece Reanudar (RF-6). */
+function navigationButtonsHtml(task) {
+  let actions = [];
+  switch (task.state) {
+    case "pending":
+      actions = [["start", "Iniciar"], ["delete", "Borrar"]];
+      break;
+    case "running":
+      actions = [["pause", "Pausar"], ["stop", "Detener"]];
+      break;
+    case "paused":
+      actions = [["resume", "Reanudar"], ["stop", "Detener"], ["delete", "Borrar"]];
+      break;
+    case "blocked":
+      actions = [["delete", "Borrar"]];
+      break;
+    default:
+      actions = [["start", "Iniciar de nuevo"], ["delete", "Borrar"]];
+      break;
+  }
+  return actions.map(function (pair) {
+    return '<button class="btn' + (pair[0] === "delete" ? " danger" : "") +
+      '" type="button" data-action="' + pair[0] + '" data-task="' + escapeHtml(task.id) + '">' +
+      pair[1] + "</button>";
+  }).join("");
+}
+
+function navigationRowHtml(task, activeTaskId) {
+  const isActive = task.id === activeTaskId;
+  const terms = task.terms || [];
+  const summary = terms.length === 0
+    ? (task.kind === "home" ? "Timeline de inicio" : "—")
+    : "«" + terms.join("», «") + "»";
+  const logo = '<i class="logo" style="--m:url(\'icons/platforms/' + escapeHtml(task.platform) +
+    '.svg\')" aria-hidden="true"></i>';
+
+  let reason = "";
+  if (task.state === "blocked" && task.lastError && task.lastError.code) {
+    const txt = NAV_BLOCKED_TEXT[task.lastError.code] || task.lastError.code;
+    reason = '<div class="nav-blocked-reason">La tarea quedó bloqueada: ' + escapeHtml(txt) +
+      ". <button class=\"link-btn\" type=\"button\" data-goto-actividad=\"1\">Errores recientes</button></div>";
+  }
+
+  return (
+    '<div class="nav-task' + (isActive ? " is-active" : "") +
+    '" data-task-row="' + escapeHtml(task.id) + '">' +
+    '<div class="nav-head">' + logo +
+    '<div class="nav-title">' + escapeHtml(platformLabel(task.platform)) + " · " +
+    escapeHtml(NAV_KIND_LABELS[task.kind] || task.kind) + "</div>" +
+    navigationPillHtml(task.state, isActive) +
+    "</div>" +
+    '<div class="nav-terms" title="' + escapeHtml(summary) + '">' + escapeHtml(summary) + "</div>" +
+    '<div class="nav-progress" data-progress>' + escapeHtml(navigationProgressText(task)) + "</div>" +
+    reason +
+    '<div class="nav-actions">' + navigationButtonsHtml(task) + "</div>" +
+    "</div>"
+  );
+}
+
+/**
+ * Pinta la pestaña: formulario (plataformas/defaults, una vez) y lista de
+ * tareas. La lista solo se reconstruye cuando cambia estructura o estado;
+ * si solo cambia el progreso, se actualiza en sitio (CA-5, RNF-3).
+ */
+function renderNavigation(data) {
+  navState = data || { tasks: [], activeTaskId: null };
+  const tasks = Array.isArray(navState.tasks) ? navState.tasks : [];
+
+  // Select de plataformas desde NAV_LIST_TASKS (no codificado aquí).
+  const sel = byId("nav-platform");
+  if (sel && Array.isArray(navState.platforms)) {
+    const sig = navState.platforms.map(function (p) { return p.id; }).join("|");
+    if (sel.dataset.sig !== sig) {
+      sel.dataset.sig = sig;
+      sel.innerHTML = navState.platforms.map(function (p) {
+        return '<option value="' + escapeHtml(p.id) + '">' +
+          escapeHtml(p.label || p.id) + "</option>";
+      }).join("");
+    }
+  }
+
+  // Defaults y rangos: solo se escriben cuando cambian de verdad.
+  const dsig = JSON.stringify(navState.defaults || null) + JSON.stringify(navState.bounds || null);
+  if (dsig !== navDefaultsSig) {
+    navDefaultsSig = dsig;
+    fillNavForm(navState);
+  }
+
+  // Lista: la activa primero, luego por updatedAt descendente.
+  const sorted = tasks.slice().sort(function (a, b) {
+    if ((a.id === navState.activeTaskId) !== (b.id === navState.activeTaskId)) {
+      return a.id === navState.activeTaskId ? -1 : 1;
+    }
+    return String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
+  });
+
+  setHidden("nav-empty", sorted.length > 0);
+
+  const list = byId("nav-tasks");
+  if (!list) return;
+  const structure = sorted.map(function (t) {
+    return t.id + ":" + t.state + ":" + (t.id === navState.activeTaskId ? 1 : 0);
+  }).join("|");
+
+  if (structure !== navListSig) {
+    navListSig = structure;
+    list.innerHTML = sorted.map(function (t) {
+      return navigationRowHtml(t, navState.activeTaskId);
+    }).join("");
+    return;
+  }
+
+  // Progreso puro: mismos nodos, mismo foco.
+  sorted.forEach(function (t) {
+    const row = list.querySelector('[data-task-row="' + t.id + '"]');
+    const prog = row && row.querySelector("[data-progress]");
+    if (prog) prog.textContent = navigationProgressText(t);
+  });
+}
+
+/** Pide el estado completo al gestor. */
+async function loadNavigation() {
+  try {
+    const response = await browser.runtime.sendMessage({ type: "NAV_LIST_TASKS" });
+    if (response && response.tasks !== undefined) renderNavigation(response);
+  } catch (err) {
+    console.error("Error cargando tareas de navegación:", err);
+  }
+}
+
+function navErrorText(error) {
+  const textos = {
+    invalid_task: "La tarea no es válida: revisa el tipo y los términos.",
+    task_active: "Ya hay una tarea en curso.",
+    not_found: "La tarea ya no existe.",
+    not_paused: "La tarea no está en pausa.",
+    no_tab: "No se pudo abrir la pestaña del sitio.",
+    content_unavailable: "La página no responde; vuelve a intentarlo.",
+    destination_missing: "El destino configurado no existe o ya no está en Ajustes.",
+    navigation_internal: "Error interno de navegación.",
+  };
+  return textos[error] || "No se pudo completar la acción.";
+}
+
+/** Muestra el error en línea; `task_active` ofrece saltar a la tarea activa. */
+function showNavError(error) {
+  const el = byId("nav-form-error");
+  if (!el) return;
+  if (error === "task_active") {
+    el.className = "status-msg error";
+    el.innerHTML = "Ya hay una tarea en curso. " +
+      '<button class="link-btn" type="button" id="nav-see-active">Ver la tarea activa</button>';
+    const btn = byId("nav-see-active");
+    if (btn) btn.addEventListener("click", scrollToActiveTask);
+    return;
+  }
+  el.className = "status-msg error";
+  el.textContent = navErrorText(error);
+}
+
+function scrollToActiveTask() {
+  const list = byId("nav-tasks");
+  if (!list || !navState || !navState.activeTaskId) return;
+  const row = list.querySelector('[data-task-row="' + navState.activeTaskId + '"]');
+  if (row && typeof row.scrollIntoView === "function") row.scrollIntoView({ block: "nearest" });
+}
+
+/** Envía la acción al gestor y refresca; los errores van en línea (CA-3). */
+async function navAction(action, taskId) {
+  const type = NAV_ACTIONS[action];
+  if (!type) return;
+  let response = null;
+  try {
+    response = await browser.runtime.sendMessage({ type: type, taskId: taskId });
+  } catch (err) {
+    showNavError("navigation_internal");
+    await loadNavigation();
+    return;
+  }
+  if (response && response.ok === false) showNavError(response.error);
+  await loadNavigation();
+}
+
+/** Crea la tarea tras validar en el cliente (CA-2). */
+async function navCreateHandler() {
+  const el = byId("nav-form-error");
+  const kind = valueOf("nav-kind");
+  const platform = valueOf("nav-platform");
+  const terms = valueOf("nav-terms").split("\n")
+    .map(function (s) { return s.trim(); })
+    .filter(function (s) { return s; });
+
+  if (NAV_KINDS_WITH_TERMS.indexOf(kind) >= 0 && terms.length === 0) {
+    if (el) {
+      el.className = "status-msg error";
+      el.textContent = "Escribe al menos un término.";
+    }
+    return;
+  }
+
+  const limits = readNavLimitsForm(navState && navState.bounds);
+  try {
+    const response = await browser.runtime.sendMessage({
+      type: "NAV_CREATE_TASK", platform: platform, kind: kind, terms: terms, limits: limits,
+    });
+    if (response && response.ok) {
+      if (el) {
+        el.className = "status-msg ok";
+        el.textContent = "Tarea creada";
+      }
+      const ta = byId("nav-terms");
+      if (ta) ta.value = "";
+      await loadNavigation();
+    } else {
+      showNavError((response && response.error) || "invalid_task");
+    }
+  } catch (err) {
+    if (el) {
+      el.className = "status-msg error";
+      el.textContent = "Error: " + (err && err.message ? err.message : "desconocido");
+    }
+  }
+}
+
+/** Guarda los límites del formulario como predeterminados (RF-3). */
+async function navSaveDefaultsHandler() {
+  const el = byId("nav-form-error");
+  try {
+    const response = await browser.runtime.sendMessage({
+      type: "NAV_SET_DEFAULTS",
+      limits: readNavLimitsForm(navState && navState.bounds),
+    });
+    if (response && response.ok) {
+      if (el) {
+        el.className = "status-msg ok";
+        el.textContent = "Límites guardados como predeterminados";
+      }
+      if (response.defaults) fillNavForm({ defaults: response.defaults, bounds: navState && navState.bounds });
+    } else if (el) {
+      el.className = "status-msg error";
+      el.textContent = "No se pudieron guardar los límites.";
+    }
+  } catch (err) {
+    if (el) {
+      el.className = "status-msg error";
+      el.textContent = "Error: " + (err && err.message ? err.message : "desconocido");
+    }
+  }
+}
+
+/** Delegación de clics de la lista: acciones, borrar en dos pasos, saltos. */
+function bindNavigationEvents() {
+  const list = byId("nav-tasks");
+  if (!list || list._navBound) return;
+  list._navBound = true;
+
+  list.addEventListener("click", async function (event) {
+    const target = event.target;
+    const btn = target && target.closest ? target.closest("button") : null;
+    if (!btn) return;
+
+    if (btn.id === "nav-see-active") {
+      scrollToActiveTask();
+      return;
+    }
+    if (btn.hasAttribute("data-goto-actividad")) {
+      const idx = _tabs.findIndex(function (t) {
+        return t.getAttribute("aria-controls") === "panel-actividad";
+      });
+      if (idx >= 0) selectTab(idx, true);
+      return;
+    }
+
+    const action = btn.getAttribute("data-action");
+    const taskId = btn.getAttribute("data-task");
+    if (!action || !taskId) return;
+
+    // Borrado con confirmación en línea (RF-9): primer clic arma.
+    if (action === "delete" && btn.dataset.armed !== "1") {
+      btn.dataset.armed = "1";
+      btn.textContent = "¿Seguro?";
+      setTimeout(function () {
+        if (btn.isConnected) {
+          btn.dataset.armed = "0";
+          btn.textContent = "Borrar";
+        }
+      }, 4000);
+      return;
+    }
+
+    try {
+      await navAction(action, taskId);
+    } catch (err) {
+      console.error("Acción de navegación falló:", err);
+    }
+  });
+}
+
+/** Conecta los eventos de la pestaña (llamado desde setupEvents). */
+function setupNavigationEvents() {
+  bindNavigationEvents();
+  const create = byId("nav-create");
+  if (create) create.addEventListener("click", navCreateHandler);
+  const saveDefaults = byId("nav-save-defaults");
+  if (saveDefaults) saveDefaults.addEventListener("click", navSaveDefaultsHandler);
+  const kind = byId("nav-kind");
+  if (kind) kind.addEventListener("change", updateNavTermsVisibility);
+  updateNavTermsVisibility();
+}
+
+/**
+ * Puerto de presencia (CA-8): el gestor pausa al cerrar el popup y reanuda
+ * al abrirlo (SPEC-031 §4.7). Empuja progreso/bloqueo/fin en vivo.
+ */
+function connectNavigationPort() {
+  try {
+    if (typeof browser === "undefined" || !browser.runtime ||
+        typeof browser.runtime.connect !== "function") return;
+    navPort = browser.runtime.connect({ name: "navigation-ui" });
+    if (navPort && navPort.onMessage) {
+      navPort.onMessage.addListener(handleNavigationPush);
+    }
+    if (navPort && navPort.onDisconnect) {
+      navPort.onDisconnect.addListener(function () { navPort = null; });
+    }
+  } catch (_) {
+    navPort = null; // contexto degradado: queda el refresco de 2 s
+  }
+}
+
+function disconnectNavigationPort() {
+  if (navPort) {
+    try { navPort.disconnect(); } catch (_) { /* ya cortado */ }
+    navPort = null;
+  }
+}
+
+/** Eventos empujados por el gestor por el puerto. */
+function handleNavigationPush(event) {
+  if (!event || !navState || !Array.isArray(navState.tasks)) return;
+  if (event.type === "navigation:progress" && event.taskId) {
+    const task = navState.tasks.find(function (t) { return t.id === event.taskId; });
+    if (!task) return;
+    const p = task.progress || (task.progress = {});
+    ["termIndex", "planStep", "actions", "scrolls", "itemsSeen", "elapsedMs", "pageLoads"].forEach(function (k) {
+      if (typeof event[k] === "number") p[k] = event[k];
+    });
+    if (typeof event.phase === "string") p.phase = event.phase;
+    renderNavigation(navState);
+    return;
+  }
+  if (event.type === "navigation:blocked" || event.type === "navigation:done" ||
+      event.type === "navigation:stalled") {
+    loadNavigation(); // reconcilia con el gestor (fuente de verdad)
+  }
+}
+
+// ------------------------------------------------------------------
 // ESTADO EN VIVO
 // ------------------------------------------------------------------
 
@@ -690,6 +1192,7 @@ function startLiveRefresh() {
     if (typeof document !== "undefined" && document.hidden) return; // RNF-1
     loadStats();
     loadErrors();
+    loadNavigation(); // respaldo del puerto navigation-ui (RF-8)
   }, 2000);
 
   try {
@@ -977,6 +1480,9 @@ function setupEvents() {
   // Guardar ajustes de sesión.
   const saveSession = byId("btn-save-session");
   if (saveSession) saveSession.addEventListener("click", saveSessionHandler);
+
+  // Pestaña Navegación (SPEC-032).
+  setupNavigationEvents();
 }
 
 /**
@@ -1254,5 +1760,10 @@ document.addEventListener("DOMContentLoaded", async function () {
   await loadStats();
   await loadErrors();
   setupEvents();
+  connectNavigationPort(); // presencia: cerrar el popup pausa la tarea (CA-8)
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("unload", disconnectNavigationPort);
+  }
+  await loadNavigation();
   startLiveRefresh();
 });

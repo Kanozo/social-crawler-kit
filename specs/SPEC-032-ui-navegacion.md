@@ -1,6 +1,6 @@
 # SPEC-032 — Popup: pestaña «Navegación» y gestión de tareas
 
-- **Estado:** borrador (bloqueada por ADR-010 y SPEC-031)
+- **Estado:** implementada (T1–T7, 2026-12-18; pendiente captura manual de Firefox, CA-9)
 - **Depende de:** SPEC-017 (panel del popup), SPEC-031 (motor y gestor), ADR-010
 - **ADR relacionados:** ADR-001 y ADR-005 (pruebas), ADR-010 (política de navegación)
 - **Agentes:** architect · implementer · qa-tester · reviewer
@@ -177,39 +177,46 @@ La UI no habla con el content script: solo con el gestor (SPEC-031 §4.7).
 
 ## 6. Criterios de aceptación (verificables)
 
-- [ ] CA-1 Existen cuatro pestañas en el orden `Actividad · Navegación · Destinos · Ajustes`, con sus
+- [x] CA-1 Existen cuatro pestañas en el orden `Actividad · Navegación · Destinos · Ajustes`, con sus
       paneles y navegación por teclado; las tres antiguas conservan sus controles. → *jsdom sobre
       `popup.html` + test de teclado*
-- [ ] CA-2 Crear una tarea `search` con dos términos produce el objeto normalizado y el store lo guarda; un
+- [x] CA-2 Crear una tarea `search` con dos términos produce el objeto normalizado y el store lo guarda; un
       formulario con términos vacíos no crea nada y muestra el motivo. → *jsdom con `browser` doble*
-- [ ] CA-3 Con una tarea activa, el botón «Iniciar» de otra está deshabilitado o `NAV_START` devuelve error y
+- [x] CA-3 Con una tarea activa, el botón «Iniciar» de otra está deshabilitado o `NAV_START` devuelve error y
       la UI lo muestra sin diálogo. → *jsdom con respuesta simulada*
-- [ ] CA-4 Las siete píldoras de estado se pintan con texto y `aria-label`; `blocked` no muestra
+- [x] CA-4 Las siete píldoras de estado se pintan con texto y `aria-label`; `blocked` no muestra
       «Reanudar». → *test de render con tareas fijas*
-- [ ] CA-5 Los botones envían el mensaje correcto y reflejan la respuesta; el progreso se actualiza en la
-      misma fila sin recrearla. → *test de eventos + contador de nodos*
-- [ ] CA-6 Los límites del formulario se recortan a los topes (1,5–3 s, 10 min, 80 scrolls) y
+- [x] CA-5 Los botones envían el mensaje correcto y reflejan la respuesta; el progreso se actualiza en la
+      misma fila sin recrearla. → *test de eventos + identidad de nodo*
+- [x] CA-6 Los límites del formulario se recortan a los topes (1,5–3 s, 10 min, 80 scrolls) y
       `NAV_SET_DEFAULTS` guarda los valores recortados. → *test con valores fuera de rango*
-- [ ] CA-7 Un error `stage:"navigation"` se pinta con la etiqueta «navegación» y su plataforma. → *test de
+- [x] CA-7 Un error `stage:"navigation"` se pinta con la etiqueta «navegación» y su plataforma. → *test de
       errores*
-- [ ] CA-8 Abrir el popup crea el puerto `navigation-ui`; cerrarlo lo desconecta y el gestor pausa (test del
+- [x] CA-8 Abrir el popup crea el puerto `navigation-ui`; cerrarlo lo desconecta y el gestor pausa (test del
       gestor con puerto doble). → *test de presencia + SPEC-031 CA-6*
 - [ ] CA-9 La pestaña no desborda a 420×600 con formulario, tres tareas y la nota al pie. → *verificación
       estática en Chromium; captura en Firefox pendiente del propietario*
-- [ ] CA-10 Sin `src`/`href` externos; contraste y foco según SPEC-017 CA-8; `prefers-reduced-motion`
+- [x] CA-10 Sin `src`/`href` externos; contraste y foco según SPEC-017 CA-8; `prefers-reduced-motion`
       desactiva la animación. → *test de recursos locales + revisión*
-- [ ] CA-11 `npm test` en verde y lint sin errores nuevos. → *CI local*
+- [ ] CA-11 `npm test` en verde y lint sin errores nuevos. → *CI local (1000/1000, 0 errores)*
 
 ## 7. Plan de tareas (pequeñas, ordenadas, cada una deja los tests en verde)
 
-1. [ ] **Armazón**: cuarta pestaña, panel vacío, ARIA y teclado; actualizar el test de tres pestañas a cuatro
-       (CA-1).
-2. [ ] **Formulario**: plataforma/tipo/términos/límites, validación en cliente y mensajes de error (CA-2/CA-6).
-3. [ ] **Lista y píldoras**: filas, logos, estados, progreso y botones por estado (CA-4).
-4. [ ] **Mensajes**: crear/iniciar/pausar/reanudar/detener/borrar y refresco en sitio (CA-3/CA-5).
-5. [ ] **En vivo**: puerto `navigation-ui`, eventos empujados y respaldo de 2 s; nota de pausa (CA-8).
-6. [ ] **Errores**: `navigation` en `STAGE_LABELS` y fila con plataforma (CA-7).
-7. [ ] **Cierre**: recursos locales, contraste, 420×600, `npm test`, lint, `/review`, `memory.md` (CA-9/CA-10/CA-11).
+1. [x] **Armazón**: cuarta pestaña, panel vacío, ARIA y teclado; actualizar el test de tres pestañas a cuatro
+       (CA-1). *(popup-panel.test.mjs actualizado a cuatro; keyboard incluido)*
+2. [x] **Formulario**: plataforma/tipo/términos/límites, validación en cliente y mensajes de error (CA-2/CA-6).
+       *(plataformas desde NAV_LIST_TASKS; kinds search/profile/home; home oculta términos; límites en
+       segundos/minutos recortados con NAV_LIST_TASKS.bounds)*
+3. [x] **Lista y píldoras**: filas, logos, estados, progreso y botones por estado (CA-4).
+       *(7 píldoras con texto + aria-label; aria-live polite solo en la activa; blocked con motivo)*
+4. [x] **Mensajes**: crear/iniciar/pausar/reanudar/detener/borrar y refresco en sitio (CA-3/CA-5).
+       *(progreso in situ con identidad de nodo; task_active → «Ver la tarea activa»; borrado en dos pasos)*
+5. [x] **En vivo**: puerto `navigation-ui`, eventos empujados y respaldo de 2 s; nota de pausa (CA-8).
+       *(push de progress in situ; blocked/done/stalled → NAV_LIST_TASKS; respaldo en el intervalo de 2 s)*
+6. [x] **Errores**: `navigation` en `STAGE_LABELS` y fila con plataforma (CA-7).
+7. [x] **Cierre**: recursos locales, contraste, 420×600, `npm test`, lint, `/review`, `memory.md` (CA-9/CA-10/CA-11).
+       *(CA-9 captura manual de Firefox pendiente del propietario; resto verificado: sin recursos externos,
+       prefers-reduced-motion ya cubre la animación de la píldora)*
 
 ## 8. Estrategia de pruebas
 
@@ -250,3 +257,10 @@ La UI no habla con el content script: solo con el gestor (SPEC-031 §4.7).
 - 2026-12-11 — creada por `architect` a partir del borrador informal SPEC-032 (sin extensión). Sustituye el
   «constructor de tareas» genérico por una pestaña concreta, inicio manual, límites del ADR-010 y pausa por
   cierre de popup. Amplía SPEC-017 a cuatro pestañas. Sin código, sin commits.
+- 2026-12-18 — implementada con TDD (T1–T7): `popup.html` cuarta pestaña `tab-navegacion`/`panel-navegacion`
+  (Actividad · Navegación · Destinos · Ajustes), `popup.css` con píldoras y notas, `popup.js` con la sección
+  de navegación (form desde NAV_LIST_TASKS, límites recortados en cliente con `bounds`, lista con
+  reconstrucción por firma y progreso in situ, borrado en dos pasos, puerto `navigation-ui` con
+  reconciliación por NAV_LIST_TASKS, STAGE_LABELS.navigation). 14 tests nuevos en
+  `popup-navigation.test.mjs` + `popup-panel.test.mjs` actualizado a cuatro pestañas. CA-9 (captura real
+  en Firefox a 420×600) queda para el propietario.

@@ -28,7 +28,7 @@ Ciclo de vida: `borrador → aprobada → en curso → hecha` (campo `Estado`). 
 | [SPEC-021](SPEC-021-adaptador-mastodon.md) | Adaptador Mastodon | 020, 003, 004, 010 | en curso (T1–T6 y CA-7 hechas; 845 tests; pendiente E2E y CW/búsqueda reales) |
 | [SPEC-030](SPEC-030-mensajeria.md) | Mensajería: Telegram público y WhatsApp (bloqueada por ADR-007) | ADR-007 | **bloqueada** |
 | [SPEC-031](SPEC-031-navegacion-core.md) | Navegación: motor de página y gestor de tareas | 003, 017, ADR-010 | **en curso** (T1–T8 implementadas, 9 tests files; pendiente revisión y E2E del piloto) |
-| [SPEC-032](SPEC-032-ui-navegacion.md) | Popup: pestaña «Navegación» y gestión de tareas | 017, 031, ADR-010 | **aprobada** (ADR-010 aceptada 2026-12-18) |
+| [SPEC-032](SPEC-032-ui-navegacion.md) | Popup: pestaña «Navegación» y gestión de tareas | 017, 031, ADR-010 | **implementada** (4 pestañas, puerto navigation-ui; CA-9 captura Firefox pendiente) |
 | [SPEC-033](SPEC-033-navegacion-mastodon.md) | Navegación Mastodon (búsqueda, perfil, home) | 021, 031, 032, ADR-010 | **aprobada** (se implanta tras SPEC-034; selectores por `/recon`) |
 | [SPEC-034](SPEC-034-navegacion-facebook.md) | Navegación Facebook (piloto: home, grupos propios, destinos configurados) | 003, 031, 032, ADR-010 §1b | **aprobada** (piloto del propietario 2026-12-18; recon pendiente) |
 

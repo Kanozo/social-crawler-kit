@@ -711,6 +711,75 @@ body { width: 420px; }
   border: 0;
 }
 
+/* --------------------------------------------- navegación (SPEC-032) */
+
+.nav-note {
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: var(--muted);
+  font-size: 10px;
+  margin: 8px 4px 2px;
+  padding-top: 6px;
+}
+
+#nav-tasks { display: grid; gap: 8px; margin-top: 6px; }
+
+.nav-task {
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.nav-task.is-active { border-color: var(--h-mastodon); }
+
+.nav-head {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.nav-head .logo {
+  background: var(--muted);
+  border-radius: 50%;
+  flex: 0 0 auto;
+  height: 18px;
+  width: 18px;
+}
+
+.nav-title { font-size: 11.5px; font-weight: 700; }
+.nav-terms { color: var(--muted); font-size: 10px; margin-top: 2px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.nav-pill {
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: auto;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.nav-pill.is-pending { color: var(--muted); }
+.nav-pill.is-running { color: var(--ok); }
+.nav-pill.is-running::before {
+  animation: nav-pulse 1.6s infinite;
+  content: "● ";
+}
+.nav-pill.is-paused { color: var(--signal); }
+.nav-pill.is-blocked { color: var(--fail); }
+.nav-pill.is-done { color: var(--muted); }
+.nav-pill.is-stopped { color: var(--muted); }
+.nav-pill.is-error { color: var(--fail); }
+
+@keyframes nav-pulse { 50% { opacity: .35; } }
+
+.nav-progress { color: var(--muted); font-size: 10.5px; margin-top: 4px; }
+
+.nav-blocked-reason { color: var(--fail); font-size: 10.5px; margin-top: 4px; }
+
+.nav-actions { display: flex; gap: 6px; margin-top: 6px; }
+.nav-actions .btn { flex: 0 0 auto; padding: 4px 10px; }
+
+.nav-task .link-btn { font-size: 10.5px; }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

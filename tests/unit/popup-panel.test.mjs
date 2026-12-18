@@ -128,7 +128,7 @@ function activePanel(document) {
 /*  T1 — Armazón y pestañas accesibles (CA-1, CA-7, RF-7)              */
 /* ------------------------------------------------------------------ */
 
-test("T1 CA-1: tres pestañas con roles ARIA y sus paneles", () => {
+test("T1 CA-1: cuatro pestañas con roles ARIA y sus paneles (SPEC-032)", () => {
   const dom = new JSDOM(readSrc("popup.html"));
   const document = dom.window.document;
 
@@ -138,8 +138,9 @@ test("T1 CA-1: tres pestañas con roles ARIA y sus paneles", () => {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   assert.deepEqual(
     tabs.map((t) => t.id),
-    ["tab-actividad", "tab-destinos", "tab-ajustes"],
-    "las tres pestañas en orden"
+    // SPEC-032 §4.1: orden definitivo Actividad · Navegación · Destinos · Ajustes
+    ["tab-actividad", "tab-navegacion", "tab-destinos", "tab-ajustes"],
+    "las cuatro pestañas en orden"
   );
 
   for (const tab of tabs) {
@@ -196,10 +197,10 @@ test("T1 CA-7: flechas y Home/End cambian de pestaña y de panel", () => {
   assert.equal(activePanel(document)[0].id, "panel-actividad");
 
   fire(first, "keydown", { key: "ArrowRight" });
-  assert.equal(activeTab(document)[0].id, "tab-destinos");
-  assert.equal(activePanel(document)[0].id, "panel-destinos");
+  assert.equal(activeTab(document)[0].id, "tab-navegacion");
+  assert.equal(activePanel(document)[0].id, "panel-navegacion");
 
-  fire(document.getElementById("tab-destinos"), "keydown", { key: "End" });
+  fire(document.getElementById("tab-navegacion"), "keydown", { key: "End" });
   assert.equal(activeTab(document)[0].id, "tab-ajustes");
   assert.equal(activePanel(document)[0].id, "panel-ajustes");
 
@@ -211,6 +212,7 @@ test("T1 CA-7: flechas y Home/End cambian de pestaña y de panel", () => {
 
   // Roving tabindex: solo la pestaña activa está en el orden de tabulación.
   assert.equal(document.getElementById("tab-actividad").tabIndex, 0);
+  assert.equal(document.getElementById("tab-navegacion").tabIndex, -1);
   assert.equal(document.getElementById("tab-destinos").tabIndex, -1);
 });
 
