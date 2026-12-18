@@ -447,7 +447,7 @@ host y el adaptador son de cada red (Art. IV/VI).
 
 ## 6. Criterios de aceptación (verificables)
 
-- [ ] CA-1 `normalizeStore` migra ausencias, recorta límites, descarta plataformas/estados desconocidos y
+- [x] CA-1 `normalizeStore` migra ausencias, recorta límites, descarta plataformas/estados desconocidos y
       garantiza una sola tarea no terminal. → *`tests/unit/navigation-task-model.test.mjs` con reloj fijo*
 - [ ] CA-2 La máquina de estados respeta las transiciones de §4.4; `start` con otra tarea activa falla;
       `pause`/`stop` son idempotentes. → *tests puros de `task-model` + gestor con `browser` doble*
@@ -469,8 +469,9 @@ host y el adaptador son de cada red (Art. IV/VI).
 
 ## 7. Plan de tareas (pequeñas, ordenadas, cada una deja los tests en verde)
 
-1. [ ] **Namespace y modelo**: `SC.navigation` en `namespace.js`; `task-model.js` con normalización,
-       recorte de límites y transiciones + tests (CA-1/CA-2).
+1. [x] **Namespace y modelo**: `SC.navigation` en `namespace.js`; `task-model.js` con normalización,
+       recorte de límites y transiciones + tests (CA-1/CA-2). *(hecho 2026-12-18; 23 tests:
+       `tests/unit/navigation-task-model.test.mjs`)*
 2. [ ] **Store del gestor**: cargar/guardar `sc_navigation_tasks` con *throttle* y recuperación de
        `running` → `paused` + tests.
 3. [ ] **Pestaña y mensajes**: `NAV_LIST/CREATE/START/PAUSE/RESUME/STOP/DELETE/SET_DEFAULTS`; política de
