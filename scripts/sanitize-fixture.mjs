@@ -4,6 +4,11 @@
  * Redacta secretos/datos de sesión de capturas (JSON, NDJSON o HTML con JSON embebido).
  * Opera sobre TEXTO (no re-serializa JSON) para no alterar ids numéricos grandes ni el formato.
  *
+ * HTML (SPEC-034 §4.2.3): si la entrada es HTML, primero RECORTA del DOM los
+ * <script>, <style>, <noscript> y comentarios, y elimina atributos de evento
+ * (on*) y URLs javascript:, dejando la estructura (roles/aria) intacta; luego
+ * aplica las mismas reglas de redacción que al JSON.
+ *
  * Uso:
  *   node scripts/sanitize-fixture.mjs <entrada> <salida>      redacta y escribe
  *   node scripts/sanitize-fixture.mjs --check <archivo|dir>   exit 1 si hay algo sin redactar
@@ -56,6 +61,40 @@ export function redact(text) {
   return { out, counts };
 }
 
+/**
+ * Recorta del HTML todo lo ejecutable o con datos de sesión: bloques
+ * <script>/<style>/<noscript>, comentarios, atributos on* y javascript:.
+ * Devuelve { out, counts } con los mismos contadores que `redact`.
+ */
+export function sanitizeHtml(text) {
+  const counts = {};
+  const cut = (name, re, repl) => {
+    const hits = text.match(new RegExp(re.source, re.flags));
+    if (!hits) return;
+    counts[name] = (counts[name] || 0) + hits.length;
+    text = text.replace(re, repl);
+  };
+
+  cut("script-block", /<script\b[\s\S]*?<\/script\s*>/gi, "");
+  cut("style-block", /<style\b[\s\S]*?<\/style\s*>/gi, "");
+  cut("noscript-block", /<noscript\b[\s\S]*?<\/noscript\s*>/gi, "");
+  cut("comment", /<!--[\s\S]*?-->/g, "");
+  // Atributos de evento: on*="..." u on*='...' o on*=token.
+  cut("on-attr", /\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+  cut("js-url", /(?<=\b(?:href|src|action|formaction)\s*=\s*["']?)\s*javascript:[^"'\s>]*/gi, "#");
+  // Preloads de scripts ya recortados: no sirven en una fixture.
+  cut("script-link", /<link\b[^>]*\b(?:as\s*=\s*["']?script|rel\s*=\s*["']?(?:modulepreload|preload)["']?)[^>]*>/gi, "");
+
+  const { out, counts: redactCounts } = redact(text);
+  for (const [k, v] of Object.entries(redactCounts)) counts[k] = (counts[k] || 0) + v;
+  return { out, counts };
+}
+
+/** ¿Parece HTML (por extensión o contenido)? */
+export function looksLikeHtml(name, text) {
+  return /\.html?$/i.test(name) || /^\s*(?:<!doctype|<html|<body|<div|<main)/i.test(text.slice(0, 200));
+}
+
 function listFiles(p) {
   const st = fs.statSync(p);
   if (st.isFile()) return [p];
@@ -97,7 +136,10 @@ function main(argv) {
     console.error("Uso: sanitize-fixture.mjs <entrada> <salida>  |  --check <archivo|dir>");
     return 2;
   }
-  const { out, counts } = redact(fs.readFileSync(input, "utf8"));
+  const text = fs.readFileSync(input, "utf8");
+  const { out, counts } = looksLikeHtml(input, text)
+    ? sanitizeHtml(text)
+    : redact(text);
   fs.mkdirSync(path.dirname(output), { recursive: true });
   fs.writeFileSync(output, out);
   const total = Object.values(counts).reduce((a, b) => a + b, 0);

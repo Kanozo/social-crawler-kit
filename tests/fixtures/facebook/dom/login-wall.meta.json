@@ -1,0 +1,12 @@
+{
+  "platform": "facebook",
+  "surface": "login-wall",
+  "source": "dom",
+  "sanitized": true,
+  "synthetic": false,
+  "capturedAt": "2026-12-18T18:51:00Z",
+  "url": "https://www.facebook.com/",
+  "session": "none (sandbox browser without owner session)",
+  "note": "Muro de login: es la superficie que ve el motor sin sesión (SPEC-034 §4.6: la tarea termina en end_of_feed; el login no se automatiza, Art. X). Evidencia del camino 'sin sesión', no sustituye a blocked.html (checkpoint/captcha), que sigue pendiente.",
+  "sanitizer": "scripts/sanitize-fixture.mjs (modo HTML: sin <script>, <style>, <noscript>, comentarios, on* ni javascript:)"
+}

@@ -30,3 +30,46 @@ shares donde el contenido real llega en `attached_story` (`_promoteSelfAttachedP
 
 ## Fragilidad
 Alta: nombres de nodos Relay (`comet_sections.*`) cambian sin aviso. Los fixtures de esta plataforma son críticos para detectar regresiones.
+
+## DOM de navegación (SPEC-034 §4.2 — recon en curso)
+
+> Regla: los selectores usan `role`/`aria-*`, no clases ofuscadas. Los que no
+> tengan fixture quedan como hipótesis (❓) y **no se implementan** (Art. VIII).
+
+### Sin sesión — muro de login (✅ verificado, fixture `login-wall.html`)
+
+Capturado 2026-12-18 en Chromium sin sesión (sandbox), saneado con
+`sanitize-fixture.mjs` (modo HTML). Hallazgos:
+
+- `<form id="login_form" method="POST" novalidate>` — id estable, único en la página.
+- Campo correo: `input[name="email"]` (`autocomplete="username webauthn"`).
+- Botones identificables por `aria-label`: «Log in», «Create new account».
+- **No existe** `div[role="feed"]` ni `div[role="article"]` fuera de sesión.
+- Implicación para el motor: sin sesión, `getScrollContainer`/ítems no resuelven
+  → `no_container`/`end_of_feed` y la tarea termina (SPEC-034 §4.6). El login
+  **no se automatiza** (Art. X). `#login_form` sirve como marcador estable de
+  «sin sesión» (no confundir con `blocked`: checkpoint/captcha sí es bloqueo).
+
+### Feed del home (⏳ pendiente de sesión del propietario)
+
+- Hipótesis (❓): contenedor `div[role="feed"]`, ítem `div[role="article"]`.
+- Verificación y operaciones GraphQL (`fb_api_req_friendly_name`): runbook
+  `scripts/recon-facebook.sh` (pasos `home` → `groups` → `group-feed` →
+  `destination <url>`), que registra HTML y red por superficie en `tmp-recon/`.
+
+### Menú «Grupos» y buscador (⏳ pendiente de sesión)
+
+- Hipótesis (❓): enlace `a[href*="/groups"]` en la nav lateral; buscador con
+  `input[type="search"]`; resultado `a[href="/groups/<id>"]`.
+- Restricción RF-6: solo controles del sitio; nunca se fabrica `/groups/<id>`.
+
+### Página pública (destino configurado) (⏳ pendiente de sesión)
+
+- Hipótesis (❓): contenedor distinto del feed (`[role="main"]` propio).
+- La URL la aporta el propietario (excepción ADR-010 §1b).
+
+### Bloqueo (⏳ pendiente)
+
+- Marcadores de checkpoint/captcha/«actividad inusual»: solo se codifican los
+  que aparezcan de verdad (`blocked.html`); si no aparecen, fixture sintética
+  `synthetic:true`. «Something went wrong» NO es bloqueo (stalled/error).
