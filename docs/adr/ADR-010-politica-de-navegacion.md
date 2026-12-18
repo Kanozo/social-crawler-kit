@@ -100,9 +100,10 @@ en `bloqueada`, avisar en el popup y **no reintentar**.
 ### 4. Alcance
 
 El **ámbito de política** tras la enmienda del 2026-12-18 es el de §1b: cada plataforma con adaptador
-navega según sus orígenes permitidos. La **primera implementación** sigue siendo el **piloto Mastodon**
-(SPEC-033: búsqueda, perfil público y timeline de inicio sobre `https://mastodon.social/`); el orden de
-implantación del resto (Facebook incluido) lo fija la hoja de ruta y puede reordenarlo el propietario.
+navega según sus orígenes permitidos. La **primera implementación** es el **piloto Facebook**
+(SPEC-034: home de la cuenta, grupos propios y destinos públicos configurados), por decisión del
+propietario del 2026-12-18; Mastodon (SPEC-033) se implanta después. El orden del resto lo fija la
+hoja de ruta y puede reordenarlo el propietario.
 Los **feeds de vídeo vertical** (Reels, Shorts, TikTok) quedan **fuera de alcance**: necesitan spec propia y
 ADR propio porque su navegación no es scroll sino reproducción y avance por vídeo.
 
@@ -190,3 +191,6 @@ romper las tres pestañas actuales.
   usuario, priorizando siempre los posts más recientes. Única excepción a la prohibición de URLs:
   destinos públicos guardados literalmente por el usuario. `constitution.md` pasa a 1.2 (Art. I y X);
   SPEC-031/032/033 pasan a `aprobada`.
+- 2026-12-18 — **El propietario decide que el piloto sea Facebook** (antes que Mastodon): se crea
+  SPEC-034 (Navegación Facebook: home, grupos propios, destinos configurados) como primera
+  implementación; SPEC-033 (Mastodon) se implanta después. Ajustado §4.

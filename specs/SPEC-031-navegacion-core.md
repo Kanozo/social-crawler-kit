@@ -1,10 +1,10 @@
 # SPEC-031 — Navegación: motor de página y gestor de tareas
 
-- **Estado:** borrador (bloqueada por la aprobación de ADR-010)
+- **Estado:** aprobada (ADR-010 aceptado 2026-12-18; piloto Facebook: SPEC-034)
 - **Depende de:** SPEC-003 (namespace y registro), SPEC-017 (stats y errores), ADR-010
 - **ADR relacionados:** ADR-001 (scripts clásicos, MV2), ADR-004 (captura pasiva), ADR-005 (pruebas), ADR-010 (política de navegación)
 - **Agentes:** architect · implementer · qa-tester · reviewer
-- **Specs hermanas:** SPEC-032 (popup), SPEC-033 (adaptador Mastodon)
+- **Specs hermanas:** SPEC-032 (popup), SPEC-034 (piloto Facebook), SPEC-033 (Mastodon, tras el piloto)
 
 > **Art. VIII:** esta spec define el motor y el contrato; **no** define selectores de ninguna red. Los
 > selectores de Mastodon son hipótesis hasta el `/recon` de SPEC-033. Sin ADR-010 aprobada no se implementa.
@@ -40,7 +40,7 @@ El propietario ya decidió (2026-12-11) que la extensión **sí puede navegar** 
 
 ## 3. Fuera de alcance
 
-- Selectores, planes y `isBlocked` de Mastodon: SPEC-033.
+- Selectores, planes y `isBlocked` de Facebook: SPEC-034 (piloto). Los de Mastodon: SPEC-033 (tras el piloto).
 - Pestaña «Navegación» del popup: SPEC-032.
 - Otras redes y **feeds de vídeo vertical** (Reels, Shorts, TikTok): spec y ADR propios.
 - Fabricar URLs, manipular el historial, `location.reload()`, evasión de anti-bot, resolución de captchas,
@@ -93,10 +93,11 @@ son datos del usuario, se borran con la tarea y no salen de la extensión (Art. 
   "tasks": [
     {
       "id": "nav-1750000000000-1",
-      "platform": "mastodon",
-      "kind": "search",
-      "terms": ["open source", "fediverso"],
+      "platform": "facebook",
+      "kind": "group",
+      "terms": ["Mi grupo de cocina"],
       "state": "pending",
+      "destinationId": null,
       "pauseReasons": [],
       "progress": {
         "termIndex": 0,
@@ -128,14 +129,25 @@ Reglas de normalización (`normalizeStore`, pura y sin lanzar):
 - `schema`/`version` ausentes o desconocidos → store vacío `{schema, version, activeTaskId:null, tasks:[]}`.
   En el futuro, una versión nueva exige migración explícita (Art. VII).
 - `platform`: solo ids de la lista estática `NAVIGATION_PLATFORMS` de `task-model.js` (fase 1:
-  `["mastodon"]`). Cada entrada guarda la etiqueta visible y la `entryUrl` (raíz del sitio) que el gestor usa
-  para abrir pestaña; el adaptador de content script no puede aportarla porque aún no existe cuando hay que
-  crear la pestaña. Añadir una red exige actualizar esa lista en su spec y registrar un adaptador de
-  navegación; el background no puede consultar el registro de content scripts, así que la lista vive en el
-  modelo. Otro valor → tarea inválida (se descarta y se anota el descarte).
-- `kind`: `"search" | "profile" | "home"`.
-- `terms`: array de strings recortados, no vacíos, máximo 20 elementos y 200 caracteres cada uno. `search` y
-  `profile` exigen ≥ 1; `home` exige 0 (se normaliza a `[]`).
+  `["facebook"]`; Mastodon entra con SPEC-033). Cada entrada guarda la etiqueta visible y la
+  `entryUrl` (raíz del sitio) que el gestor usa para abrir pestaña; el adaptador de content script no
+  puede aportarla porque aún no existe cuando hay que crear la pestaña. Añadir una red exige actualizar
+  esa lista en su spec y registrar un adaptador de navegación; el background no puede consultar el
+  registro de content scripts, así que la lista vive en el modelo. Otro valor → tarea inválida (se
+  descarta y se anota el descarte).
+- `kind` (orígenes de ADR-010 §1b): `"search"` (palabras clave/etiquetas en el buscador del sitio),
+  `"home"` (home de la cuenta / feed del usuario), `"profile"` (perfil público vía buscador),
+  `"group"` (grupos de la cuenta, vía menú «Grupos» del sitio) y `"destination"` (destino público
+  configurado en la extensión; la URL la abre el gestor, no el motor). Qué kinds ofrece cada red lo
+  decide su spec de navegación; el gestor rechaza con error `unsupported_kind` el arranque de un kind
+  cuyo adaptador no declare plan.
+- `terms`: array de strings recortados, no vacíos, máximo 20 elementos y 200 caracteres cada uno.
+  `search`, `profile` y `group` exigen ≥ 1; `home` y `destination` exigen 0 (se normaliza a `[]`).
+  En `search` de plataformas con filtro de recencia, el plan del adaptador selecciona
+  «Latest»/«Recientes» cuando el sitio lo ofrece (ADR-010 §1b: siempre lo más reciente).
+- `destinationId`: solo para `kind:"destination"`; referencia un destino de
+  `config.navigation.destinations` (§4.8). Ausente o desconocido al arrancar → error
+  `destination_missing` (la tarea no arranca; no se borra).
 - `limits`: se recortan a `minDelayMs ∈ [1500, 3000]`, `maxDelayMs ∈ [1500, 3000]` con
   `maxDelayMs ≥ minDelayMs`, `maxDurationMs ∈ [60000, 600000]`, `maxScrolls ∈ [1, 80]`. Valores inválidos →
   defaults.
@@ -178,19 +190,25 @@ la red**: no hace `fetch`, no conoce credenciales, no fabrica URLs.
 
 ```js
 SC.navigation.adapters.register({
-  id: "mastodon",
+  id: "facebook",
   match(url),                                // (string|URL) -> boolean
   getScrollContainer(doc),                   // Document -> Element|Window|null
   getItemSelector(),                         // () -> string CSS de un ítem (post/tarjeta)
-  search(query),                             // (string) -> NavigationPlan
-  openProfile(query),                        // (string) -> NavigationPlan
+  search(query),                             // (string) -> NavigationPlan   (si la red ofrece buscador)
+  openProfile(query),                        // (string) -> NavigationPlan   (si llega a perfiles por buscador)
+  openGroup(query),                          // (string) -> NavigationPlan   (grupos de la cuenta, menú del sitio)
   isBlocked(doc)                             // Document -> {blocked:boolean, code?:string}
 });
 ```
 
+Cada adaptador declara solo los planes que su red ofrece (Facebook fase 1: `openGroup`;
+`home` y `destination` no usan plan). El puente resuelve el plan según el `kind` de la tarea y
+falla con `unsupported_kind` si el adaptador no lo declara.
+
 La **URL de entrada** no vive en el adaptador: el gestor la necesita antes de que exista el content script.
-Se declara en `NAVIGATION_PLATFORMS` (`task-model.js`) y es siempre la raíz del sitio
-(`https://mastodon.social/`), nunca una búsqueda o un perfil.
+Se declara en `NAVIGATION_PLATFORMS` (`task-model.js`) y es la raíz del sitio (fase 1:
+`https://www.facebook.com/`), nunca una búsqueda o un perfil. La única URL distinta que el gestor
+puede abrir es un **destino configurado** por el usuario (§4.8; excepción del ADR-010 §2).
 
 `NavigationPlan` es **declarativo** (testeable sin navegador):
 
@@ -211,7 +229,10 @@ Reglas del plan:
 - **El último paso es el que provoca la navegación** del sitio (`press Enter` o `click` del resultado). El
   motor cambia `phase` a `"scroll"` y emite `expectNavigation:true` en el progreso **antes** de ejecutarlo.
 - `press` solo admite `Enter`. Cualquier otra tecla se rechaza como plan inválido (test).
-- Un plan vacío es válido para `home` (no hay búsqueda; se empieza a scrollar).
+- Un plan vacío es válido para `home` y `destination` (no hay búsqueda; se empieza a scrollar).
+- En redes con filtro de recencia, el plan de `search` lo selecciona con `click` («Latest»,
+  «Recientes», «Más nuevos») como paso previo al envío: los posts más recientes primero
+  (ADR-010 §1b).
 - `isBlocked` solo devuelve `blocked:true` ante marcadores explícitos verificados en fixtures; un texto
   genérico de error **no** es un muro (se trata como `stalled`).
 
@@ -232,10 +253,12 @@ Comportamiento:
 1. **Comprobación inicial:** `adapter.match(location.href)`; si no, evento `navigation:stalled` con
    `reason:"wrong_page"` y parada. Después, `adapter.isBlocked(document)`; si bloqueado, evento
    `navigation:blocked` y parada **sin ejecutar ni un paso**.
-2. **Plan del término:** para `search`/`profile`, obtiene `adapter.search(term)`/`openProfile(term)` y
-   ejecuta los pasos en orden. Antes de cada paso espera un retardo aleatorio entre `minDelayMs` y
-   `maxDelayMs` (inyectable para tests). `type` asigna `value` y despacha `input`/`change`; `press Enter`
-   despacha `keydown/keypress/keyup` solo en el buscador; `click` usa `element.click()`.
+2. **Plan del término:** para `search`/`profile`/`group`, obtiene `adapter.search(term)` /
+   `openProfile(term)` / `openGroup(term)` y ejecuta los pasos en orden; `home` y `destination`
+   no tienen plan (van directos a scroll). Antes de cada paso espera un retardo aleatorio entre
+   `minDelayMs` y `maxDelayMs` (inyectable para tests). `type` asigna `value` y despacha
+   `input`/`change`; `press Enter` despacha `keydown/keypress/keyup` solo en el buscador; `click`
+   usa `element.click()`.
 3. **Scroll:** `adapter.getScrollContainer(document)`; si es `null`, evento `stalled` con
    `reason:"no_container"` y error de navegación. En cada iteración avanza un 90 % de la altura visible
    (mínimo 300 px) con `scrollTop`/`scrollTo`, **nunca** `scrollBy` de rescate.
@@ -274,7 +297,7 @@ Eventos (content → background), siempre con `taskId` y `platform`:
 | Mensaje | Entrada | Respuesta |
 |---|---|---|
 | `NAV_LIST_TASKS` | — | `{tasks, activeTaskId, defaults, bounds, platforms, uiPresent}` |
-| `NAV_CREATE_TASK` | `{platform, kind, terms, limits?}` | `{ok, task}` o `{ok:false, error}` |
+| `NAV_CREATE_TASK` | `{platform, kind, terms, destinationId?, limits?}` | `{ok, task}` o `{ok:false, error}` |
 | `NAV_START` | `{taskId}` | `{ok, state}` o `{ok:false, error}` |
 | `NAV_PAUSE` | `{taskId}` | `{ok}` |
 | `NAV_RESUME` | `{taskId}` | `{ok}` |
@@ -301,8 +324,9 @@ coincida con la tarea activa; cualquier otro se ignora (evita que una pestaña v
 **Pestaña (ADR-010 §3):**
 
 1. `tabs.query({active:true, currentWindow:true})`. Si la URL casa con `adapter.match` → **se reutiliza**.
-2. Si no, `tabs.create({url: NAVIGATION_PLATFORMS[task.platform].entryUrl, active:true})` y se guarda
-   `taskTabId`. Es la única URL que escribe la extensión.
+2. Si no, `tabs.create({url: entryUrl, active:true})` y se guarda `taskTabId`. `entryUrl` es la raíz
+   del sitio… salvo para `kind:"destination"`, que abre la **URL del destino configurado** por el
+   usuario (excepción ADR-010 §2/§1b). Son las únicas URLs que escribe la extensión.
 3. Solo se envía `tabs.sendMessage` al `taskTabId`. Nunca se hace `tabs.update` sobre una pestaña ajena.
 4. `tabs.onRemoved` del `taskTabId` → pausa con `"tab_closed"` y descarta `"page_load"`/`expectNavigation`.
    Si el usuario cambia esa pestaña a otro host (`tabs.onUpdated`), pausa con `"left_site"`; no se le
@@ -359,13 +383,23 @@ navigation: {
   maxDelayMs: 3000,
   maxDurationMs: 600000,
   maxScrolls: 80,
-  stallMs: 8000
+  stallMs: 8000,
+  destinations: [
+    { id: "dst-1", platform: "facebook", label: "Página pública X", url: "https://www.facebook.com/X" }
+  ]
 }
 ```
 
 `validateConfig` recorta los cuatro límites a los topes de §4.3 y `stallMs ∈ [3000, 15000]`. `maxScrolls` y
 `maxDurationMs` son **techos**, no objetivos: el usuario puede bajarlos, nunca subirlos por encima de
 10 min/80 scrolls. La regla «una tarea activa» no es configurable.
+
+`destinations` es la lista de **destinos públicos** del usuario (ADR-010 §1b): máximo 50, `label` no
+vacío (≤ 80 caracteres), `platform` ∈ `NAVIGATION_PLATFORMS`, `url` **literal** guardada por el
+usuario (≥ 1 y ≤ 500 caracteres), validada al guardar: esquema `https`, sin userinfo (`user:pass@`),
+sin fragmento, y host igual o subdominio del host de la `entryUrl` de esa plataforma (p. ej.
+`www.facebook.com`). Una URL inválida se descarta y se anota; jamás se «corrige» ni se completa.
+Estos destinos son la única excepción a la prohibición de URLs (§4.5/ADR-010 §2).
 
 `NAV_SET_DEFAULTS` escribe `sc_config.navigation` usando `validateConfig`; el gestor lee esa sección del
 storage al responder `NAV_LIST_TASKS`. El guardado de «Ajustes» del popup debe conservarla (SPEC-032 RF-5);
@@ -389,8 +423,9 @@ el background no mantiene una segunda copia de los defaults de navegación.
 "lib/navigation/navigation-manager.js",
 ```
 
-Sin permisos nuevos. La entrada de `content_scripts` para `https://mastodon.social/*` (namespace, engine,
-adaptador, puente) la añade SPEC-033, porque el host y el adaptador son de esa red (Art. IV/VI).
+Sin permisos nuevos. La entrada de `content_scripts` para `https://*.facebook.com/*` (namespace, engine,
+adaptador, puente) la añade SPEC-034 (piloto), y la de `https://mastodon.social/*`, SPEC-033, porque el
+host y el adaptador son de cada red (Art. IV/VI).
 
 ## 5. Requisitos
 
@@ -493,3 +528,8 @@ adaptador, puente) la añade SPEC-033, porque el host y el adaptador son de esa 
 - 2026-12-11 — creada por `architect` a partir de los borradores informales SPEC-031/032/033 (sin extensión).
   Sustituye el motor de scroll genérico por un motor de **navegación acotada** con contrato de adaptador
   declarativo, tareas `tasks@1` y política de pestaña/pausa. Sin código, sin commits.
+- 2026-12-18 — **aprobada** (ADR-010 aceptado). Ampliada con los orígenes de ADR-010 §1b: kinds
+  `group` y `destination` (con `destinationId`), lista `config.navigation.destinations` con validación
+  (URLs literales del usuario = única excepción a la prohibición de URLs), `openGroup` en el contrato
+  del adaptador, regla de recencia para los planes de `search` y `NAVIGATION_PLATFORMS` fase 1 =
+  `["facebook"]` (piloto SPEC-034; Mastodon entra con SPEC-033).
